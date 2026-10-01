@@ -4,6 +4,9 @@ The composition/feature overview has dedicated scope and navigation checks.
 `test_feature_overview.py` verifies exact child identity with shared owners,
 render-only evidence sanitization, retained-child reuse, stale preview omission,
 composition pruning and rejection of mismatched or private child data.
+It also builds and reuses previews with distinct project/capability file scopes
+at one clean commit, while rejecting conflicting hashes and changed child-only
+ignored files.
 The browser journey also checks separate group/card/selected surfaces, a thicker selection boundary,
 3:1 card and selection boundaries, 4.5:1 card text contrast in both themes,
 a distinct control surface and divider with clearance above the graph viewport,
@@ -37,7 +40,8 @@ area-based journey remains covered as a compatibility view.
 feature headings rather than a fixed section count. It covers keyboard focus,
 the scroll-position indicator, narrow-screen containment, restored feature
 selection, reopening a deliberately closed folder section, and contents updates
-when entering and leaving an area. Project-level flow/rule sections use only
+when entering and leaving an area or expanding and collapsing support/context
+disclosures. Project-level flow/rule sections use only
 the atlas's recorded data; a feature-only fixture keeps its child traces without
 inventing project-wide claims. Empty, uncertain and documented-rule cases retain
 their existing withholding, exception and source-status behavior. Counts and full
@@ -93,7 +97,11 @@ Existing installed CLI/storage checks also retain and rebuild these entries.
 enter public output through evidence identifiers, node metadata, prose, rules,
 warnings or direct rendering. Reviewed locations, implementation identifiers used
 for lookup, natural-language explanations and generation-request metadata remain
-supported. Authored-scene checks also reject expressions split across inline tags,
+supported. Ordinary parenthetical notation such as file(s), O(n) and HTTP(S) remains usable
+in explanations and generation requests without exempting adjacent code or anchors.
+Generation-request JSON retains identifier checks inside targets and locations,
+including escaped characters, while prose labels and scope descriptions remain usable.
+Authored-scene checks also reject expressions split across inline tags,
 SVG text and tooltips while retaining SVG drawing attributes and presentation scripts.
 
 After generating the bilingual demo below, verify the public screens with:

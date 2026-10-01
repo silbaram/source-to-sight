@@ -2198,6 +2198,9 @@
     renderEntrySummary();renderGaps();renderPalette();
     renderEntryFlow(undefined,$('entry-recorded-flow'),$('entry-recorded-flow-steps'));
     renderCautions(undefined,$('entry-recorded-cautions'),$('entry-recorded-cautions-list'));
+    // Native disclosure toggles do not bubble. Recollect headings when an
+    // area becomes readable, and remove its entries when it is folded again.
+    $('atlas-entry').addEventListener('toggle',renderToc,true);
     window.addEventListener('scroll',scheduleEntryToc,{passive:true});
     window.addEventListener('resize',scheduleEntryToc);
     $('entry-home').hidden=false;

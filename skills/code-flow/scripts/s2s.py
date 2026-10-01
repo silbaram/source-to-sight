@@ -172,7 +172,8 @@ def validate(data, stage="internal"):
             subject = catalog.get(identifier)
             if (identifier in seen or not subject or not subject["link"]["generated"]
                     or not subject_matches(subject, child["subject"])
-                    or child["language"] != data["language"] or not source_matches(data, child)):
+                    or child["language"] != data["language"]
+                    or not source_matches(data, child, embedded_preview=True)):
                 raise InvalidGraph("Feature preview must match one available capability and source snapshot.")
             seen.add(identifier)
     if data["layer"] != "atlas" and any("parentId" in r for r in regions.values()):
@@ -274,7 +275,7 @@ def read_embedded(path):
     return json.loads(match.group(1))
 
 
-def source_matches(left, right, source_root=None):
+def source_matches(left, right, source_root=None, *, embedded_preview=False):
     a, b = left["snapshot"], right["snapshot"]
     if a["repository"] != b["repository"] or a["commit"] != b["commit"]:
         return False
@@ -309,7 +310,11 @@ def source_matches(left, right, source_root=None):
                     return False
             except (OSError, ValueError, RuntimeError):
                 return False
-    if (source_root is not None and a["commit"]
+    # The atlas builder rereads both scopes before embedding a preview. Offline
+    # validation checks that captured snapshot's consistency; it cannot require
+    # a capability to have examined every file in its parent project map.
+    # External-page reuse still requires the live reread above.
+    if ((source_root is not None or embedded_preview) and a["commit"]
             and a["workingTreeClean"] is True and b["workingTreeClean"] is True):
         return True
     # Without a reread and shared clean commit, compare the entire recorded
@@ -506,13 +511,46 @@ def ensure_no_source_bodies(data, anchors=()):
         r"|\b(?:return|yield|raise|throw)\s+(?:True\b|False\b|None\b|null\b|true\b|false\b|[\d\"'\[{])"
         r"|\b" + identifier + r"\s*(?:===?|!==?|<=|>=|&&|\|\||=>)\s*\S"
         r"|\b" + identifier + r"\s*(?:=(?!=)|\+=|-=|\*=|/=)\s*\S"
-        r"|\b" + identifier + r"\[[\w\"'][^\]\n]*\]" + not_filename +
-        r"|\b" + identifier + r"\(" + arguments + r"\)" + not_filename
+        r"|\b" + identifier + r"\[[\w\"'][^\]\n]*\]" + not_filename
     )
+    call = re.compile(r"\b(?P<name>" + identifier + r")\((?P<arguments>" + arguments + r")\)" + not_filename)
+
+    def prose_parenthesis(match):
+        name, argument = match.group("name"), match.group("arguments").strip()
+        # Conventional prose annotations are not implementation calls: optional
+        # plurals, complexity notation and acronym glosses such as HTTP(S).
+        return (bool(re.fullmatch(r"[A-Za-z]+", name)) and argument in ("s", "es")
+                or name == "O" and argument in ("n", "m", "1")
+                or bool(re.fullmatch(r"[A-Z]{2,}", name))
+                and bool(re.fullmatch(r"[A-Za-z]+", argument)))
+
+    request_prefixes = ("$code-flow ", "$codebase-atlas ", "$visual-primer ")
+    request_metadata = re.compile(r" \| (subject|language|targets|scope|locations|atlas)=")
+    decoder = json.JSONDecoder()
 
     def fields(value, key=None):
         if isinstance(value, str):
             yield key, value
+            # Copied generation requests serialize the same metadata checked
+            # above. Restore its field names (and JSON escapes) so a symbol
+            # cannot acquire the exceptions reserved for prose annotations.
+            decoded = html.unescape(value)
+            if decoded.startswith(request_prefixes):
+                consumed = 0
+                for marker in request_metadata.finditer(decoded):
+                    if marker.start() < consumed or marker[1] not in ("targets", "scope", "locations"):
+                        continue
+                    start = marker.end()
+                    while start < len(decoded) and decoded[start].isspace():
+                        start += 1
+                    field_key = "symbol" if marker[1] in ("targets", "locations") else "scope"
+                    try:
+                        payload, consumed = decoder.raw_decode(decoded, start)
+                    except ValueError:
+                        following = request_metadata.search(decoded, start)
+                        consumed = following.start() if following else len(decoded)
+                        payload = decoded[start:consumed]
+                    yield from fields(payload, field_key)
         elif isinstance(value, dict):
             for name, child in value.items():
                 yield from fields(child, name)
@@ -529,9 +567,11 @@ def ensure_no_source_bodies(data, anchors=()):
         # checking their captured anchors without treating a filename as code.
         if key in ("file", "path", "url"):
             prose = ""
-        if prose.startswith(("$code-flow ", "$codebase-atlas ", "$visual-primer ")):
-            prose = re.sub(r" \| (?:subject|language|targets|scope|locations|atlas)=", "\n", prose)
-        if "```" in decoded or code.search(prose):
+        if prose.startswith(request_prefixes):
+            prose = request_metadata.sub("\n", prose)
+        metadata = key in ("codeName", "symbolOrKey", "symbol")
+        calls = any(metadata or not prose_parenthesis(match) for match in call.finditer(prose))
+        if "```" in decoded or code.search(prose) or calls:
             raise InvalidGraph("Source-like code blocks or expressions must be rewritten as plain explanations.")
         if any(len(anchor.strip()) >= 12 and anchor in decoded for anchor in anchors):
             raise InvalidGraph("An evidence anchor was copied into an output text field.")

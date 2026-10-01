@@ -3,6 +3,7 @@ from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -29,8 +30,64 @@ class FeatureOverviewTests(unittest.TestCase):
         self.project["composition"] = {"regionIds": [self.project["regions"][0]["id"]], "edgeIds": []}
         self.page = {"behavior": self.child, "output": self.output.parent / "behavior.html"}
 
-    def build(self, pages):
-        return atlas.build_site(self.project, self.root, self.output, pages=pages)[self.output]
+    def build(self, pages, source=None):
+        return atlas.build_site(self.project, source or self.root, self.output, pages=pages)[self.output]
+
+    def scoped_source(self):
+        source = self.root / "source"
+        source.mkdir()
+        for name in ("example.py", "project-only.py", "child-only.py"):
+            (source / name).write_text(SOURCE, encoding="utf-8")
+        (source / ".gitignore").write_text("child-only.py\n", encoding="utf-8")
+        for arguments in (("init", "-q"), ("add", "."),
+                          ("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                           "-c", "commit.gpgsign=false", "commit", "-qm", "Source fixture")):
+            subprocess.run(["git", *arguments], cwd=source, check=True, capture_output=True)
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source, text=True).strip()
+        for graph, name in ((self.project, "project-only.py"), (self.child, "child-only.py")):
+            graph["snapshot"]["commit"] = commit
+            evidence = deepcopy(graph["evidence"][0])
+            evidence.update(id="ev-extra", file=name)
+            graph["evidence"].append(evidence)
+            graph["nodes"][0]["evidenceIds"].append(evidence["id"])
+        return source
+
+    def test_clean_snapshot_allows_distinct_project_and_capability_file_scopes(self):
+        source = self.scoped_source()
+        result = self.build([self.page], source)
+        child = result["featureDetails"][0]
+        self.assertNotEqual({e["file"] for e in result["evidence"]},
+                            {e["file"] for e in child["evidence"]})
+        self.assertTrue(result["snapshot"]["workingTreeClean"])
+        self.assertEqual(child, s2s.read_embedded(self.page["output"]))
+        s2s.validate(result, "render")
+        s2s.render(result)  # Offline rendering needs no access to the source root.
+        self.assertFalse(s2s.source_matches(result, child))  # External reuse still needs a live reread.
+        self.assertTrue(s2s.source_matches(result, child, source))
+        self.assertEqual(self.build([], source)["featureDetails"], [child])
+        for change in ("parent-dirty", "child-dirty", "no-commit", "conflicting-hash"):
+            with self.subTest(change=change):
+                bad = deepcopy(result)
+                nested = bad["featureDetails"][0]
+                if change == "parent-dirty": bad["snapshot"]["workingTreeClean"] = False
+                if change == "child-dirty": nested["snapshot"]["workingTreeClean"] = False
+                if change == "no-commit":
+                    bad["snapshot"]["commit"] = nested["snapshot"]["commit"] = None
+                if change == "conflicting-hash":
+                    nested["evidence"][0]["contentHash"] = "a" * 64
+                    nested["evidence"][0]["observedContentHash"] = "a" * 64
+                with self.assertRaises(s2s.InvalidGraph):
+                    s2s.validate(bad, "render")
+
+    def test_preview_reuse_still_rereads_ignored_files_in_the_child_scope(self):
+        source = self.scoped_source()
+        first = self.build([self.page], source)
+        self.assertEqual(len(first["featureDetails"]), 1)
+        (source / "child-only.py").write_text(SOURCE + "# changed\n", encoding="utf-8")
+        refreshed = self.build([], source)
+        self.assertTrue(refreshed["snapshot"]["workingTreeClean"])
+        self.assertFalse(refreshed["subjects"][0]["link"]["generated"])
+        self.assertEqual(refreshed["featureDetails"], [])
 
     def test_shared_owner_keeps_each_capabilitys_exact_scope_and_graph(self):
         second = deepcopy(self.child)

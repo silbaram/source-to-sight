@@ -114,13 +114,64 @@ class SourceVisibilityTests(unittest.TestCase):
         for language, purpose in (
             ("ko", "OAuth(인증 프로토콜)로 사용자 인증을 설명합니다."),
             ("en", "OAuth(authentication protocol) describes how users authenticate."),
+            ("en", "Supports file(s) selected by the user."),
+            ("en", "Checks matching box(es) before continuing."),
+            ("en", "The lookup takes O(n) time."),
+            ("en", "Uses JSON(object) over HTTP(S)."),
+            ("ko", "사용자가 선택한 file(s)를 O(n) 시간에 확인합니다."),
         ):
             with self.subTest(language=language):
                 _, graph, _, _ = story_case(language)
                 graph["summary"]["purpose"] = purpose
+                graph["regeneration"]["command"] = "$code-flow " + purpose
                 prepared = s2s.prepare(graph, self.source)
                 self.assertEqual(prepared["summary"]["purpose"], purpose)
                 self.assertIn(purpose, s2s.render(prepared))
+
+    def test_prose_parentheses_do_not_exempt_surrounding_code_or_metadata(self):
+        for key, value in (
+            ("summary", "Supports file(s), then check(shipped)."),
+            ("summary", "Supports file(s); result = cancelled"),
+            ("summary", "Uses database.read(s) to load records."),
+            ("codeName", "file(s)"),
+            ("symbolOrKey", "JSON(object)"),
+            ("command", "$code-flow Explain file(s) | targets=check(shipped)"),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(s2s.InvalidGraph):
+                s2s.ensure_no_source_bodies({key: value})
+        with self.assertRaisesRegex(s2s.InvalidGraph, "anchor"):
+            s2s.ensure_no_source_bodies({"summary": "Supports file(s) selected by the user."},
+                                        anchors=["file(s) selected by the user"])
+
+    def test_generation_requests_keep_identifier_checks_inside_json(self):
+        for suffix in (
+            ' | targets=file(s)',
+            ' | targets=[{"symbol":"file(s)"}]',
+            ' | targets=[{"symbol":"JSON(object)"}]',
+            ' | locations=[{"symbolOrKey":"HTTP(S)"}]',
+            ' | targets=[{"symbol":"file\\u0028s\\u0029"}]',
+        ):
+            with self.subTest(suffix=suffix):
+                graph = deepcopy(self.behavior)
+                graph["regeneration"]["command"] = '$code-flow Explain file(s) over HTTP(S)' + suffix
+                with self.assertRaises(s2s.InvalidGraph):
+                    s2s.prepare(graph, self.source)
+                rendered = s2s.prepare(self.behavior, self.source)
+                rendered["regeneration"]["command"] = graph["regeneration"]["command"]
+                with self.assertRaises(s2s.InvalidGraph):
+                    s2s.render(rendered)
+
+        graph = deepcopy(self.behavior)
+        graph["regeneration"]["command"] = (
+            '$code-flow Explain file(s) over HTTP(S)'
+            ' | targets=[{"label":"JSON(object)","file":"example.py","symbol":"check"}]'
+            ' | scope={"includes":["Read file(s) in O(n) time"],"excludes":[]}'
+            ' | locations=[{"file":"example.py","symbolOrKey":"check","startLine":1,"endLine":4}]'
+            ' | atlas=project.html --explain'
+        )
+        prepared = s2s.prepare(graph, self.source)
+        self.assertEqual(prepared["regeneration"]["command"], graph["regeneration"]["command"])
+        s2s.render(prepared)
 
     def test_locations_with_parentheses_or_route_brackets_remain_supported(self):
         for filename in ("README(old).md", "src/routes/user[id].tsx"):
