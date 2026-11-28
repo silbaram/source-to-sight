@@ -411,6 +411,7 @@ def render_rules(data, layout, s2s, original=None):
                           + (SKILL / "templates/rules.css").read_text(encoding="utf-8")),
         '__S2S_SCRIPT__': (SKILL / "templates/rules.js").read_text(encoding="utf-8"),
         '__S2S_LICENSE__': escaped((s2s.SKILL / "templates/vendor/NotoSansKR.LICENSE").read_text(encoding="utf-8")),
+        '__S2S_LICENSES_TITLE__': t("오픈소스 라이선스", "Open-source licenses"),
         '__S2S_SKIP__': t("설명으로 바로 이동", "Skip to explanation"),
     }
     content = re.sub('|'.join(map(re.escape, replacements)), lambda m: replacements[m.group()],
@@ -464,9 +465,29 @@ def build_pair(behavior, logic, layout, source_root, behavior_output, output, da
     return {"behavior": prepared_base, "logic": prepared_detail, "omittedSections": omitted}
 
 
+def doctor(code_flow_root=None):
+    s2s, author = companion(code_flow_root)
+    author.doctor()
+    required = (
+        "SKILL.md", "references/source-rules.md", "references/authored-layout.md",
+        "references/authored-layout.schema.json", "references/rule-layout.schema.json",
+        "references/diagram-patterns.md", "references/qa.md", "references/visual-treatment.md",
+        "templates/rules-template.html", "templates/rules.css", "templates/rules.js",
+    )
+    for name in required:
+        if not (SKILL / name).is_file():
+            raise ValueError("Missing visual-primer resource: " + name)
+    for schema_name in ("rule-layout.schema.json", "authored-layout.schema.json"):
+        s2s.check_schema(json.loads((SKILL / "references" / schema_name).read_text(encoding="utf-8")))
+    return {"skill": "visual-primer", "layouts": ["rule-layout-v1", "authored-layout-v2"],
+            "resources": "present", "semanticAnalysis": "performed by the host agent"}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
+    doc = commands.add_parser('doctor', help='Verify installed visual-primer and companion resources')
+    doc.add_argument('--code-flow-root', type=Path)
     build = commands.add_parser('build-pair')
     for name in ('behavior-input', 'input', 'layout', 'source-root', 'behavior-output', 'output'):
         build.add_argument('--' + name, type=Path, required=True)
@@ -474,6 +495,9 @@ def main(argv=None):
     build.add_argument('--code-flow-root', type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.action == 'doctor':
+            print(json.dumps(doctor(args.code_flow_root), indent=2))
+            return
         inputs = {p.resolve() for p in (args.behavior_input, args.input, args.layout)}
         outputs = {p.resolve() for p in (args.behavior_output, args.output, args.data_output) if p}
         if inputs & outputs:

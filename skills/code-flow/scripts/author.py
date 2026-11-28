@@ -193,7 +193,8 @@ def doctor():
                 "references/assembly-protocol.md", "references/renderer-contract.md",
                 "templates/flow-viewer-template.html", "templates/viewer.js", "templates/viewer.css",
                 "templates/vendor/dagre.min.js", "templates/vendor/dagre.LICENSE",
-                "templates/vendor/dagre.NOTICES", "templates/vendor/NotoSansKR.woff2", "templates/vendor/NotoSansKR.LICENSE"]
+                "templates/vendor/dagre.NOTICES", "templates/vendor/NotoSansKR.woff2",
+                "templates/vendor/NotoSansKR.LICENSE", "templates/vendor/PROVENANCE.md"]
     required += [f"references/profiles/{profile}.md" for profile in PROFILES]
     required += ["scripts/schema_validation.py", "scripts/vendor/__init__.py",
                  "scripts/vendor/fastjsonschema.LICENSE", "scripts/vendor/PROVENANCE.md"]

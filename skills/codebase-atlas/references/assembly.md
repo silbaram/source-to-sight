@@ -57,18 +57,24 @@ identity and current-source checks. It never embeds internal anchors, accepts an
 unrelated scope, merges shared owners, or rewrites an unrequested child. This
 projection is not saved into the private authoring atlas.
 
-The first screen shows project composition, then a concise group per capability.
-Place incoming request/data → produced result above responsibility boxes. Author
-these as the child's evidence-backed `regions` with `role: primary`, a short label,
-one-sentence summary and disjoint `nodeIds`. The member nodes are the detailed
-processing steps, not separate top-level boxes. Only crossing edges appear in the
-summary; internal checks, branches and scenario selection remain in the detail.
-Box links open their processing list through the region's `item` ID. A process
-node leads to its rule pictures. Without reviewed primary groups, show the I/O and
-detail action rather than repeating the detailed graph. A missing/stale child
-keeps an explicit gap and request. Return state focuses the feature heading.
-The old `area` field and region interfaces remain available for retained atlases
-without `composition`.
+The first screen shows the project's purpose and confirmed overall inputs/outputs
+(or an explicit unrecorded notice), followed by a concise group per capability
+and then the technical project composition below so readers reach features
+before internal architecture. Place incoming request/data → produced result above
+responsibility boxes. When a capability's owning region has a reviewed,
+confirmed `interface.example`, keep it accessible in that capability's scope as
+an explicitly labeled illustrative example without promoting it to a
+whole-project example; omit it when absent and withhold it when unconfirmed.
+Author capability responsibility boxes as the child's evidence-backed `regions`
+with `role: primary`, a short label, one-sentence summary and disjoint `nodeIds`.
+The member nodes are the detailed processing steps, not separate top-level boxes.
+Only crossing edges appear in the summary; internal checks, branches and scenario
+selection remain in the detail. Box links open their processing list through the
+region's `item` ID. A process node leads to its rule pictures. Without reviewed
+primary groups, show the I/O and detail action rather than repeating the detailed
+graph. A missing/stale child keeps an explicit gap and request. Return state
+focuses the feature heading. The old `area` field and region interfaces remain
+available for retained atlases without `composition`.
 
 Keep the full component diagram, searchable catalog, package tree and evidence
 inspection available. Follow [maintenance-story.md](maintenance-story.md) for the

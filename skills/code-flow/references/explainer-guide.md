@@ -1,6 +1,6 @@
 # Explain only the traced facts
 
-Start with what the capability is for, what enters, what comes out, and one limit that changes how the reader should interpret it. Use the user's language and plain-language labels. Keep real symbol names in search/navigation metadata; implementation pointers show file and line locations without a separate code-name label.
+Start with what the capability is for, what enters, what comes out (or an explicit unrecorded notice when absent), and one limit that changes how the reader should interpret it. Write for both developers new to the project and non-developers: lead with concrete roles and business objects rather than module or function names, and explain necessary technical terms plainly near their first use instead of relying on hover-only tooltips. Use the user's language and plain-language labels. Keep real symbol names in search/navigation metadata; implementation pointers show file and line locations without a separate code-name label.
 
 For a node, write a short role label and one to three sentences explaining its responsibility in this scope. Keep intermediate helpers as actions on their actual owner when that preserves the relationships. Independent public functions do not need an artificial entrypoint, database, pipeline, or return node.
 
@@ -43,7 +43,10 @@ effects that matter to this scope; keep incidental helpers as actions. Do not
 invent storage, service or return nodes to fill the vocabulary. Context-only
 actors cannot carry an operation because they have no reviewed behavior claim.
 
-Describe edge labels with concrete verbs: registers, requests, forwards, records, reads, returns. The label must agree with its semantic type. Registration does not mean a plugin has executed; dependency does not mean execution order; a callback's existence does not guarantee invocation.
+Describe edge labels with concrete verbs: registers, requests, forwards, records, reads, returns. The label must agree with its semantic type and recorded direction:
+- **Calls / control** (`invokes`, `dispatches`, `delegates`, `transitions`): A asks B to run work or changes state.
+- **Data relationships** (`reads`, `writes`, `passes-data`, `emits`, `consumes`): state the exact action and object (for example reading from a store vs. writing to a store vs. passing received data vs. publishing or consuming a message). Do not assume every teal data edge means "A created data and sent it to B", and never flip a recorded direction or fabricate a return arrow without separate evidence.
+- **Registration vs. dependency** (`registers`, `depends-on`): explain their distinct meanings in text—registration attaches B to a registry/list for later lookup, whereas dependency means A needs B to build or run. Neither establishes execution order, invocation, or completed work.
 
 Scenarios are optional. Each caption must have its own semantic reread, even when it reuses a node's evidence. A caption such as “always calls every receiver” is a stronger claim than “dispatches to matching receivers.” Preserve alternate/error/retry/stop conditions. A repeated node in a walkthrough is an explanation of the loop, not a recorded runtime trace or a fixed iteration count.
 
@@ -62,7 +65,7 @@ Card order and group membership do not establish execution order. The connection
 view can reveal the recorded topology; following a scenario uses only its reviewed
 steps and preserves branches, parallel work and uncertainty.
 
-## Teach the data flow to a new maintainer
+## Teach the data flow to first-time readers and maintainers
 
 Keep the picture central. Use concrete payload labels on data edges so a reader
 can see what enters a processing step and what it sends onward. Preserve failure

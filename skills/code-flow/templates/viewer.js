@@ -112,9 +112,22 @@
       transitions:t('상태 변경','State change'),'passes-data':t('데이터 전달','Data transfer'),
       reads:t('읽기','Read'),writes:t('저장','Write'),emits:t('발행','Publish'),consumes:t('수신','Receive'),
       registers:t('등록','Register'),'depends-on':t('의존','Dependency')};
+    const meanings={
+      invokes:t('출발 쪽이 도착 쪽에 처리를 요청합니다.','The source requests work from the target.'),
+      dispatches:t('출발 쪽이 다음 실행 대상으로 처리를 보냅니다.','The source dispatches execution to the target.'),
+      delegates:t('출발 쪽이 자신의 처리를 도착 쪽에 맡깁니다.','The source delegates its work to the target.'),
+      transitions:t('상태가 다음 단계로 바뀝니다.','State transitions to the next stage.'),
+      'passes-data':t('출발 쪽이 받은 정보를 도착 쪽으로 전달합니다.','The source passes data to the target.'),
+      reads:t('출발 쪽이 도착 대상에서 데이터를 읽거나 조회합니다(화살표는 조회 요청 방향입니다).','The source reads from the target (the arrow shows the read request direction).'),
+      writes:t('출발 쪽이 도착 대상에 데이터를 저장하거나 갱신합니다.','The source saves or updates data in the target.'),
+      emits:t('출발 쪽이 메시지·이벤트를 발행합니다(수신 완료를 보장하지 않습니다).','The source publishes a message or event (does not guarantee consumer completion).'),
+      consumes:t('출발 쪽이 저장소·대기열의 메시지·이벤트를 받아 처리합니다.','The source consumes a message or event from the target.'),
+      registers:t('나중에 선택해 쓸 수 있도록 도착 대상을 목록 등에 연결해 둡니다(즉시 실행을 뜻하지 않습니다).','Attaches the target for later lookup (does not mean immediate execution).'),
+      'depends-on':t('출발 쪽을 구현하거나 실행하기 위해 도착 대상이 필요합니다(실행 순서가 아닙니다).','The source requires the target to build or run (not an execution order).')
+    };
     const uncertain=edge.displayStatus!=='confirmed',typeLabel=names[edge.type];
     const status=uncertain?(edge.displayStatus==='unverified'?t('? 위치 미확인 · ','? Unverified · '):t('? 추정 · ','? Uncertain · ')):'';
-    return {family,uncertain,typeLabel,label:status+typeLabel+' · '+edge.label};
+    return {family,uncertain,typeLabel,meaning:meanings[edge.type]||'',label:status+typeLabel+' · '+edge.label};
   }
   function list(parent, title, items, seen) {
     const values=seen ? items.filter(value=>!seen.has(value)) : items;
@@ -186,7 +199,11 @@
     const title = element('h2', item.label || item.plainText || item.caption);
     title.id = 'panel-title';
     body.append(title);
-    if(edgeMap.has(item.id))body.append(element('p',edgePresentation(item).typeLabel,'inspection-relation'));
+    if(edgeMap.has(item.id)) {
+      const relation=edgePresentation(item);
+      body.append(element('p',relation.typeLabel,'inspection-relation'));
+      if(relation.meaning)body.append(element('p',relation.meaning,'inspection-relation-hint'));
+    }
     if(nodeMap.has(item.id)&&!isAtlas) {
       const info=operationInfo(item),operation=element('p',undefined,'inspection-operation');
       operation.append(operationIcon(info.icon),element('strong',info.label));
@@ -1636,26 +1653,43 @@
     if(relations.childElementCount)host.append(relations);
     return host;
   }
+  function featureExampleRegion(subject) {
+    return data.regions.filter(group=>group.nodeIds.includes(subject.nodeId)&&group.interface?.example)
+      .sort((a,b)=>regionAncestors(b).length-regionAncestors(a).length||a.nodeIds.length-b.nodeIds.length)[0];
+  }
   function renderFeatureOverview(subject,child,index) {
     const article=element('article',undefined,'feature-overview');article.id='feature-'+subject.id;article.dataset.subjectId=subject.id;
     const heading=element('h3',String(index+1).padStart(2,'0')+' / '+subject.label,'feature-heading');heading.tabIndex=-1;heading.dataset.featureId=subject.id;
     heading.id='entry-feature-heading-'+subject.id;heading.dataset.entryToc='';
     article.append(heading);
     if(subjectMap.get(subject.id).displayStatus!=='confirmed')article.append(statusBadge(subjectMap.get(subject.id)));
+    const exampleRegion=featureExampleRegion(subject);
+    const appendExample=()=>{
+      if(!exampleRegion)return;
+      const box=element('details',undefined,'feature-example');
+      box.dataset.regionId=exampleRegion.id;
+      box.append(element('summary',t('설명용 예시 · ','Illustrative example · ')+exampleRegion.label),areaInterface(exampleRegion));
+      article.append(box);
+    };
     if(!child) {
       article.append(element('p',subject.summary||nodeMap.get(subject.nodeId).summary,'feature-purpose'));
+      appendExample();
       article.append(element('p',t('이 기능의 요청·결과와 처리 연결은 아직 준비되지 않았습니다.','This capability’s request, result and processing connections are not prepared yet.'),'feature-lane-note'));
       article.append(entryButton(t('기록된 설명 범위와 상세 요청 보기','View the recorded scope and detail request'),()=>selectEntryFeature(subject.id),'feature-open'));
       return article;
     }
     const ribbon=element('div',undefined,'feature-request');ribbon.setAttribute('aria-label',t('이 기능의 요청과 결과','This capability’s request and result'));
-    for(const [key,label] of [['inputs',t('들어오는 요청·데이터','INCOMING REQUEST / DATA')],['outputs',t('만들어지는 결과','PRODUCED RESULT')]]) {
+    for(const [key,label,missing] of [
+      ['inputs',t('들어오는 요청·데이터','INCOMING REQUEST / DATA'),t('입력 정보 미기록','Inputs not recorded')],
+      ['outputs',t('만들어지는 결과','PRODUCED RESULT'),t('결과 정보 미기록','Outputs not recorded')]
+    ]) {
       if(key==='outputs'){const arrow=element('span','→','feature-request-arrow');arrow.setAttribute('aria-hidden','true');ribbon.append(arrow);}
-      const side=element('div');side.append(element('small',label),element('strong',child.summary[key].join(' + ')||t('미기록','Not recorded')));ribbon.append(side);
+      const side=element('div');side.append(element('small',label),element('strong',child.summary[key].join(' + ')||missing));ribbon.append(side);
     }
     article.append(ribbon);
     const purpose=element('p',subject.summary||child.summary.purpose,'feature-purpose');
     article.append(purpose);
+    appendExample();
     const canvas=element('div',undefined,'feature-process');
     canvas.append(renderFeatureLane(subject,child));article.append(canvas);
     // Group cards are the detail entry points. Keep a single fallback only
@@ -1669,15 +1703,20 @@
   function renderFeatureProject(stage) {
     entryArea=null;document.body.classList.add('feature-project');document.body.classList.remove('atlas-scoped');
     $('entry-area-breadcrumb').replaceChildren();$('entry-reading-path').replaceChildren();
-    $('entry-title').textContent=t('프로젝트 구성','Project composition');
-    stage.append(renderComposition());
-    const header=element('div',undefined,'feature-section-heading');
-    const title=element('h2',t('주요 기능','Main capabilities'));title.id='entry-capabilities-title';title.tabIndex=-1;title.dataset.entryToc='';
-    header.append(title);stage.append(header);
+    const projectIo=document.querySelector('.entry-project-io');
+    if(projectIo)projectIo.open=true;
+    $('entry-title').textContent=t('주요 기능','Main capabilities');
     const jumps=element('nav',undefined,'feature-jumps');jumps.setAttribute('aria-label',t('기능으로 바로 이동','Jump to a capability'));
-    for(const subject of data.subjects){const jump=element('a',subject.label);jump.href='#'+new URLSearchParams({s2s:'1',subject:data.subject.id,view:'overview',feature:subject.id}).toString();jumps.append(jump);}stage.append(jumps);
+    for(const subject of data.subjects){const jump=element('a',subject.label);jump.href='#'+new URLSearchParams({s2s:'1',subject:data.subject.id,view:'overview',feature:subject.id}).toString();jumps.append(jump);}
+    if(jumps.childElementCount)stage.append(jumps);
     const details=new Map((data.featureDetails||[]).map(child=>[child.subject.id,child]));
     data.subjects.forEach((subject,index)=>stage.append(renderFeatureOverview(subject,details.get(subject.id),index)));
+    const compositionBox=element('details',undefined,'entry-reference feature-composition');
+    compositionBox.open=true;
+    const compSummary=element('summary',t('프로젝트 구성','Project composition'));
+    compSummary.id='entry-composition-title';compSummary.dataset.entryToc='';
+    compositionBox.append(compSummary,renderComposition());
+    stage.append(compositionBox);
     updateEntrySelection();
     renderToc();
   }
@@ -1769,8 +1808,11 @@
   function renderEntrySummary() {
     const summary=$('entry-summary');summary.replaceChildren();
     summary.setAttribute('aria-label',t('프로젝트의 입력과 결과 · 실행 순서가 아닙니다','Project inputs and outputs · not execution order'));
-    summary.hidden=!data.summary.inputs.length&&!data.summary.outputs.length;
-    for(const [key,label,kind] of [['inputs',t('들어오는 것','INPUT'),'input'],['outputs',t('만들어지는 것','OUTPUT'),'output']]) {
+    summary.hidden=!data.composition&&!data.summary.inputs.length&&!data.summary.outputs.length;
+    for(const [key,label,kind,missing] of [
+      ['inputs',t('들어오는 것','INPUT'),'input',t('입력 정보 미기록','Inputs not recorded')],
+      ['outputs',t('만들어지는 것','OUTPUT'),'output',t('결과 정보 미기록','Outputs not recorded')]
+    ]) {
       if(key==='outputs') {
         const center=element('div',undefined,'entry-io-center');
         center.append(entryGlyph('project'),element('span',t('이 프로젝트','This project')));summary.append(center);
@@ -1779,7 +1821,7 @@
       const heading=element('p',label,'entry-io-label');heading.prepend(entryGlyph(kind));box.append(heading);
       const values=element('ul');
       for(const value of data.summary[key])values.append(element('li',value));
-      if(!values.childElementCount)values.append(element('li',t('아직 기록되지 않았습니다.','Not recorded yet.')));
+      if(!values.childElementCount)values.append(element('li',missing));
       box.append(values);summary.append(box);
     }
     const limits=[...new Set([...data.warnings.filter(w=>w.severity==='high').map(w=>w.message),...data.analysis.unresolved,...data.summary.limitations])];
@@ -2313,8 +2355,9 @@
       paintTheme();
     });
     paintTheme();
-    $('summary-details-title').textContent=t('입력과 결과 보기','Inputs and outputs');
-    $('summary-details-title').parentElement.hidden=!data.summary.inputs.length&&!data.summary.outputs.length;
+    $('summary-details-title').textContent=t('입력과 결과','Inputs and outputs');
+    $('summary-details-title').parentElement.hidden=isAtlas&&!data.summary.inputs.length&&!data.summary.outputs.length;
+    if(!isAtlas&&data.analysis.status!=='insufficient')$('summary-details-title').parentElement.open=true;
     $('rail').setAttribute('aria-label',t('설명 탐색','Explore explanation'));
     $('rail-label').textContent='EXPLORE';
     $('search').placeholder=t('구성 요소 검색','Search components');
@@ -2492,12 +2535,12 @@
         t('보라색 테두리는 현재 선택한 노드입니다.','A purple outline marks the selected node.'));
     if(!processBoard())addGroup('arrows',t('화살표','Arrows'),t('연결선의 색과 모양','Connection colors and styles'),[
       ['normal',t('호출·제어','Calls / control')],
-      ['data',t('데이터 전달','Data transfer')],
-      ['structural',t('등록·의존','Registration / dependency')],
+      ['data',t('데이터 읽기·저장·전달·발행·수신','Data read / write / transfer / publish / consume')],
+      ['structural',t('등록·의존 (실행 순서 아님)','Registration / dependency (not execution order)')],
       ['uncertain',t('추정·미확인 연결','Uncertain / unverified')],
       ['active',t('선택·설명: 같은 색, 굵은 선','Selected / explained: same color, thicker line')]
-    ],t('회색 파선·열린 화살촉은 의존 관계입니다. 노란 점선은 추정·미확인을 뜻합니다. 선택 시 관계색은 유지합니다.',
-      'Gray dashed lines with open arrowheads mark dependencies. Yellow dotted lines mark uncertain or unverified connections. Selection keeps the relationship color.'));
+    ],t('등록은 나중 선택용 연결, 의존은 구현·실행에 필요한 관계를 뜻합니다. 데이터 화살표는 각 라벨의 행동(읽기·저장·전달 등)과 방향을 따릅니다. 노란 점선은 추정·미확인이며, 선택 시 관계색을 유지합니다.',
+      'Registration links a target for later lookup; dependency means a component needs another to build or run. Data arrows follow each label’s action (read, write, pass, publish, consume) and direction. Yellow dotted lines mark uncertain or unverified connections. Selection keeps the relationship color.'));
   }
 
   function initializeCanvasResize() {
@@ -2596,11 +2639,13 @@
     $('provenance').textContent=data.provenance.kind==='synthetic' ?
       t('합성 예시 · 화면과 계약을 검증하는 데이터입니다. 실제 프로젝트 분석 결과가 아닙니다.','Synthetic example · tests the viewer contract; not a real project analysis.') :
       data.provenance.description+(data.provenance.humanReviewed?'':t(' · 사람 검토 전',' · Pending human review'));
-    for (const [key,label] of [['inputs',t('입력','INPUT')],['outputs',t('결과','OUTPUT')]]) {
-      if(!data.summary[key].length) continue;
+    for (const [key,label,missing] of [
+      ['inputs',t('입력','INPUT'),t('입력 정보 미기록','Inputs not recorded')],
+      ['outputs',t('결과','OUTPUT'),t('결과 정보 미기록','Outputs not recorded')]
+    ]) {
       if($('io').childElementCount) $('io').append(element('span','→','io-arrow'));
       const box=element('div',undefined,'io-box');
-      box.append(element('span',label,'io-tag'),element('span',data.summary[key].join(' · '),'io-text'));
+      box.append(element('span',label,'io-tag'),element('span',data.summary[key].join(' · ')||missing,'io-text'));
       $('io').append(box);
     }
     for(const [kind,link] of Object.entries(data.links)) $('links').append(linkControl(kind,link));

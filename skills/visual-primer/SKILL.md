@@ -7,9 +7,9 @@ metadata:
 
 # visual-primer
 
-Explain the user's topic to someone who knows nothing about it, using one self-contained HTML page with big pictures and few words.
+Explain the user's topic to someone who knows nothing about it—including both developers new to the codebase and non-developers—using one self-contained HTML page with big pictures and few words.
 
-The visual-primer approach assumes zero context while treating the reader as an intelligent newcomer. Introduce the real terms plainly.
+The visual-primer approach assumes zero context while treating the reader as an intelligent newcomer, matching the shared beginner-first standard across `codebase-atlas` and `code-flow`. Introduce the real terms plainly near their first use, even when linking from a behavior page, so readers arriving directly still understand the actors and terms.
 
 This skill produces the explanation artifact. Changes to the code, system, or subject being explained require a separate user request.
 

@@ -591,11 +591,16 @@ def render(data):
     font = base64.b64encode((SKILL / "templates/vendor/NotoSansKR.woff2").read_bytes()).decode("ascii")
     font_css = '@font-face{font-family:S2S;src:url(data:font/woff2;base64,' + font + ') format("woff2");font-style:normal;font-weight:400 700;font-display:swap}'
     content = TEMPLATE.read_text(encoding="utf-8")
+    ko = data["language"].lower().startswith("ko")
     replacements = {
         "__S2S_DATA__": encoded, "__S2S_LAYOUT__": vendor,
         "__S2S_NOTICES__": html.escape(notices),
         "__S2S_TITLE__": html.escape(data["summary"]["title"]),
         "__S2S_LANGUAGE__": html.escape(data["language"], quote=True),
+        "__S2S_SKIP__": "그림으로 바로 이동" if ko else "Skip to diagram",
+        "__S2S_LICENSES_TITLE__": "오픈소스 라이선스" if ko else "Open-source licenses",
+        "__S2S_NOSCRIPT__": ("이 설명서를 보려면 브라우저에서 JavaScript를 켜야 합니다. 별도 서버나 인터넷 연결은 필요하지 않습니다." if ko else
+                             "This explanation needs JavaScript enabled. No server or network connection is required."),
         "__S2S_STYLE__": font_css + "\n" + (SKILL / "templates/viewer.css").read_text(encoding="utf-8"),
         "__S2S_VIEWER__": (SKILL / "templates/viewer.js").read_text(encoding="utf-8"),
     }

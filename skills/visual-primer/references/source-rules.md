@@ -36,6 +36,7 @@ These legacy figures are not a timed workflow. Do not fall back to version 1 sil
 Set `PRIMER_ROOT` to the actual installed `visual-primer` folder and run from any directory. A sibling `code-flow` installation is discovered by its real path. Supply `--code-flow-root` if the two skills are installed separately.
 
 ~~~sh
+python3 "$PRIMER_ROOT/scripts/rules.py" doctor --code-flow-root "$FLOW_ROOT"
 python3 "$PRIMER_ROOT/scripts/rules.py" build-pair \
   --behavior-input behavior.json --input reviewed-rules.json --layout layout.json \
   --source-root /path/to/source \

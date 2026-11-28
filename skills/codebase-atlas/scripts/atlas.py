@@ -13,6 +13,7 @@ import tempfile
 from urllib.parse import quote, unquote, urlsplit
 
 SKILL = Path(__file__).resolve().parents[1]
+PROFILES = ("cli-utility", "library-sdk", "framework-plugin", "ai-agent", "data-event", "web")
 
 
 def companion(root=None):
@@ -311,9 +312,10 @@ def main(argv=None):
         init.add_argument("--" + name, required=True)
     init.add_argument("--include", dest="includes", action="append", required=True)
     init.add_argument("--exclude", dest="excludes", action="append", default=[])
-    init.add_argument("--profile", dest="profiles", action="append", required=True)
+    init.add_argument("--profile", dest="profiles", action="append", choices=PROFILES, required=True)
     init.add_argument("--language", default="ko")
     init.add_argument("--repository")
+    init.add_argument("--model")
     build = commands.add_parser("build")
     build.add_argument("input", type=Path)
     build.add_argument("--pages", type=Path)
@@ -329,7 +331,7 @@ def main(argv=None):
         s2s, author = companion(args.get("code_flow_root"))
         if action == "doctor":
             author.doctor()
-            for name in ("SKILL.md", "references/discovery.md", "references/assembly.md"):
+            for name in ("SKILL.md", "references/discovery.md", "references/assembly.md", "references/maintenance-story.md"):
                 if not (SKILL / name).is_file():
                     raise ValueError("Missing atlas resource: " + name)
             print("Atlas and shared renderer resources present; source discovery is performed by the host.")

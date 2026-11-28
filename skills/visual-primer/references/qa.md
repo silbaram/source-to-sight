@@ -76,4 +76,4 @@ Apply these when the corresponding relationship exists:
 - **Simulation test:** inputs, transitions, results, reset behavior, and stated simplifications remain understandable and correct.
 - **Reference test:** a supplied reference meaningfully influences hierarchy or teaching technique.
 
-When browser rendering is unavailable, validate markup, duplicate IDs, internal anchors, and external URLs, and report the scope of verification accurately.
+When browser rendering is unavailable, validate markup, duplicate IDs, internal anchors, and external URLs, and report the scope of verification accurately. Keep automated/visual QA distinct from actual first-reader comprehension verification; never claim newcomer comprehension is verified without an independent reader review.

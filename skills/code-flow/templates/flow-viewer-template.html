@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('s2s-atlas-theme')==='dark'?'dark':'light';}catch{document.documentElement.dataset.theme='light';}</script>
   <title>__S2S_TITLE__ · Source to Sight</title>
@@ -10,7 +11,7 @@
 </head>
 <body>
   <!-- s2s:regen — read subject, scope, language and command from s2s-data -->
-  <a class="skip" href="#canvas">Skip to diagram</a>
+  <a class="skip" href="#canvas">__S2S_SKIP__</a>
   <header class="masthead">
     <a class="brand" href="#" aria-label="Source to Sight"><span class="brand-mark" aria-hidden="true">◎</span> source to sight<span class="brand-dot">.</span></a>
     <div class="header-actions"><span id="snapshot" class="snapshot"></span><button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label"></span></button></div>
@@ -122,7 +123,7 @@
     <details id="warnings" class="warnings"><summary id="warnings-title"></summary><div id="warning-list"></div></details>
     <details id="rules-section" class="rules-section" hidden><summary id="rules-title"></summary><div id="rules-list" class="rules-list"></div></details>
     <section class="scope"><details><summary id="scope-title"></summary><div id="scope-body"></div></details></section>
-    <footer><p id="offline-note"></p><details><summary>Open-source licenses</summary><pre class="license">__S2S_NOTICES__</pre></details></footer>
+    <footer><p id="offline-note"></p><details><summary>__S2S_LICENSES_TITLE__</summary><pre class="license">__S2S_NOTICES__</pre></details></footer>
   </main>
   <div id="entry-context" class="entry-context" role="dialog" aria-modal="true" aria-labelledby="entry-context-title" hidden>
     <div class="entry-context-box">
@@ -151,7 +152,7 @@
   <p id="navigation-notice" class="navigation-notice" role="status" hidden></p>
   <div id="copy-fallback" class="copy-fallback" hidden><label for="copy-text" id="copy-label"></label><textarea id="copy-text" readonly></textarea><button id="close-copy" type="button"></button></div>
   <div id="announcement" class="announcement" role="status"></div>
-  <noscript>This explanation needs JavaScript enabled. No server or network connection is required.</noscript>
+  <noscript>__S2S_NOSCRIPT__</noscript>
   <script id="s2s-data" type="application/json">__S2S_DATA__</script>
   <script>__S2S_LAYOUT__</script>
   <script>__S2S_VIEWER__</script>

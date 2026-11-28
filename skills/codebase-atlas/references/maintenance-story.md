@@ -1,16 +1,22 @@
-# A visual explanation for the next maintainer
+# A visual explanation for first-time readers and maintainers
 
-Use this contract when authoring or improving the three-layer journey. The reader
-is new to this project. They need to locate a change, understand what it affects,
-and know which implementation and tests to inspect without first reading code.
+Use this contract when authoring or improving the three-layer journey. The shared
+audience includes both developers new to the project and non-developers. Start
+with plain-language explanations of who uses the project, what goes in and comes
+out, and what the main features do, then unfold technical composition,
+implementation locations and tests progressively without asking for a separate
+reader mode. Never drop important conditions, failure paths, or uncertainty for
+simplicity.
 
 Keep captions about the target project's work and results. Do not add paragraphs
 explaining how to read or operate the generated HTML. Clear control labels,
-interactive styling and location indicators carry navigation. Preserve analysis
-limits and missing-data states. For a documentation tool, its actual generation
-or viewer behavior still belongs in the relevant feature explanation.
+interactive styling and location indicators carry navigation. Introduce
+necessary technical terms near their first use instead of relying on hover-only
+hints. Preserve analysis limits and missing-data states. For a documentation
+tool, its actual generation or viewer behavior still belongs in the relevant
+feature explanation.
 
-## Project map: composition, then feature groups
+## Project map: purpose and features first, then composition
 
 The grouping unit is a real product capability or task: payment, order lookup,
 account creation, report generation, or another actual feature of this project.
@@ -18,22 +24,30 @@ Each group crosses the components that implement it. Do not group all controller
 all services, all databases, or the stages of reading this documentation as the
 main feature list.
 
-At the top, draw the project's actual composition: applications, packages,
-execution environments, storage and external services, with short roles and
-recorded connections. Use reviewed atlas nodes/regions/edges selected through
-`composition.regionIds` and `composition.edgeIds`. A library or skill package has
-its own topology; never invent a web server, database or provider to fit a template.
+On the first screen, establish the project's purpose and confirmed overall
+inputs/outputs (or an explicit unrecorded notice when absent) right at the top.
+Next, list capability groups directly on the same page so first-time readers
+reach real features before scrolling past internal architecture. Above each
+group's processing boxes, place its actual incoming request/data → produced
+result as a compact full-width header. When a reviewed, confirmed region
+provides a scope-matched `interface.example`, keep it accessible as an
+explicitly labeled illustrative example (never promoted to a whole-project
+scenario or mixed across unrelated regions; omitted when absent and withheld
+when unconfirmed). Then show the components responsible for that feature, with a
+short role on each box and plain-language labels on the data/request passing
+between them. For a web payment feature, source evidence might establish
+controller → service → DB write/read; these are roles inside the payment group,
+not separate feature groups. Shared components can appear in several features,
+but each preview must use that feature's exact subject/scope and checked graph.
+The builder supplies public `featureDetails` from the linked behavior documents;
+do not handwrite another unverified graph or infer a trace from a shared owner.
 
-Below it, list capability groups directly on the same page. Above each group's
-processing boxes, place its actual incoming request/data → produced result as a
-compact full-width header. Then show the components responsible for that feature,
-with a short role on each box and labels on the data/request passing between them.
-For a web payment feature, source evidence might establish controller → service →
-DB write/read; these are roles inside the payment group, not separate feature groups.
-Shared components can appear in several features, but each preview must use that
-feature's exact subject/scope and checked graph. The builder supplies public
-`featureDetails` from the linked behavior documents; do not handwrite another
-unverified graph or infer a trace from a shared owner.
+Below the capability groups, draw the project's actual technical composition:
+applications, packages, execution environments, storage and external services,
+with short roles and recorded connections. Use reviewed atlas
+nodes/regions/edges selected through `composition.regionIds` and
+`composition.edgeIds`. A library or skill package has its own topology; never
+invent a web server, database or provider to fit a template.
 
 Keep the request/result and a few responsibility boxes visible at reading size.
 In each exact behavior graph, author evidence-backed `regions` with `role: primary`
@@ -106,10 +120,13 @@ icons for the rule explanation. Never include source bodies or guessed policies.
 
 ## Review the information as well as the UI
 
-Trace a newcomer journey from a visible feature group through one processing box to its rule
-picture and back. Verify labels against source, each link against subject/scope,
-and maintenance pointers against actual files/tests. On desktop and a narrow
-screen, check that the picture precedes dense metadata, labels remain readable,
-keyboard controls work, and returning preserves context. Check both themes,
-offline use, uncertainty and absent data. Successful rendering and automation do
-not establish human comprehension or complete project coverage.
+Trace a newcomer journey from purpose and inputs/outputs through a visible
+feature group and one processing box to its rule picture and back. Verify labels
+against source, each link against subject/scope, terminology clarity for
+first-time readers, and maintenance pointers against actual files/tests. On
+desktop and a narrow screen, check that purpose, inputs/outputs and main
+features precede technical composition and dense metadata, labels remain
+readable, keyboard controls work, and returning preserves context. Check both
+themes, offline use, uncertainty and absent data. Keep implementation/automated
+verification distinct from actual first-reader comprehension review; never claim
+human comprehension without conducting and recording a reader review.
