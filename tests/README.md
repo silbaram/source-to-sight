@@ -1,5 +1,25 @@
 # Regression checks
 
+## Quick QA setup (development only)
+
+Runtime skills require only Python 3.10+ with no installed packages. For local
+development QA (Acorn static checks and all 8 Playwright browser suites),
+install the isolated dev-only dependencies inside `tests/`:
+
+```sh
+cd tests
+npm install
+npx playwright install chromium   # only needed if Chromium is not already cached
+npm run qa:all
+```
+
+Pass an output directory to `node tests/run_browser_qa.cjs build/qa-out` if you
+want to inspect the generated synthetic fixtures and screenshots afterward. You
+can still pass explicit external `playwright` or `acorn` paths to individual
+`tests/check_*.cjs` scripts without running `npm install`.
+
+---
+
 The composition/feature overview has dedicated scope and navigation checks.
 `test_feature_overview.py` verifies exact child identity with shared owners,
 render-only evidence sanitization, retained-child reuse, stale preview omission,
