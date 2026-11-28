@@ -49,8 +49,8 @@ After rendering the fixtures below, run:
 node tests/check_feature_overview_browser.cjs build/business-logic-demo /absolute/path/to/playwright
 ```
 
-It checks Korean/English, desktop/mobile and both themes: composition before
-visible feature summaries, request/result headers above reviewed responsibility
+It checks Korean/English, desktop/mobile and both themes: visible project I/O and
+feature summaries before technical composition, request/result headers above reviewed responsibility
 groups, actual boundary edges, shared-owner isolation and parallel relations.
 It checks summary → member processes → node rules, return focus, missing summaries
 without copying full detail graphs, missing detail pages and offline behavior. The older

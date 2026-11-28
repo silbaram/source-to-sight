@@ -200,10 +200,16 @@ available, with no claim of exhaustive impact or passing tests.
 ## Composition and visible feature flows
 
 `composition.regionIds` selects source-backed architectural groups; `edgeIds`
-selects actual relationships whose endpoints are visible in those groups. Render
-these before the feature list as package/service/environment/storage boxes and
-labeled connections. This graph describes architecture, not the documentation
-reading process. No web-service or external-provider categories are inferred.
+selects actual relationships whose endpoints are visible in those groups. On the
+first screen, show the project's purpose and confirmed overall inputs/outputs
+(or an explicit unrecorded notice), followed by the visible capability groups
+(with any scope-matched, confirmed `region.interface.example` kept accessible
+inside the relevant capability) and then the collapsible `Project composition`
+section below as package/service/environment/storage boxes and labeled
+connections. This graph describes architecture, not the documentation reading
+process. No web-service or external-provider categories are inferred. Rendered
+canvas pages include an offline Content-Security-Policy header matching the
+no-network contract.
 
 Keep visible prose about the target project's responsibilities, inputs, processing
 and results. Omit general instructions for reading or operating the HTML, including

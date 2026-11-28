@@ -104,8 +104,8 @@ I am using Source to Sight for the first time. Check readiness only; do not gene
 1. Tell me the root path of the project currently open.
 2. Find the actual installed paths of code-flow, codebase-atlas, and visual-primer, and check availability.
 3. Find a Python 3.10+ command and report its version and executable path.
-4. Use that Python to run the installed author.py doctor and atlas.py doctor.
-   If code-flow is installed separately, pass its actual --code-flow-root to atlas.py.
+4. Use that Python to run the installed author.py doctor, atlas.py doctor, and rules.py doctor.
+   If code-flow is installed separately, pass its actual --code-flow-root to atlas.py and rules.py.
 
 Do not modify source code or configuration. If anything is missing, report the error and the action needed.
 ```
@@ -114,7 +114,7 @@ If step 1 worked with `py` or another command instead of `python`, add that info
 
 `doctor` checks the generation tools and installed resources. It does not analyze or test your project.
 
-**Ready to continue when:** the project path is correct, all three skills are available, and both `doctor` commands finish without errors. If a skill is missing, use troubleshooting below before moving on.
+**Ready to continue when:** the project path is correct, all three skills are available, and all three `doctor` commands finish without errors. If a skill is missing, use troubleshooting below before moving on.
 
 ## 4. Create and open your first project map
 
@@ -141,10 +141,10 @@ Wait for the agent to read the source and create the files. If it asks which pac
 When generation finishes:
 
 1. Open the HTML link from the agent. If it does not open, find `build/source-to-sight/project.html` in your file manager and open it with a browser.
-2. Read the project purpose and inputs/results. **Analysis source and review scope** reports recorded items, not whole-project completeness or test coverage.
-3. Under **Project composition**, see the execution environment, packages, storage and connections.
-4. Under **Requests and processing by capability**, read each feature's incoming request, produced result and processing boxes. Select a box to inspect that exact feature step's rules and code locations.
-5. Use **Explore packages and folders** for paths and **Open all components and connections** for the complete structural diagram. Recorded test locations are not passing results.
+2. At the top of the page, read the project purpose and **Project inputs and results**. **Analysis source and review scope** reports recorded items, not whole-project completeness or test coverage.
+3. Under **Main capabilities**, read each feature's incoming request, produced result, any illustrative example, and processing boxes. Select a box to inspect that exact feature step's rules and code locations.
+4. Below the features, inspect **Project composition** for the execution environment, packages, storage and connections.
+5. Use **Packages and folders** for paths and **Open all components and connections** for the complete structural diagram. Recorded test locations are not passing results.
 
 GitHub's HTML file view is not the rendered interactive page. Download remote files and open them locally. Viewing the result needs no Node.js, Python, or web server; the interactive map needs JavaScript enabled in the browser.
 
@@ -268,7 +268,7 @@ To update Source to Sight itself, **rerun the installation command in step 2**, 
 | Symlink creation fails | Use the `--copy` installation command below and select the same agent. |
 | Skills are installed but unavailable | Check names and agent links with `npx skills ls -g`, then start a new conversation in the target project. If `$` invocation is not recognized, select the named skill through the host's skill picker. |
 | An error or old guide asks you to install `jsonschema` | An older skill copy may be loaded. Update through step 2 and check the actual paths through step 3. |
-| No HTML is generated | Ask the agent to inspect the complete error, Python executable and version, and both installed `doctor` results. |
+| No HTML is generated | Ask the agent to inspect the complete error, Python executable and version, and all three installed `doctor` results. |
 | You cannot find the HTML | Ask the agent for its absolute path. Look in the target project's output folder, not the skill installation folder. |
 | A detail still shows a generation request | Send step 5's request, generate the detail, rebuild the map, and refresh. |
 | There is no rules page | Check that you requested step 6 and installed `visual-primer`. If the skills came from different releases, repeat step 2 to update all three together. |
