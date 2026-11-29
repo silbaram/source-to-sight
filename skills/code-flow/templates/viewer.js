@@ -1088,7 +1088,7 @@
     $('back').hidden=!history.length;
     if(!isAtlas) {
       $('show-connections').hidden=view!=='structure';
-      $('show-connections').textContent=showConnections?t('연결 닫기','Hide connections'):t('연결 보기','Show connections');
+      $('show-connections').textContent=showConnections?t('연결선 숨기기','Hide links'):t('연결선','Links');
       $('show-connections').setAttribute('aria-pressed',String(showConnections));
       $('diagram-title').textContent=view==='flow'?t('처리 순서 따라가기','Follow the processing path'):processBoard()?t('무엇을 처리하나요?','What happens here?'):t('처리 간 연결','Connections between operations');
       $('diagram-hint').hidden=false;
@@ -1504,7 +1504,7 @@
     if(isAtlas)return;
     const groups=data.regions.filter(group=>group.role==='primary');
     $('process-context').hidden=false;
-    $('process-groups-label').textContent=t('기능 요약과 같은 처리 묶음','Processing groups from the feature summary');
+    $('process-groups-label').textContent=t('묶음','Groups');
     $('process-groups-label').hidden=!groups.length;
     $('process-groups').setAttribute('aria-label',t('처리 묶음 선택','Choose a processing group'));
     for(const group of groups) {
@@ -1518,7 +1518,7 @@
       });
       $('process-groups').append(button);
     }
-    $('process-path-label').textContent=t('경로 선택','Choose a path');
+    $('process-path-label').textContent=t('경로','Path');
     $('process-path-control').hidden=!data.scenarios.length;
     data.scenarios.forEach((scenario,index)=>{
       const option=element('option',scenarioTitle(scenario));option.value=index;
@@ -2207,10 +2207,10 @@
       'entry-route':t('프로젝트 둘러보기','EXPLORE THE PROJECT'),
       'entry-toc-title':t('이 문서의 내용','On this page'),
       'entry-title':t('프로젝트는 어떤 영역으로 구성되어 있나요?','What areas make up the project?'),
-      'entry-summary-title':t('프로젝트 전체의 입력과 결과','Project inputs and results'),
-      'entry-diagram':t('전체 구성·연결 관계도 열기','Open all components and connections'),
+      'entry-summary-title':t('입력과 결과','Inputs & outputs'),
+      'entry-diagram':t('전체 관계도','Full diagram'),
       'entry-catalog-title':t('기능 목록에서 찾기','Find in the capability catalog'),
-      'entry-palette-open':t('통합 검색 · Ctrl / ⌘ K','Find anything · Ctrl / ⌘ K'),
+      'entry-palette-open':t('검색 · Ctrl / ⌘ K','Search · Ctrl / ⌘ K'),
       'entry-palette-label':t('기능·구성 요소·경로 찾기','Find capabilities, components or paths'),
       'entry-palette-close':t('닫기','Close'),
       'entry-structure-title':t('함께 살펴볼 구성','Other components'),
@@ -2365,8 +2365,8 @@
     $('overview').textContent=data.layer==='atlas'?t('◈ 전체 구성','◈ Overview'):t('◈ 설명 범위의 구성','◈ Scoped overview');
     $('list-title').textContent=t('구성 요소 목록','Components')+' · '+data.nodes.length;
     $('flows-title').textContent=t('처리 경로','PROCESSING PATHS');
-    $('structure').textContent=isAtlas?t('전체 연결 보기','All connections'):t('처리 내용 보기','Operations');
-    $('workflow').textContent=t('처리 순서 따라가기','Follow a path');
+    $('structure').textContent=isAtlas?t('전체 연결','All links'):t('처리 카드','Cards');
+    $('workflow').textContent=t('순서 따라가기','Walkthrough');
     $('workflow').hidden=!data.scenarios.length;$('flow-list').hidden=!data.scenarios.length;
     $('view-switch').setAttribute('aria-label',t('설명 관점','Explanation view'));
     $('story-note').textContent=t('설명 순서 · 실제 실행 기록이 아닙니다','Explanation sequence · not a recorded execution');
