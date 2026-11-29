@@ -307,19 +307,41 @@
     if(transfers.length) {
       const picture=element('div',undefined,'node-data-picture');
       picture.setAttribute('aria-label',t('이 처리에 들어오고 나가는 데이터','Data entering and leaving this step'));
-      for(const [direction,label] of [['in',t('받는 데이터','Receives')],['out',t('보내는 데이터','Sends')]]) {
-        const box=element('div',undefined,'node-data-side');box.append(element('h3',label));
+      const buildSide=(direction,badge,label)=>{
+        const box=element('div',undefined,'node-data-side node-data-'+direction);
         const matches=transfers.filter(edge=>direction==='in'?edge.to===node.id:edge.from===node.id);
+        const head=element('div',undefined,'node-data-head');
+        head.append(element('span',badge,'node-data-badge'),element('h3',label));
+        if(matches.length)head.append(element('span',String(matches.length),'node-data-count'));
+        box.append(head);
         for(const edge of matches) {
           const button=entryButton(undefined,()=>showItem(edge,true),'node-data-item');
-          button.append(element('strong',edge.label),element('small',nodeMap.get(direction==='in'?edge.from:edge.to).label));
+          const peer=nodeMap.get(direction==='in'?edge.from:edge.to).label;
+          const peerTag=element('span',(direction==='in'?'← ':'→ ')+peer,'node-data-peer');
+          button.append(peerTag,element('strong',edge.label));
           if(edge.displayStatus!=='confirmed')button.append(statusBadge(edge));
           box.append(button);
         }
-        if(!matches.length)box.append(element('small',t('연결 미기록','Not recorded')));
-        picture.append(box);
-        if(direction==='in')picture.append(element('span','↓','node-data-arrow'));
-      }
+        if(!matches.length)box.append(element('p',t('기록된 연결 없음','Not recorded'),'node-data-empty'));
+        return box;
+      };
+      const connector=direction=>{
+        const wrap=element('div',undefined,'node-data-connector node-data-connector-'+direction);
+        wrap.setAttribute('aria-hidden','true');
+        wrap.append(element('span','↓','node-data-arrow'));
+        return wrap;
+      };
+      const hub=element('div',undefined,'node-data-hub');
+      const hubHead=element('div',undefined,'node-data-head');
+      hubHead.append(element('span',t('처리','Process'),'node-data-badge'),element('span',node.roleLabel,'node-data-hub-role'));
+      hub.append(hubHead,element('strong',node.label,'node-data-hub-title'));
+      picture.append(
+        buildSide('in',t('입력','Input'),t('받는 데이터','Receives')),
+        connector('in'),
+        hub,
+        connector('out'),
+        buildSide('out',t('결과','Output'),t('보내는 데이터','Sends'))
+      );
       parent.append(picture);
     }
     const rules=data.rules.filter(rule=>rule.nodeIds.includes(node.id));
