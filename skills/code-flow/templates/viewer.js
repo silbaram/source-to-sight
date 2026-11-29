@@ -437,6 +437,103 @@
     for(const path of drawings[kind]||drawings.component)icon.append(svg('path',{d:path}));
     return icon;
   }
+  function nodeShapeKey(node) {
+    if(!isAtlas&&node.operation) {
+      const targetKind=node.operation.targetKind;
+      if(targetKind==='database')return 'database';
+      if(targetKind==='file')return 'artifact';
+      if(targetKind==='queue')return 'queue';
+      if(targetKind==='api'||targetKind==='service')return 'api';
+      if(targetKind==='cache')return 'cache';
+      if(node.operation.kind==='decide')return 'decide';
+      if(node.operation.kind==='stop')return 'stop';
+    }
+    if(node.kind==='artifact')return 'artifact';
+    if(node.kind==='actor')return 'actor';
+    if(node.kind==='boundary')return 'boundary';
+    if(node.kind==='state')return 'state';
+    return 'component';
+  }
+  function roundedRectPath(x,y,w,h,r) {
+    const cr=Math.min(r,w/2,h/2);
+    return `M ${x+cr} ${y} H ${x+w-cr} A ${cr} ${cr} 0 0 1 ${x+w} ${y+cr} V ${y+h-cr} A ${cr} ${cr} 0 0 1 ${x+w-cr} ${y+h} H ${x+cr} A ${cr} ${cr} 0 0 1 ${x} ${y+h-cr} V ${y+cr} A ${cr} ${cr} 0 0 1 ${x+cr} ${y} Z`;
+  }
+  function buildNodeShape(shape,w,h,legend=false) {
+    const p=legend?1.2:1.5,W=Math.max(4,w-2*p),H=Math.max(4,h-2*p);
+    const frame=svg('svg',{class:legend?'legend-node '+shape:'node-shape',viewBox:`0 0 ${w} ${h}`,width:w,height:h,'aria-hidden':'true'});
+    let clip='',outline='',extras=[];
+    if(shape==='database') {
+      const rx=W/2,ry=legend?4.2:Math.min(11,Math.max(7,Math.round(h*0.095)));
+      clip=`M ${p} ${p+ry} A ${rx} ${ry} 0 0 1 ${w-p} ${p+ry} V ${h-p-ry} A ${rx} ${ry} 0 0 1 ${p} ${h-p-ry} Z`;
+      outline=clip;
+      const cap=`M ${p} ${p+ry} A ${rx} ${ry} 0 0 1 ${w-p} ${p+ry} A ${rx} ${ry} 0 0 1 ${p} ${p+ry} Z`;
+      const rim=`M ${p} ${p+ry} A ${rx} ${ry} 0 0 0 ${w-p} ${p+ry}`;
+      extras=[svg('path',{class:'node-shape-accent',d:cap}),svg('path',{class:'node-shape-detail',d:rim})];
+    } else if(shape==='artifact') {
+      const f=legend?7:Math.min(22,Math.max(16,Math.round(Math.min(w,h)*0.16))),r=legend?2.5:8;
+      clip=`M ${p+r} ${p} H ${w-p-f} L ${w-p} ${p+f} V ${h-p-r} Q ${w-p} ${h-p} ${w-p-r} ${h-p} H ${p+r} Q ${p} ${h-p} ${p} ${h-p-r} V ${p+r} Q ${p} ${p} ${p+r} ${p} Z`;
+      outline=clip;
+      const flap=`M ${w-p-f} ${p} V ${p+f} H ${w-p} Z`;
+      extras=[svg('path',{class:'node-shape-accent',d:flap}),svg('path',{class:'node-shape-detail',d:`M ${w-p-f} ${p} V ${p+f} H ${w-p}`})];
+    } else if(shape==='queue') {
+      const rx=legend?4.5:Math.min(13,Math.max(9,Math.round(w*0.045))),ry=H/2;
+      clip=`M ${p+rx} ${p} H ${w-p-rx} A ${rx} ${ry} 0 0 1 ${w-p-rx} ${h-p} H ${p+rx} A ${rx} ${ry} 0 0 1 ${p+rx} ${p} Z`;
+      outline=clip;
+      const mouth=`M ${w-p-rx} ${p} A ${rx} ${ry} 0 0 1 ${w-p-rx} ${h-p} A ${rx} ${ry} 0 0 1 ${w-p-rx} ${p} Z`;
+      const rim=`M ${w-p-rx} ${p} A ${rx} ${ry} 0 0 0 ${w-p-rx} ${h-p}`;
+      extras=[svg('path',{class:'node-shape-accent',d:mouth}),svg('path',{class:'node-shape-detail',d:rim})];
+    } else if(shape==='decide') {
+      const c=legend?6.5:Math.min(18,Math.max(14,Math.round(w*0.065)));
+      clip=`M ${p+c} ${p} H ${w-p-c} L ${w-p} ${h/2} L ${w-p-c} ${h-p} H ${p+c} L ${p} ${h/2} Z`;
+      outline=clip;
+    } else if(shape==='api') {
+      const c=legend?5.5:14;
+      clip=`M ${p+c} ${p} H ${w-p-c} L ${w-p} ${p+c} V ${h-p-c} L ${w-p-c} ${h-p} H ${p+c} L ${p} ${h-p-c} V ${p+c} Z`;
+      outline=clip;
+    } else if(shape==='cache') {
+      const c=legend?6:16,r=legend?2:7;
+      clip=`M ${p+c} ${p} H ${w-p-r} Q ${w-p} ${p} ${w-p} ${p+r} V ${h-p-c} L ${w-p-c} ${h-p} H ${p+r} Q ${p} ${h-p} ${p} ${h-p-r} V ${p+c} Z`;
+      outline=clip;
+    } else if(shape==='actor'||shape==='stop') {
+      const r=legend?H/2:Math.min(H/2,32);
+      clip=roundedRectPath(p,p,W,H,r);
+      outline=clip;
+      if(shape==='stop') {
+        const inset=legend?2.8:4.5;
+        extras=[svg('path',{class:'node-shape-detail',d:roundedRectPath(p+inset,p+inset,W-inset*2,H-inset*2,Math.max(2,r-inset))})];
+      }
+    } else if(shape==='boundary') {
+      const r=legend?7:Math.min(H/2,20);
+      clip=roundedRectPath(p,p,W,H,r);
+      outline=clip;
+    } else if(shape==='state') {
+      const r=legend?6:16,inset=legend?2.8:4.5;
+      clip=roundedRectPath(p,p,W,H,r);
+      outline=clip;
+      extras=[svg('path',{class:'node-shape-detail',d:roundedRectPath(p+inset,p+inset,W-inset*2,H-inset*2,Math.max(2,r-inset))})];
+    } else {
+      const tabW=legend?6:11,tabH=legend?4:11,tabHalf=tabW/2,r=legend?3:10;
+      const bx=p+tabHalf,t1y=Math.round(h*0.3-tabH/2),t2y=Math.round(h*0.7-tabH/2);
+      clip=`M ${bx+r} ${p} H ${w-p-r} Q ${w-p} ${p} ${w-p} ${p+r} V ${h-p-r} Q ${w-p} ${h-p} ${w-p-r} ${h-p} H ${bx+r} Q ${bx} ${h-p} ${bx} ${h-p-r} V ${t2y+tabH} H ${p} V ${t2y} H ${bx} V ${t1y+tabH} H ${p} V ${t1y} H ${bx} V ${p+r} Q ${bx} ${p} ${bx+r} ${p} Z`;
+      outline=roundedRectPath(bx,p,w-p-bx,H,r);
+      extras=[
+        svg('rect',{class:'node-shape-tab',x:p,y:t1y,width:tabW,height:tabH,rx:legend?1:2}),
+        svg('rect',{class:'node-shape-tab',x:p,y:t2y,width:tabW,height:tabH,rx:legend?1:2})
+      ];
+    }
+    if(legend)frame.append(svg('path',{class:'node-shape-fill',d:outline}));
+    frame.append(svg('path',{class:'node-shape-outline'+(shape==='boundary'?' node-shape-dashed':''),d:outline}));
+    for(const extra of extras)frame.append(extra);
+    return {svg:frame,clip};
+  }
+  function attachNodeShape(button,w,h) {
+    const shape=button.dataset.shape||'component';
+    const built=buildNodeShape(shape,w,h,false);
+    const old=button.querySelector('.node-shape');
+    if(old)old.remove();
+    button.prepend(built.svg);
+    button.style.clipPath=`path('${built.clip}')`;
+  }
   function smoothPath(points) {
     if(points.length<=2)return points.map((p,i)=>(i?'L ':'M ')+p.x+' '+p.y).join(' ');
     let d='M '+points[0].x+' '+points[0].y;
@@ -448,8 +545,8 @@
     return d+' L '+last.x+' '+last.y;
   }
   function renderProcessNode(node) {
-    const info=operationInfo(node),button=element('button',undefined,'node '+node.displayStatus+(isAtlas?'':' semantic-node'));
-    button.type='button';button.dataset.id=node.id;button.dataset.kind=node.kind;
+    const info=operationInfo(node),button=element('button',undefined,'node has-shape '+node.displayStatus+(isAtlas?'':' semantic-node'));
+    button.type='button';button.dataset.id=node.id;button.dataset.kind=node.kind;button.dataset.shape=nodeShapeKey(node);
     button.setAttribute('aria-label',node.label+' — '+(isAtlas?'':info.label+' · ')+labels[node.displayStatus]);
     if(!isAtlas) {
       button.dataset.operationKind=info.kind;
@@ -529,7 +626,7 @@
     graph.setGraph({rankdir:mobile ? 'TB' : 'LR', nodesep:grouped?112:46, edgesep:24, ranksep:grouped?112:86, marginx:40, marginy:38});
     graph.setDefaultEdgeLabel(() => ({}));
     for (const n of visible) {
-      const height = isAtlas?106+Math.max(0,wrap(n.label,12).length-1)*20:nodeElements.get(n.id).offsetHeight;
+      const height = isAtlas?Math.max(108+Math.max(0,wrap(n.label,12).length-1)*20,nodeElements.get(n.id).offsetHeight):nodeElements.get(n.id).offsetHeight;
       graph.setNode(layoutNodes.get(n.id), {width:nodeWidth, height});
     }
     const layoutGroups=new Map(groups.map((r,i)=>[r.id,'s2s-region-'+i]));
@@ -629,6 +726,7 @@
       const button = nodeElements.get(n.id);
       button.style.cssText = 'left:'+(position.x+dx-position.width/2)+'px;top:'+
         (position.y+dy-position.height/2)+'px;width:'+position.width+'px;height:'+position.height+'px';
+      attachNodeShape(button,position.width,position.height);
     }
     graphWidth = width; graphHeight = height;
     if (!laidOut) { fit(true); laidOut = true; }
@@ -2693,7 +2791,7 @@
         const item=element('li',undefined,'legend-item');
         let sample;
         if(key==='operations')sample=operationIcon(kind);
-        else if(key==='nodes')sample=element('span',undefined,'legend-node '+kind);
+        else if(key==='nodes')sample=buildNodeShape(kind,34,24,true).svg;
         else {
           sample=svg('svg',{class:'legend-arrow '+kind,viewBox:'0 0 36 16',width:36,height:16});
           sample.append(svg('path',{class:'legend-arrow-shaft',d:'M 1 8 H 28'}),
@@ -2710,15 +2808,21 @@
         [...operations.values()].map(info=>[info.icon,info.label]),
         t('대상과 설명은 카드에 표시합니다. 카드 위치는 실행 순서가 아닙니다.','Targets and explanations appear on each card. Card positions do not imply execution order.'));
     }
-    const kinds=new Set(data.nodes.map(node=>node.kind));
-    const nodeEntries=[['normal',t('구성 요소','Component')],['selected',t('선택한 노드','Selected node')]];
-    if(kinds.has('boundary'))nodeEntries.push(['boundary',t('처리 경계·종료','Processing boundary / end')]);
-    if(kinds.has('state'))nodeEntries.push(['state',t('상태','State')]);
-    if(kinds.has('actor'))nodeEntries.push(['actor',t('참여자','Actor')]);
-    if(kinds.has('artifact'))nodeEntries.push(['artifact',t('파일·데이터','File / data')]);
-    addGroup('nodes',t('노드','Nodes'),t('상자와 왼쪽 세로선','Boxes and left bars'),nodeEntries,
-      kinds.has('boundary')?t('노란 세로선은 경계·종료를 뜻하며, 오류 발생 표시는 아닙니다.',
-        'A yellow bar marks a boundary or end, not a live error.'):
+    const shapes=new Set(data.nodes.map(node=>nodeShapeKey(node)));
+    const nodeEntries=[['component',t('구성 요소','Component')],['selected',t('선택한 노드','Selected node')]];
+    if(shapes.has('database'))nodeEntries.push(['database',t('DB · 저장소','Database')]);
+    if(shapes.has('artifact'))nodeEntries.push(['artifact',t('파일·문서','File / document')]);
+    if(shapes.has('queue'))nodeEntries.push(['queue',t('메시지 큐','Queue')]);
+    if(shapes.has('api'))nodeEntries.push(['api',t('외부 API·서비스','API / service')]);
+    if(shapes.has('cache'))nodeEntries.push(['cache',t('캐시','Cache')]);
+    if(shapes.has('decide'))nodeEntries.push(['decide',t('조건 판단','Decision')]);
+    if(shapes.has('boundary'))nodeEntries.push(['boundary',t('처리 경계·종료','Processing boundary / end')]);
+    if(shapes.has('stop')&&!shapes.has('boundary'))nodeEntries.push(['stop',t('종료','Stop')]);
+    if(shapes.has('state'))nodeEntries.push(['state',t('상태','State')]);
+    if(shapes.has('actor'))nodeEntries.push(['actor',t('참여자','Actor')]);
+    addGroup('nodes',t('노드','Nodes'),t('도형 모양으로 역할 구분','Shapes show roles'),nodeEntries,
+      shapes.has('boundary')?t('노란 점선 테두리는 경계·종료를 뜻하며, 오류 발생 표시는 아닙니다.',
+        'A yellow dashed outline marks a boundary or end, not a live error.'):
         t('보라색 테두리는 현재 선택한 노드입니다.','A purple outline marks the selected node.'));
     if(!processBoard())addGroup('arrows',t('화살표','Arrows'),t('연결선의 색과 모양','Connection colors and styles'),[
       ['normal',t('호출·제어','Calls / control')],
