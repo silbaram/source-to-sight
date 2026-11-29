@@ -372,6 +372,31 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 .feature-project .feature-example[open]{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .feature-project .feature-process{margin-top:16px}
 .feature-project .feature-step{background:var(--surface)}
+.feature-project .entry-toc-group{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding:12px 12px 4px;user-select:none}
+.feature-project .feature-home-heading{font-size:14px;font-weight:700;color:var(--muted);margin:6px 0 12px}
+.feature-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.feature-home-card{display:flex;flex-direction:column;align-items:start;gap:8px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease;min-width:0;overflow-wrap:anywhere}
+.feature-home-card:hover{border-color:var(--accent);box-shadow:var(--node-shadow)}
+.feature-home-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.feature-home-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.feature-home-num{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:6px;font-variant-numeric:tabular-nums}
+.feature-home-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;border-radius:5px}
+.feature-home-card>strong{font-size:16px;line-height:1.45}
+.feature-home-summary{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0}
+.feature-home-io{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;width:100%;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:11px;line-height:1.5;color:var(--ink);margin-top:2px}
+.feature-home-arrow{color:var(--accent);font-weight:700}
+.feature-home-action{font-size:11.5px;font-weight:600;color:var(--accent);margin-top:auto;padding-top:6px}
+.feature-pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.feature-pager-steps{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.feature-pager button{font-size:12px;padding:7px 12px;border-radius:8px}
+.feature-pager-home{background:transparent;color:var(--muted)}
+.feature-composition-panel .entry-panel-title{font-size:16px;font-weight:700;margin:0 0 14px;color:var(--ink)}
+.feature-project .entry-reference{border-top:0;margin-top:0}
+.feature-project .entry-reference>summary{padding-top:4px}
+.feature-project .entry-reference>h2{padding-top:4px}
+@media(max-width:1100px){
+  .feature-project .entry-toc-group{display:none}
+}
 @media(max-width:720px){
   .feature-project .intro{padding:14px 16px 8px}
   .feature-project .intro h1{font-size:24px;line-height:1.3}
@@ -389,10 +414,9 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
   .feature-project .entry-heading{margin-bottom:8px;gap:8px}
   .feature-project .entry-heading h2{font-size:20px}
   .feature-project .entry-tools button{min-height:36px;padding:6px 8px}
-  .feature-project .feature-jumps{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;padding-bottom:6px;scrollbar-width:thin}
-  .feature-project .feature-jumps a{flex-shrink:0;white-space:nowrap;padding:4px 8px}
-  .feature-project .feature-overview{padding:20px 0 8px}
-  .feature-project .feature-overview:first-of-type{padding-top:6px}
+  .feature-home-grid{gap:10px}
+  .feature-home-card{padding:14px}
+  .feature-project .feature-overview{padding:8px 0}
 }
 @media(max-width:900px){
   .legend{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -802,7 +826,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   let entryTab='roles', entryQuery='', entryGroup='', entryAvailability='', entrySelected=null;
   let entryObserver=null, entryTocTargets=[], entryTocFrame=null;
   let closeEntryPalette=()=>{}, closeEntryContext=()=>{}, openEntryContext=()=>{};
-  let entryArea=null;
+  let entryArea=null, entrySection='overview';
+  const pagedEntry=()=>isAtlas&&!!data.composition;
   const itemMap = new Map([...data.nodes,...data.edges,...data.rules,...data.regions,...data.stateTransitions,...subjectMap.values()].map(item=>[item.id,item]));
   const incomingAtlas=new URLSearchParams(location.search).get('s2s-atlas');
   const returnAtlas=incomingAtlas?.startsWith('#s2s=1&')&&incomingAtlas.length<16000?incomingAtlas:null;
@@ -1958,6 +1983,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         entryAvailability=restored.availability||'';entrySelected=restored.feature||null;
         entryArea=restored.area||null;
         if(entrySelected)entryArea=regionOwner(subjectMap.get(entrySelected).nodeId)?.id||null;
+        if(pagedEntry())entrySection=entrySelected?'feature:'+entrySelected:'overview';
         renderEntryFilters();
       }
       applyAtlasView();
@@ -2041,7 +2067,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     coverage.title=t('이 지도에 기록된 구성 요소·구역·기능·경로의 확인 비율입니다. 프로젝트 전체나 테스트 커버리지가 아닙니다.','Review status of components, regions, capabilities and paths recorded in this map; not repository-wide or test coverage.');
     $('atlas-summary').append(coverage);
     const scope=element('button',t('분석 범위와 한계 ▸','Analysis scope and limits ▸'));scope.type='button';scope.addEventListener('click',()=>{
-      if(view==='overview'&&!$('atlas-entry').hidden)focusEntry($('entry-gaps-title'));
+      if(view==='overview'&&!$('atlas-entry').hidden) {
+        if(pagedEntry())openEntrySection('gaps');
+        else focusEntry($('entry-gaps-title'));
+      }
       else {const section=$('scope-title').parentElement;section.open=true;section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'});}
     });$('atlas-summary').append(scope);
     $('atlas-regions-title').textContent=t('책임 구역','RESPONSIBILITIES');$('atlas-regions-title').hidden=!data.regions.length;
@@ -2440,25 +2469,140 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     return article;
   }
+  function renderFeatureHome(details) {
+    const section=element('section',undefined,'feature-overview-home');
+    section.dataset.entryPanel='overview';
+    if(!data.subjects.length) {
+      section.append(element('p',t('기록된 주요 기능이 없습니다.','No main capabilities are recorded.'),'entry-note'));
+      return section;
+    }
+    const label=element('h3',t('주요 기능 살펴보기','Explore main capabilities'),'feature-home-heading');
+    section.append(label);
+    const grid=element('div',undefined,'feature-home-grid');
+    data.subjects.forEach((subject,index)=>{
+      const child=details.get(subject.id);
+      const button=element('button',undefined,'feature-home-card');
+      button.type='button';
+      button.dataset.openFeature=subject.id;
+      const top=element('div',undefined,'feature-home-card-top');
+      top.append(element('span',String(index+1).padStart(2,'0'),'feature-home-num'));
+      if(subjectMap.get(subject.id).displayStatus!=='confirmed')top.append(statusBadge(subjectMap.get(subject.id)));
+      else if(!child)top.append(element('span',t('상세 준비 전','Detail pending'),'feature-home-tag'));
+      button.append(top,element('strong',subject.label));
+      button.append(element('p',subject.summary||child?.summary.purpose||nodeMap.get(subject.nodeId).summary,'feature-home-summary'));
+      if(child) {
+        const io=element('div',undefined,'feature-home-io');
+        io.append(
+          element('span',child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
+          element('span','→','feature-home-arrow'),
+          element('span',child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
+        );
+        button.append(io);
+      }
+      button.append(element('span',t('기능 화면 열기 →','Open capability →'),'feature-home-action'));
+      button.addEventListener('click',()=>openEntrySection('feature:'+subject.id));
+      grid.append(button);
+    });
+    section.append(grid);
+    return section;
+  }
+  function applyEntrySection({focus=false}={}) {
+    if(!pagedEntry())return;
+    const validFeatures=new Set(data.subjects.map(s=>'feature:'+s.id));
+    const valid=new Set(['overview','composition','catalog','files','gaps',
+      ...(data.scenarios.length?['recorded-flow']:[]),
+      ...(data.rules.length?['recorded-cautions']:[]),
+      ...validFeatures]);
+    if(!valid.has(entrySection))entrySection='overview';
+    const isFeature=entrySection.startsWith('feature:');
+    $('entry-purpose').hidden=entrySection!=='overview';
+    const stage=$('entry-map-stage');
+    const inStage=entrySection==='overview'||entrySection==='composition'||isFeature;
+    $('entry-map').hidden=!inStage;
+    for(const panel of stage.querySelectorAll(':scope > [data-entry-panel]')) {
+      panel.hidden=panel.dataset.entryPanel!==entrySection;
+    }
+    $('entry-catalog').hidden=entrySection!=='catalog';
+    if(entrySection==='catalog')$('entry-catalog').open=true;
+    $('entry-recorded-flow').hidden=entrySection!=='recorded-flow'||!data.scenarios.length;
+    $('entry-recorded-cautions').hidden=entrySection!=='recorded-cautions'||!data.rules.length;
+    $('entry-files-section').hidden=entrySection!=='files';
+    if(entrySection==='files')$('entry-files-section').open=true;
+    $('entry-gaps').hidden=entrySection!=='gaps';
+    const titles={
+      overview:t('개요','Overview'),
+      composition:t('프로젝트 구성','Project composition'),
+      'recorded-flow':t('기록된 처리 흐름','Recorded processing flow'),
+      'recorded-cautions':t('기록된 판단 기준과 주의사항','Recorded rules and cautions'),
+      catalog:t('기능 목록','Capability catalog'),
+      files:t('패키지·폴더 구조','Packages and folders'),
+      gaps:t('분석 범위와 한계','Analysis scope and open questions')
+    };
+    $('entry-title').textContent=isFeature?t('주요 기능','Main capabilities'):titles[entrySection];
+    for(const item of entryTocTargets) {
+      const active=item.section===entrySection;
+      item.button.parentElement.classList.toggle('current',active);
+      if(active)item.button.setAttribute('aria-current','location');
+      else item.button.removeAttribute('aria-current');
+    }
+    if(focus) {
+      const target=isFeature?stage.querySelector(`[data-entry-panel="${CSS.escape(entrySection)}"] .feature-heading`):
+        entrySection==='composition'?stage.querySelector('[data-entry-panel="composition"] .entry-panel-title'):
+        entrySection==='overview'?$('title'):
+        entrySection==='catalog'?$('entry-catalog-title'):
+        entrySection==='files'?$('entry-files-title'):
+        entrySection==='gaps'?$('entry-gaps-title'):
+        entrySection==='recorded-flow'?$('entry-recorded-flow-title'):
+        entrySection==='recorded-cautions'?$('entry-recorded-cautions-title'):$('entry-title');
+      if(target) {
+        if(!target.matches('summary')&&!target.hasAttribute('tabindex'))target.tabIndex=-1;
+        focusEntry(target);
+      }
+    }
+  }
+  function openEntrySection(section,{focus=true,sync=true}={}) {
+    if(!pagedEntry())return;
+    closeEntryContext(false);closeEntryPalette(false);
+    entrySection=section;
+    if(section.startsWith('feature:')) {
+      entrySelected=section.slice(8);
+    } else if(sync) {
+      entrySelected=null;
+    }
+    updateEntrySelection();
+    applyEntrySection({focus});
+    if(sync)syncLocation();
+  }
   function renderFeatureProject(stage) {
     entryArea=null;document.body.classList.add('feature-project');document.body.classList.remove('atlas-scoped');
     $('entry-area-breadcrumb').replaceChildren();$('entry-reading-path').replaceChildren();
     const projectIo=document.querySelector('.entry-project-io');
     if(projectIo)projectIo.open=true;
-    $('entry-title').textContent=t('주요 기능','Main capabilities');
-    const jumps=element('nav',undefined,'feature-jumps');jumps.setAttribute('aria-label',t('기능으로 바로 이동','Jump to a capability'));
-    for(const subject of data.subjects){const jump=element('a',subject.label);jump.href='#'+new URLSearchParams({s2s:'1',subject:data.subject.id,view:'overview',feature:subject.id}).toString();jumps.append(jump);}
-    if(jumps.childElementCount)stage.append(jumps);
     const details=new Map((data.featureDetails||[]).map(child=>[child.subject.id,child]));
-    data.subjects.forEach((subject,index)=>stage.append(renderFeatureOverview(subject,details.get(subject.id),index)));
-    const compositionBox=element('details',undefined,'entry-reference feature-composition');
-    compositionBox.open=true;
-    const compSummary=element('summary',t('프로젝트 구성','Project composition'));
-    compSummary.id='entry-composition-title';compSummary.dataset.entryToc='';
-    compositionBox.append(compSummary,renderComposition());
-    stage.append(compositionBox);
+    stage.append(renderFeatureHome(details));
+    data.subjects.forEach((subject,index)=>{
+      const article=renderFeatureOverview(subject,details.get(subject.id),index);
+      article.dataset.entryPanel='feature:'+subject.id;
+      const pager=element('nav',undefined,'feature-pager');
+      pager.setAttribute('aria-label',t('기능 간 이동','Navigate capabilities'));
+      pager.append(entryButton(t('← 개요로','← Overview'),()=>openEntrySection('overview'),'feature-pager-home'));
+      const pair=element('div',undefined,'feature-pager-steps');
+      const prev=data.subjects[index-1],next=data.subjects[index+1];
+      if(prev)pair.append(entryButton('← '+prev.label,()=>openEntrySection('feature:'+prev.id)));
+      if(next)pair.append(entryButton(next.label+' →',()=>openEntrySection('feature:'+next.id)));
+      pager.append(pair);
+      article.append(pager);
+      stage.append(article);
+    });
+    const compositionPanel=element('section',undefined,'feature-composition-panel');
+    compositionPanel.dataset.entryPanel='composition';
+    const compHeading=element('h3',t('실행 환경·패키지·저장소 구성','Architecture and component composition'),'entry-panel-title');
+    compHeading.id='entry-composition-title';compHeading.tabIndex=-1;
+    compositionPanel.append(compHeading,renderComposition());
+    stage.append(compositionPanel);
     updateEntrySelection();
     renderToc();
+    applyEntrySection({focus:false});
   }
   function renderEntryMap() {
     if(!isAtlas||data.analysis.status==='insufficient')return;
@@ -2541,6 +2685,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const item=[...$('entry-files').querySelectorAll('.entry-tree-item')].find(el=>el.dataset.structureId===id);
     if(!item)return;
     closeEntryContext(false);closeEntryPalette(false);
+    if(pagedEntry())openEntrySection('files',{focus:false,sync:false});
     $('entry-files-section').open=true;
     for(let parent=item;parent&&parent!==$('entry-files');parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
     focusEntry(item.querySelector('summary'));
@@ -2568,7 +2713,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const alerts=$('entry-alerts');alerts.replaceChildren();alerts.hidden=!limits.length;
     if(limits.length) {
       alerts.append(element('span',t('분석 범위','ANALYSIS SCOPE'),'entry-alert-label'),element('p',limits[0]),
-        entryButton(t('분석 범위 보기','Review scope'),()=>focusEntry($('entry-gaps-title'))));
+        entryButton(t('분석 범위 보기','Review scope'),()=>{
+          if(pagedEntry())openEntrySection('gaps');
+          else focusEntry($('entry-gaps-title'));
+        }));
     }
   }
   function renderEntryFilters() {
@@ -2662,8 +2810,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(!card)return;
     // Search/tree navigation has a new return destination. Direct card clicks
     // leave the page still, including when it is only partly in the viewport.
-    if(reset)card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-    if(inspect)openEntryContext(card.querySelector('.entry-select'));
+    if(reset&&(!pagedEntry()||entrySection==='catalog'))card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    const returnTarget=pagedEntry()&&entrySection!=='catalog'?(document.activeElement&&document.activeElement!==document.body?document.activeElement:$('entry-title')):card.querySelector('.entry-select');
+    if(inspect)openEntryContext(returnTarget);
     else focusEntry(card);
   }
   function initializeEntryContext() {
@@ -2830,7 +2979,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(!body.childElementCount)body.append(element('p',t('기록된 미확인 항목이 없습니다.','No unresolved items are recorded.')));
   }
   function updateEntryToc() {
-    if(view!=='overview'||$('atlas-entry').hidden)return;
+    if(view!=='overview'||$('atlas-entry').hidden||pagedEntry())return;
     const visible=entryTocTargets.filter(({target})=>target.getClientRects().length);
     const threshold=Math.min(160,innerHeight*.2);
     const current=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2?visible.at(-1):
@@ -2847,6 +2996,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function renderToc() {
     entryObserver?.disconnect();
     const list=$('entry-toc-list');list.replaceChildren();entryTocTargets=[];
+    if(pagedEntry()) {
+      const addItem=(section,targetId,label,feature=false)=>{
+        const item=element('li');
+        item.classList.toggle('entry-toc-feature',feature);
+        const button=entryButton(label,()=>openEntrySection(section,{focus:true}));
+        button.dataset.tocTarget=targetId;
+        button.dataset.entrySection=section;
+        item.append(button);list.append(item);
+        entryTocTargets.push({section,button});
+      };
+      addItem('overview','title',t('개요','Overview'));
+      if(data.subjects.length) {
+        const heading=element('li',t('주요 기능','Main capabilities'),'entry-toc-group');
+        list.append(heading);
+        data.subjects.forEach((subject,index)=>{
+          addItem('feature:'+subject.id,'entry-feature-heading-'+subject.id,String(index+1).padStart(2,'0')+' / '+subject.label,true);
+        });
+      }
+      addItem('composition','entry-composition-title',t('프로젝트 구성','Project composition'));
+      if(data.scenarios.length)addItem('recorded-flow','entry-recorded-flow-title',t('기록된 처리 흐름','Recorded processing flow'));
+      if(data.rules.length)addItem('recorded-cautions','entry-recorded-cautions-title',t('기록된 판단 기준','Recorded rules'));
+      addItem('catalog','entry-catalog-title',t('기능 목록','Capability catalog'));
+      addItem('files','entry-files-title',t('패키지·폴더 구조','Packages and folders'));
+      addItem('gaps','entry-gaps-title',t('분석 범위와 한계','Analysis scope & limits'));
+      $('entry-toc').hidden=!entryTocTargets.length;
+      applyEntrySection({focus:false});
+      return;
+    }
     const headings=[...(!entryArea?[$('title')]:[]),...$('atlas-entry').querySelectorAll('[data-entry-toc]')];
     for(const target of headings) {
       if(target.closest('[hidden]')||!target.textContent.trim())continue;
@@ -2945,7 +3122,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function initializeEntry() {
     const texts={
       'entry-route':t('프로젝트 둘러보기','EXPLORE THE PROJECT'),
-      'entry-toc-title':t('이 문서의 내용','On this page'),
+      'entry-toc-title':pagedEntry()?t('이 문서의 주제','Topics'):t('이 문서의 내용','On this page'),
       'entry-title':t('프로젝트는 어떤 영역으로 구성되어 있나요?','What areas make up the project?'),
       'entry-summary-title':t('입력과 결과','Inputs & outputs'),
       'entry-diagram':t('전체 관계도','Full diagram'),

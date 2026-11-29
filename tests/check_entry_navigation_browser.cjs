@@ -36,34 +36,42 @@ const {chromium}=require(process.argv[3]||'playwright');
       const data=await page.locator('#s2s-data').evaluate(node=>JSON.parse(node.textContent));
       const original=JSON.stringify(data);
       assert(await page.locator('.coverage-label').isVisible());
-      assert(await page.locator('#entry-gaps-body').isVisible());
-      assert(await page.locator('#entry-files').isVisible());
+      assert(await page.locator('.feature-overview-home').isVisible(),'Overview landing screen shows capability cards');
+      assert(!(await page.locator('#entry-gaps-body').isVisible()),'Gaps live on their own dedicated topic screen');
+      assert(!(await page.locator('#entry-files').isVisible()),'Folder tree lives on its own dedicated topic screen');
       assert(!(await page.locator('#entry-recorded-flow').isVisible()),'Child flows are not promoted to a project-wide sequence');
       assert(!(await page.locator('#entry-recorded-cautions').isVisible()),'Child rules are not promoted to project-wide claims');
       const targets=await tocTargets();
-      assert(targets.includes('title')&&targets.includes('entry-title')&&targets.includes('entry-composition-title'));
-      assert(targets.indexOf('entry-title')<targets.indexOf('entry-composition-title'),'Capabilities precede technical composition');
+      assert(targets.includes('title')&&targets.includes('entry-composition-title')&&targets.includes('entry-files-title')&&targets.includes('entry-gaps-title'));
+      assert(targets.indexOf('entry-feature-heading-'+data.subjects[0].id)<targets.indexOf('entry-composition-title'),'Capabilities precede technical composition');
       assert.equal(targets.filter(id=>id.startsWith('entry-feature-heading-')).length,data.subjects.length);
       assert(!targets.includes('entry-recorded-flow-title')&&!targets.includes('entry-recorded-cautions-title'));
       for(const subject of data.subjects)assert(targets.includes('entry-feature-heading-'+subject.id));
       assert.notEqual(targets.length,7,'Navigation follows this fixture content rather than a seven-section template');
       await overflow();
-      for(const id of ['entry-title','entry-feature-heading-'+data.subjects.at(-1).id,'entry-gaps-title'])await navigate(id);
+      for(const id of ['entry-composition-title','entry-feature-heading-'+data.subjects.at(-1).id,'entry-gaps-title'])await navigate(id);
+      assert(await page.locator('#entry-gaps-body').isVisible(),'Selecting the gaps topic shows full analysis limits');
       await page.waitForFunction(()=>document.querySelector('#entry-toc button[aria-current="location"]')?.dataset.tocTarget==='entry-gaps-title');
       assert.equal(await page.locator('#entry-toc [aria-current]').count(),1);
-      if(width>1100)assert(await page.locator('#entry-toc').evaluate(node=>Math.abs(node.getBoundingClientRect().top-24)<2),'Desktop contents stay beside the document');
+      if(width>1100)assert(await page.evaluate(()=>{
+        const toc=document.getElementById('entry-toc').getBoundingClientRect();
+        const doc=document.querySelector('.entry-doc').getBoundingClientRect();
+        return toc.right<=doc.left&&toc.top>=0&&toc.top<innerHeight;
+      }),'Desktop contents stay beside the document');
       await navigate('entry-feature-heading-'+data.subjects[0].id);
       assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('feature'),data.subjects[0].id);
       await page.reload();await ready();
       assert.equal(await page.locator('.feature-heading.is-selected').getAttribute('data-feature-id'),data.subjects[0].id);
+      assert(await page.locator('#feature-'+data.subjects[0].id).isVisible(),'Reload restores the active feature screen');
       assert(await page.locator('#entry-toc').isVisible());
-      // Close a reference deliberately: navigating to it must reopen it while
-      // keeping the native summary in the keyboard tab order.
+      // Switching to the folder topic opens it even if previously closed,
+      // while keeping the native summary in the keyboard tab order.
       await page.locator('#entry-files-section').evaluate(node=>{node.open=false;});
       await navigate('entry-files-title');
       assert(await page.locator('#entry-files').isVisible());
       assert.equal(await page.locator('#entry-files-title').evaluate(node=>node.tabIndex),0);
       await navigate('title');
+      assert(await page.locator('.feature-overview-home').isVisible(),'Selecting overview restores the home screen');
       await page.waitForFunction(()=>document.querySelector('#entry-toc button[aria-current="location"]')?.dataset.tocTarget==='title');
       assert.equal(await page.locator('#s2s-data').evaluate(node=>JSON.stringify(JSON.parse(node.textContent))),original,'Navigation never edits reviewed data');
       await overflow();
