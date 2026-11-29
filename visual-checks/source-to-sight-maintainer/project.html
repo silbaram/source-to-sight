@@ -394,6 +394,40 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 .feature-project .entry-reference{border-top:0;margin-top:0}
 .feature-project .entry-reference>summary{padding-top:4px}
 .feature-project .entry-reference>h2{padding-top:4px}
+
+/* Full Diagram (atlas canvas) polish: readable zoom, clean header, non-overlapping regions, visible controls. */
+body.atlas-page:not(.atlas-overview) .intro{padding:12px 24px 10px}
+body.atlas-page:not(.atlas-overview) .intro h1{font-size:20px;line-height:1.35}
+body.atlas-page:not(.atlas-overview) .intro .purpose{font-size:12.5px;margin-top:4px}
+body.atlas-page:not(.atlas-overview) .summary-details,
+body.atlas-page:not(.atlas-overview) .review-details{display:none}
+body.atlas-page:not(.atlas-overview) .diagram-toolbar{padding:8px 20px 4px}
+body.atlas-page:not(.atlas-overview) .map-title{padding:0 20px 8px}
+body.atlas-page:not(.atlas-overview) .map-title h2{font-size:16px}
+body.atlas-page:not(.atlas-overview) .map-title p{font-size:11.5px}
+body.atlas-page:not(.atlas-overview) .canvas{height:clamp(500px,64vh,820px)}
+body.atlas-page:not(.atlas-overview) .canvas-footer{padding:10px 20px;gap:10px}
+body.atlas-page:not(.atlas-overview) .canvas-controls{order:-2;width:100%;justify-content:flex-end;padding-bottom:8px;border-bottom:1px solid var(--line)}
+body.atlas-page:not(.atlas-overview) .legend{gap:12px;font-size:10.5px}
+body.atlas-page:not(.atlas-overview) .legend-heading-row{margin-bottom:6px}
+body.atlas-page:not(.atlas-overview) .legend-items{gap:6px 14px}
+body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5}
+.atlas-page .map-region.confirmed .map-region-status{display:none}
+.atlas-page .map-region.confirmed .map-region-label{height:auto;min-height:26px;padding:3px 9px;font-size:11px;font-weight:650;border-radius:6px;border:1px solid var(--line)}
+.atlas-page .map-region.has-children>.map-region-label{top:-13px;left:14px;background:var(--paper);color:var(--muted);z-index:5}
+@media(min-width:901px){
+  body.atlas-page:not(.atlas-overview) .workspace{grid-template-columns:220px minmax(0,1fr)}
+  body.atlas-page:not(.atlas-overview) .rail{position:sticky;top:0;max-height:100dvh;overflow-y:auto;scrollbar-width:thin;padding:12px;background:transparent}
+  body.atlas-page:not(.atlas-overview) #entry-home{width:100%;text-align:left;font-weight:650;margin-bottom:10px;background:var(--surface)}
+  body.atlas-page:not(.atlas-overview) #atlas-navigation .rail-label{margin-top:14px;margin-bottom:6px}
+  body.atlas-page:not(.atlas-overview) #atlas-navigation button{padding:6px 9px;margin:2px 0;font-size:12px}
+  body.atlas-page:not(.atlas-overview) #atlas-navigation button small{font-size:10px}
+}
+@media(max-width:900px){
+  body.atlas-page:not(.atlas-overview) .rail{padding:10px 14px}
+  body.atlas-page:not(.atlas-overview) #atlas-navigation{padding:4px 0 2px}
+  body.atlas-page:not(.atlas-overview) .canvas-controls{justify-content:space-between}
+}
 @media(max-width:1100px){
   .feature-project .entry-toc-group{display:none}
 }
@@ -1310,6 +1344,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const box=graph.node(layoutGroups.get(region.id));
       const block=element('div',undefined,'map-region '+region.displayStatus);
       block.dataset.id=region.id;
+      if(groups.some(g=>g.parentId===region.id))block.classList.add('has-children');
       block.style.cssText='left:'+(box.x+dx-box.width/2)+'px;top:'+(box.y+dy-box.height/2)+'px;width:'+box.width+'px;height:'+box.height+'px';
       const label=element('button',region.label,'map-region-label');label.type='button';
       label.setAttribute('aria-label',region.label+' · '+labels[region.displayStatus]);
@@ -1652,8 +1687,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function fit(initial = false) {
     if (!initial) finishCamera();
     const canvas = $('canvas');
-    const ratio = Math.min(1,(canvas.clientWidth-32)/graphWidth,(canvas.clientHeight-32)/graphHeight);
-    zoom = Math.max(initial ? (isAtlas ? .8 : .9) : .2,ratio);
+    const pad = isAtlas && regionId ? 48 : 32;
+    const ratio = Math.min(1,(canvas.clientWidth-pad)/graphWidth,(canvas.clientHeight-pad)/graphHeight);
+    const atlasFloor = regionId ? .65 : (canvas.clientWidth < 600 ? .75 : .85);
+    zoom = Math.max(initial ? (isAtlas ? atlasFloor : .9) : .2,ratio);
     applyZoom();
     canvas.scrollLeft=$('stage').offsetLeft+(graphWidth*zoom-canvas.clientWidth)/2;
     canvas.scrollTop=$('stage').offsetTop+(graphHeight*zoom-canvas.clientHeight)/2;
@@ -1661,12 +1698,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       canvas.scrollLeft=$('stage').offsetLeft-12;
       canvas.scrollTop=$('stage').offsetTop-12;
     }
-    if(initial&&!isAtlas) {
+    if(initial&&(!isAtlas||(isAtlas&&!regionId&&ratio<atlasFloor))) {
       const first=visibleNodes()[0];
       const target=[...$('node-layer').children].find(node=>node.dataset.id===first?.id);
       if(target&&!processBoard()) {
-        if(canvas.clientWidth<600)canvas.scrollTop=$('stage').offsetTop+target.offsetTop*zoom-30;
-        else canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-30;
+        if(canvas.clientWidth<600)canvas.scrollTop=$('stage').offsetTop+target.offsetTop*zoom-36;
+        else canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-40;
       }
     }
     if ($('panel').classList.contains('open') && selectedNodeId()) revealNode(selectedNodeId());
@@ -2009,7 +2046,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else if(subjectMap.has(selected))revealNode(subjectMap.get(selected).nodeId);
       else if(!isAtlas&&regionMap.has(selected))revealRegion(selected);
       else if(view==='flow')revealStep(false);
-      else fit(processBoard());
+      else fit(processBoard()||isAtlas);
       $('player').hidden=view!=='flow'||!data.scenarios.length;
       renderLegend();updateNavigation();paint();
       // Coordinates belong to the layout they were captured in. After a resize
@@ -3285,6 +3322,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     $('structure').textContent=isAtlas?t('전체 연결','All links'):t('처리 카드','Cards');
     $('workflow').textContent=t('순서 따라가기','Walkthrough');
     $('workflow').hidden=!data.scenarios.length;$('flow-list').hidden=!data.scenarios.length;
+    if(isAtlas&&!data.scenarios.length)$('view-switch').hidden=true;
     $('view-switch').setAttribute('aria-label',t('설명 관점','Explanation view'));
     $('story-note').textContent=t('설명 순서 · 실제 실행 기록이 아닙니다','Explanation sequence · not a recorded execution');
     $('flow-transfer').setAttribute('aria-label',t('이번 단계의 연결 방향','Connection direction for this step'));

@@ -546,6 +546,7 @@
       const box=graph.node(layoutGroups.get(region.id));
       const block=element('div',undefined,'map-region '+region.displayStatus);
       block.dataset.id=region.id;
+      if(groups.some(g=>g.parentId===region.id))block.classList.add('has-children');
       block.style.cssText='left:'+(box.x+dx-box.width/2)+'px;top:'+(box.y+dy-box.height/2)+'px;width:'+box.width+'px;height:'+box.height+'px';
       const label=element('button',region.label,'map-region-label');label.type='button';
       label.setAttribute('aria-label',region.label+' · '+labels[region.displayStatus]);
@@ -888,8 +889,10 @@
   function fit(initial = false) {
     if (!initial) finishCamera();
     const canvas = $('canvas');
-    const ratio = Math.min(1,(canvas.clientWidth-32)/graphWidth,(canvas.clientHeight-32)/graphHeight);
-    zoom = Math.max(initial ? (isAtlas ? .8 : .9) : .2,ratio);
+    const pad = isAtlas && regionId ? 48 : 32;
+    const ratio = Math.min(1,(canvas.clientWidth-pad)/graphWidth,(canvas.clientHeight-pad)/graphHeight);
+    const atlasFloor = regionId ? .65 : (canvas.clientWidth < 600 ? .75 : .85);
+    zoom = Math.max(initial ? (isAtlas ? atlasFloor : .9) : .2,ratio);
     applyZoom();
     canvas.scrollLeft=$('stage').offsetLeft+(graphWidth*zoom-canvas.clientWidth)/2;
     canvas.scrollTop=$('stage').offsetTop+(graphHeight*zoom-canvas.clientHeight)/2;
@@ -897,12 +900,12 @@
       canvas.scrollLeft=$('stage').offsetLeft-12;
       canvas.scrollTop=$('stage').offsetTop-12;
     }
-    if(initial&&!isAtlas) {
+    if(initial&&(!isAtlas||(isAtlas&&!regionId&&ratio<atlasFloor))) {
       const first=visibleNodes()[0];
       const target=[...$('node-layer').children].find(node=>node.dataset.id===first?.id);
       if(target&&!processBoard()) {
-        if(canvas.clientWidth<600)canvas.scrollTop=$('stage').offsetTop+target.offsetTop*zoom-30;
-        else canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-30;
+        if(canvas.clientWidth<600)canvas.scrollTop=$('stage').offsetTop+target.offsetTop*zoom-36;
+        else canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-40;
       }
     }
     if ($('panel').classList.contains('open') && selectedNodeId()) revealNode(selectedNodeId());
@@ -1245,7 +1248,7 @@
       else if(subjectMap.has(selected))revealNode(subjectMap.get(selected).nodeId);
       else if(!isAtlas&&regionMap.has(selected))revealRegion(selected);
       else if(view==='flow')revealStep(false);
-      else fit(processBoard());
+      else fit(processBoard()||isAtlas);
       $('player').hidden=view!=='flow'||!data.scenarios.length;
       renderLegend();updateNavigation();paint();
       // Coordinates belong to the layout they were captured in. After a resize
@@ -2521,6 +2524,7 @@
     $('structure').textContent=isAtlas?t('전체 연결','All links'):t('처리 카드','Cards');
     $('workflow').textContent=t('순서 따라가기','Walkthrough');
     $('workflow').hidden=!data.scenarios.length;$('flow-list').hidden=!data.scenarios.length;
+    if(isAtlas&&!data.scenarios.length)$('view-switch').hidden=true;
     $('view-switch').setAttribute('aria-label',t('설명 관점','Explanation view'));
     $('story-note').textContent=t('설명 순서 · 실제 실행 기록이 아닙니다','Explanation sequence · not a recorded execution');
     $('flow-transfer').setAttribute('aria-label',t('이번 단계의 연결 방향','Connection direction for this step'));
