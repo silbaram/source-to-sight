@@ -174,15 +174,19 @@
     for (const id of ids) {
       const e = evidenceMap.get(id);
       const block = element('div', undefined, 'evidence-item');
-      block.append(element('div', e.locationStatus === 'passed' ? t('✓ 위치 일치', '✓ Location matches') :
-        t('⚠ 위치를 다시 확인하지 못함', '⚠ Location could not be verified'),
-        'evidence-status ' + e.locationStatus));
-      block.append(element('div', e.file, 'location'));
-      block.append(element('div', t('줄 ', 'Lines ') + e.startLine + '–' + e.endLine, 'location'));
+      const head = element('div', undefined, 'evidence-head');
+      const meta = element('div', undefined, 'evidence-meta');
+      meta.append(
+        element('span', e.locationStatus === 'passed' ? t('✓ 위치 일치', '✓ Location matches') :
+          t('⚠ 위치를 다시 확인하지 못함', '⚠ Location could not be verified'),
+          'evidence-status ' + e.locationStatus),
+        element('span', t('줄 ', 'Lines ') + e.startLine + '–' + e.endLine, 'evidence-lines')
+      );
       const button = element('button', t('경로 복사', 'Copy location'));
       button.type = 'button';
       button.addEventListener('click', () => copy(e.file + ':' + e.startLine + '-' + e.endLine));
-      block.append(button);
+      head.append(meta, button);
+      block.append(head, element('div', e.file, 'location'));
       if (e.locationStatus === 'failed') block.append(element('p',
         t('파일·줄 범위·내용 변경 여부를 원본에서 확인해 주세요.', 'Check the original file, line range, and source revision.'), 'evidence-note'));
       parent.append(block);
@@ -227,7 +231,10 @@
       body.append(processes);
     }
     const reference=element('details',undefined,'node-reference');
-    reference.append(element('summary',t('유지보수 · 구현 위치와 근거','Maintenance · implementation and evidence')));
+    const refSummary=element('summary',undefined,'node-ref-summary');
+    refSummary.append(element('span',t('유지보수 · 구현 위치와 근거','Maintenance · implementation and evidence')));
+    if((item.evidenceIds||[]).length)refSummary.append(element('span',String(item.evidenceIds.length),'node-ref-count'));
+    reference.append(refSummary);
     // Different fields can carry the same sentence. Keep distinct review notes,
     // but do not repeat text already visible in this item's title or summary.
     const normalize = text => (text || '').replace(/\s+/g,' ').trim();
@@ -358,13 +365,30 @@
     }
     const checks=edges.filter(edge=>!transfers.includes(edge));
     if(checks.length) {
-      const related=element('details',undefined,'node-reference');related.append(element('summary',t('함께 확인할 연결','Related connections to inspect')));
-      for(const edge of checks)related.append(entryButton(nodeMap.get(edge.from).label+' → '+nodeMap.get(edge.to).label+' · '+edge.label,()=>showItem(edge,true),'node-rule'));
+      const related=element('details',undefined,'node-reference');
+      const relSummary=element('summary',undefined,'node-ref-summary');
+      relSummary.append(element('span',t('함께 확인할 연결','Related connections to inspect')),element('span',String(checks.length),'node-ref-count'));
+      related.append(relSummary);
+      for(const edge of checks) {
+        const presentation=edgePresentation(edge);
+        const button=entryButton(undefined,()=>showItem(edge,true),'node-related-item');
+        const head=element('span',undefined,'node-related-head');
+        head.append(
+          element('span',nodeMap.get(edge.from).label+' → '+nodeMap.get(edge.to).label,'node-related-route'),
+          element('span',presentation.typeLabel,'node-related-type '+presentation.family)
+        );
+        button.append(head,element('strong',edge.label));
+        if(edge.displayStatus!=='confirmed')button.append(statusBadge(edge));
+        related.append(button);
+      }
       parent.append(related);
     }
     const tests=(node.evidenceIds||[]).filter(id=>evidenceMap.get(id)?.kind==='test');
     const testBox=element('details',undefined,'node-reference');
-    testBox.append(element('summary',tests.length?t('변경 후 확인할 테스트 근거','Test evidence to inspect after changes'):t('테스트 연결 미기록','Test mapping not recorded')));
+    const testSummary=element('summary',undefined,'node-ref-summary');
+    testSummary.append(element('span',tests.length?t('변경 후 확인할 테스트 근거','Test evidence to inspect after changes'):t('테스트 연결 미기록','Test mapping not recorded')));
+    if(tests.length)testSummary.append(element('span',String(tests.length),'node-ref-count'));
+    testBox.append(testSummary);
     if(tests.length)evidenceSection(testBox,tests);
     testBox.append(element('p',tests.length?t('기록된 테스트 위치입니다. 테스트 통과 결과는 아닙니다.','Recorded test locations, not passing test results.'):t('이 처리와 테스트의 연결은 아직 기록되지 않았습니다.','No test mapping has been recorded for this step.'),'panel-note'));
     parent.append(testBox);
