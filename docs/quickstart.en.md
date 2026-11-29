@@ -104,8 +104,8 @@ I am using Source to Sight for the first time. Check readiness only; do not gene
 1. Tell me the root path of the project currently open.
 2. Find the actual installed paths of code-flow, codebase-atlas, and visual-primer, and check availability.
 3. Find a Python 3.10+ command and report its version and executable path.
-4. Use that Python to run the installed author.py doctor and atlas.py doctor.
-   If code-flow is installed separately, pass its actual --code-flow-root to atlas.py.
+4. Use that Python to run the installed author.py doctor, atlas.py doctor, and rules.py doctor.
+   If code-flow is installed separately, pass its actual --code-flow-root to atlas.py and rules.py.
 
 Do not modify source code or configuration. If anything is missing, report the error and the action needed.
 ```
@@ -114,7 +114,7 @@ If step 1 worked with `py` or another command instead of `python`, add that info
 
 `doctor` checks the generation tools and installed resources. It does not analyze or test your project.
 
-**Ready to continue when:** the project path is correct, all three skills are available, and both `doctor` commands finish without errors. If a skill is missing, use troubleshooting below before moving on.
+**Ready to continue when:** the project path is correct, all three skills are available, and all three `doctor` commands finish without errors. If a skill is missing, use troubleshooting below before moving on.
 
 ## 4. Create and open your first project map
 
@@ -141,10 +141,10 @@ Wait for the agent to read the source and create the files. If it asks which pac
 When generation finishes:
 
 1. Open the HTML link from the agent. If it does not open, find `build/source-to-sight/project.html` in your file manager and open it with a browser.
-2. Read the project purpose and analysis scope.
-3. Switch between **By responsibility / Packages & folders** to explore roles and real paths. Expand a folder to see related capabilities and evidence.
-4. Search/filter the **What can it do?** catalog. Use **Full structure diagram** or **Locate in diagram** for the existing detailed relationships; those diagrams are still available.
-5. Read the unresolved items and **Scope and limitations** too. The catalog covers recorded representative capabilities; folder nesting does not mean call order.
+2. At the top of the page, read the project purpose and **Project inputs and results**. **Analysis source and review scope** reports recorded items, not whole-project completeness or test coverage.
+3. Under **Main capabilities**, read each feature's incoming request, produced result, any illustrative example, and processing boxes. Select a box to inspect that exact feature step's rules and code locations.
+4. Below the features, inspect **Project composition** for the execution environment, packages, storage and connections.
+5. Use **Packages and folders** for paths and **Open all components and connections** for the complete structural diagram. Recorded test locations are not passing results.
 
 GitHub's HTML file view is not the rendered interactive page. Download remote files and open them locally. Viewing the result needs no Node.js, Python, or web server; the interactive map needs JavaScript enabled in the browser.
 
@@ -154,8 +154,8 @@ GitHub's HTML file view is not the rendered interactive page. Download remote fi
 
 Where: first the browser, then the same agent chat.
 
-1. Find a capability in the entry's **What can it do?** catalog.
-2. If **Open detailed flow** is available, open it. The existing diagram's capability panel calls this link **Behavior**.
+1. Find a capability in the visible feature groups or **Find in the capability catalog**.
+2. Open the capability’s full process or **Detailed flow** from the catalog.
 3. If you see **Copy detail request**, click it to copy the request. An ungenerated detail does not mean the capability is absent.
 4. Paste the copied request into the agent, append the following, and send them together:
 
@@ -171,7 +171,7 @@ If you changed the output folders earlier, use those same paths here. If copying
 
 **Done when:** after reopening or refreshing the rebuilt map, you can open the capability detail and return. Ordered behavior may have a walkthrough; an unordered relationship diagram does not need playback controls.
 
-Returning to the entry restores its structure tab, search, filters and selected capability. Older JSON without package/folder entries shows an unrecorded-structure message; ask the agent to review the actual paths/evidence and add `structureEntries`. Existing HTML must be re-rendered to receive the new entry UI.
+Returning restores search, filters and the selected capability, bringing its card into view without automatically reopening the dialog. Old `tab=roles/files` links still open; the tab value is ignored. Missing folder/test mappings do not establish that those things are absent. Ask the agent to review source and update the internal JSON before adding unrecorded content. For UI-only changes, re-render the retained internal JSON.
 
 The browser button only copies a request. Clicking it does not start analysis or generate HTML.
 
@@ -235,7 +235,7 @@ Both Korean and English are supported for explanations and viewer controls. Requ
 
 The atlas builder automatically retains `atlas.internal.json` and `pages.json`. For explicitly requested details it also retains `detail-<subject-id>.behavior.internal.json`, `detail-<subject-id>.logic.internal.json` and `detail-<subject-id>.layout.json`; logic/layout files are absent until rules are requested. `<subject-id>` is the capability's filename-escaped unique identifier. A map-only refresh preserves existing detail inputs, and the browser never fetches these JSON files. For standalone `code-flow`, the agent writes the internal input at the requested location; it does not automatically create an atlas bundle.
 
-Files are read and written as UTF-8. Before sharing, review project names, paths, identifiers, and explanations visible or embedded in the HTML. Package the linked HTML files with their relative folder structure intact. Recipients can download and extract them, then open `project.html`. **Exclude the entire `_internal/` directory from shared packages and static-site publishing.** It may contain source excerpts; an underscore-prefixed directory name is not access control.
+Files are read and written as UTF-8. Before sharing, review project names, paths, identifiers, and explanations visible or embedded in the HTML. Check expanded details, search, tooltips, hidden data and render JSON for source bodies, excerpts and raw implementation expressions; conditions and operations use plain language. Evidence shows locations and verification status. Functional command-copy controls remain available. Package the linked HTML files with their relative folder structure intact. Recipients can download and extract them, then open `project.html`. **Exclude the entire `_internal/` directory from shared packages and static-site publishing.** It may contain source excerpts; an underscore-prefixed directory name is not access control.
 
 For presentation-only regeneration, reuse the existing analysis:
 
@@ -268,7 +268,7 @@ To update Source to Sight itself, **rerun the installation command in step 2**, 
 | Symlink creation fails | Use the `--copy` installation command below and select the same agent. |
 | Skills are installed but unavailable | Check names and agent links with `npx skills ls -g`, then start a new conversation in the target project. If `$` invocation is not recognized, select the named skill through the host's skill picker. |
 | An error or old guide asks you to install `jsonschema` | An older skill copy may be loaded. Update through step 2 and check the actual paths through step 3. |
-| No HTML is generated | Ask the agent to inspect the complete error, Python executable and version, and both installed `doctor` results. |
+| No HTML is generated | Ask the agent to inspect the complete error, Python executable and version, and all three installed `doctor` results. |
 | You cannot find the HTML | Ask the agent for its absolute path. Look in the target project's output folder, not the skill installation folder. |
 | A detail still shows a generation request | Send step 5's request, generate the detail, rebuild the map, and refresh. |
 | There is no rules page | Check that you requested step 6 and installed `visual-primer`. If the skills came from different releases, repeat step 2 to update all three together. |

@@ -27,11 +27,19 @@ $visual-primer Explain OAuth.
 
 Explore **project map → capability/behavior → a picture-first explanation of the important business rules**. The last page uses topic-specific diagrams and meaningful interactions, with the teaching approach illustrated by the [OAuth example](assets/oauth-visual-primer-example.html), rather than requiring another fixed flowchart or rule-card layout.
 
-Project maps now open with a short overview, responsibility cards, reviewed package/folder landmarks, and a searchable capability catalog. The full interactive structure/flow diagram remains one click away, and existing diagram deep links still work. Folder nesting is containment, not an inferred dependency. Older JSON without package landmarks stays readable with an explicit unrecorded-structure message; re-render existing HTML to receive the new UI.
+Project maps open on a focused **Overview** screen with the project's purpose, representative inputs/outputs, and clickable capability summary cards. The sidebar topic menu (horizontal tabs on narrow screens) switches cleanly between dedicated single-topic screens—each individual capability (with its request/result header, collaborating responsibility boxes, labeled transfers and any scope-matched illustrative example), **Project composition** (applications, packages, execution environments, storage and external connections), **Capability catalog**, **Packages and folders**, and **Analysis scope & limits**—avoiding one long mixed scroll. A payment feature might contain controller, service and database responsibilities inside its screen; each preview reuses the exact checked behavior graph, preserving alternate/error paths and parallel boundaries. A processing box opens its matching node explanation and rule pictures; return links restore that capability's screen. Add reviewed composition references to retained inputs and rebuild to use this view; old area-based inputs remain readable.
 
 The host agent reads the target source, records evidence and authors the visual lesson. The builders check evidence locations, identity and links, and package offline HTML that opens directly in a browser. Maps and walkthroughs use the maintained canvas; business-rule lessons use authored visuals inside the shared navigation/evidence shell. No server is required. Request the details you need; clicking an ungenerated item copies a request rather than running analysis in the browser.
 
+Every page presents explanations, diagrams, evidence locations and verification status. Source excerpts and raw implementation expressions stay out of the UI and embedded display data, including expanded details. File and line locations identify the relevant implementation; functional command-copy controls remain available.
+
 Atlas builds automatically retain reusable analysis, evidence and picture-layout JSON below the HTML directory in `_internal/<map filename without extension>/`. Without an output-location request, use `docs/atlas/<project-key>.html` and `docs/atlas/_internal/<project-key>/`. These JSON files are regeneration inputs and may contain source excerpts: exclude them from sharing and web publishing. See the [quickstart's retention and refresh instructions](docs/quickstart.en.md#keep-share-and-regenerate-your-files).
+
+Project entries have a table of contents based on the actual headings and
+features, with keyboard navigation and a current-position indicator. Recorded
+review counts, folder roots and analysis limitations are visible. Project-level
+flow and rule sections appear only when the atlas records them; there is no fixed
+section count.
 
 ## Repository layout
 
@@ -41,8 +49,11 @@ skills/visual-primer/   Concept and source-backed rules explanations
 skills/codebase-atlas/  Project maps and links to representative capabilities
 docs/                   Product guidance and distribution policy
 assets/                 A browsable visual-primer example
+visual-checks/          Selected HTML snapshots and screenshots for UI review
 ```
 
 See the [documentation index](docs/README.md) and [distribution file policy](docs/distribution.md). Development evaluation cases and temporary prototypes were removed from the product branch; test generated pages in a separate workspace when needed.
+
+The [maintainer-document visual check](visual-checks/README.md) keeps the current project map, its linked walkthroughs and rule pictures, and desktop/mobile screenshots together for review.
 
 English | [한국어](README.ko.md)

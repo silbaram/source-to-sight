@@ -1,5 +1,76 @@
 # Regression checks
 
+## Quick QA setup (development only)
+
+Runtime skills require only Python 3.10+ with no installed packages. For local
+development QA (Acorn static checks and all 8 Playwright browser suites),
+install the isolated dev-only dependencies inside `tests/`:
+
+```sh
+cd tests
+npm install
+npx playwright install chromium   # only needed if Chromium is not already cached
+npm run qa:all
+```
+
+Pass an output directory to `node tests/run_browser_qa.cjs build/qa-out` if you
+want to inspect the generated synthetic fixtures and screenshots afterward. You
+can still pass explicit external `playwright` or `acorn` paths to individual
+`tests/check_*.cjs` scripts without running `npm install`.
+
+---
+
+The composition/feature overview has dedicated scope and navigation checks.
+`test_feature_overview.py` verifies exact child identity with shared owners,
+render-only evidence sanitization, retained-child reuse, stale preview omission,
+composition pruning and rejection of mismatched or private child data.
+It also builds and reuses previews with distinct project/capability file scopes
+at one clean commit, while rejecting conflicting hashes and changed child-only
+ignored files.
+The browser journey also checks separate group/card/selected surfaces, a thicker selection boundary,
+3:1 card and selection boundaries, 4.5:1 card text contrast in both themes,
+a distinct control surface and divider with clearance above the graph viewport,
+group-only detail entry, raised selected regions,
+readable group headings and first cards clear of the inspector, whole-region
+framing when connections are shown, retained member selection and reload,
+restored connection-layout positions after returning from the operation board, explicit path kinds and conditions,
+error-path reload, on-demand inspectors and the no-scenario fallback.
+Canvas height checks cover pointer dragging, stable graph center and zoom, keyboard resizing,
+minimum/maximum bounds, saved height after reload, larger keyboard steps, and subsequent inspection/zoom.
+Manual zoom checks keep an inspector open at 100%, 120%, and 100% again in every
+viewport/theme. Legend checks verify localized operation/node groups, optional
+arrow legends when connections are shown, data-transfer arrows, uncertain dotted
+lines, and wrapping within the viewport.
+Set S2S_CHROMIUM_EXECUTABLE for the feature-overview check when using an
+existing Chromium executable outside Playwright's default cache.
+After rendering the fixtures below, run:
+
+```sh
+node tests/check_feature_overview_browser.cjs build/business-logic-demo /absolute/path/to/playwright
+```
+
+It checks Korean/English, desktop/mobile and both themes: visible project I/O and
+feature summaries before technical composition, request/result headers above reviewed responsibility
+groups, actual boundary edges, shared-owner isolation and parallel relations.
+It checks summary → member processes → node rules, return focus, missing summaries
+without copying full detail graphs, missing detail pages and offline behavior. The older
+area-based journey remains covered as a compatibility view.
+
+`check_entry_navigation_browser.cjs` checks the table of contents against actual
+feature headings rather than a fixed section count. It covers keyboard focus,
+the scroll-position indicator, narrow-screen containment, restored feature
+selection, reopening a deliberately closed folder section, and contents updates
+when entering and leaving an area or expanding and collapsing support/context
+disclosures. Project-level flow/rule sections use only
+the atlas's recorded data; a feature-only fixture keeps its child traces without
+inventing project-wide claims. Empty, uncertain and documented-rule cases retain
+their existing withholding, exception and source-status behavior. Counts and full
+analysis gaps are visible before selection. Run it with the same fixtures:
+
+```sh
+node tests/check_entry_navigation_browser.cjs build/business-logic-demo /absolute/path/to/playwright
+```
+
 Run the maintained regression suite with Python 3.10+ and no installed packages:
 
 ```sh
@@ -41,6 +112,74 @@ legacy input compatibility, Unicode containment, canonical path and reference
 guards, local code/config evidence, source drift/deletion/external symlinks,
 unsupported claims/owners, input immutability, and render-status integrity.
 Existing installed CLI/storage checks also retain and rebuild these entries.
+
+`test_source_visibility.py` checks that source statements and expressions cannot
+enter public output through evidence identifiers, node metadata, prose, rules,
+warnings or direct rendering. Reviewed locations, implementation identifiers used
+for lookup, natural-language explanations and generation-request metadata remain
+supported. Ordinary parenthetical notation such as file(s), O(n) and HTTP(S) remains usable
+in explanations and generation requests without exempting adjacent code or anchors.
+Generation-request JSON retains identifier checks inside targets and locations,
+including escaped characters, while prose labels and scope descriptions remain usable.
+Authored-scene checks also reject expressions split across inline tags,
+SVG text and tooltips while retaining SVG drawing attributes and presentation scripts.
+
+After generating the bilingual demo below, verify the public screens with:
+
+```sh
+node tests/check_source_visibility_browser.cjs build/business-logic-demo /absolute/path/to/playwright
+```
+
+This checks search, map and behavior inspectors, expanded rule evidence, tooltips,
+accessible labels and copied locations on desktop/mobile in both themes, plus
+JavaScript-disabled lessons. Implementation names remain searchable without a
+separate code display, and private source anchors stay out of embedded render data.
+`S2S_CHROMIUM_EXECUTABLE` can select an existing Chromium executable for this check.
+
+## Business operation browser QA
+
+`test_node_operations.py` checks that reviewed operation metadata retains its
+action, target, source locations and node evidence. It covers unsupported-node
+pruning, uncertainty, source drift, code-expression rejection and legacy inputs
+without inferred operation types. `operation_cases.py` supplies an explicitly
+synthetic purchase flow with database reads/writes, an external payment request,
+a decision, queue publishing and a file write; it does not claim production
+payment or messaging guarantees.
+
+Render this independent bilingual fixture into a new directory and use an
+existing Playwright installation:
+
+```sh
+python3 -E -S -B tests/render_operations_demo.py --output build/operations-demo
+node tests/check_node_operations_browser.cjs build/operations-demo /absolute/path/to/playwright
+```
+
+The browser check covers Korean/English, desktop/mobile and both themes. It
+checks distinct operation labels and icons, named targets, readable descriptions,
+nonoverlapping cards, first-card visibility through viewport changes, the default
+board without arrows, optional exact graph
+connections, path conditions, evidence locations, legacy generic presentation,
+visible uncertainty, source-identifier concealment and offline rendering.
+Operation descriptions and target labels are measured against their composited
+backgrounds at 4.5:1 contrast, including a selected card in both themes.
+Screenshots remain in the generated fixture directory.
+
+The same renderer creates `arrows.html`, a synthetic relationship-style fixture
+with deliberately repeated business captions, call/data/dependency relations,
+an inferred connection and a connection with missing source evidence. Run:
+
+```sh
+node tests/check_arrows_browser.cjs build/operations-demo /absolute/path/to/playwright
+```
+
+This checks Korean/English, desktop/mobile and both themes. Relationship names
+and uncertainty remain readable without relying on color. Lines, arrowheads and
+legend samples must agree, and selection, keyboard focus and playback must retain
+their relationship colors and shapes. It measures lines and arrowheads at 3:1
+against canvas and group surfaces, including a selected group, and labels at
+4.5:1. Animated transfer tokens retain their relation color; dependency and
+uncertain connections cannot imply a confirmed transfer. It also checks the
+default board, legend wrapping, viewport fit and offline rendering.
 
 ## Optional picture-lesson browser QA
 
@@ -96,10 +235,27 @@ absolute `skills` directory when running the suite. The CLI smoke test uses that
 installation directly; generated artifacts still stay in its temporary workspace.
 
 The separate entry browser check covers Korean/English at 1440, 768, 390 and
-320 pixels: default overview, role/folder toggle, tree/evidence disclosure,
-capability search and filters, missing-detail request copying, entry → behavior →
-rules → entry state, original diagram deep links, invalid-link fallback, empty
-and legacy catalogs, ungrouped components, both themes and no network requests.
+320 pixels: input/output orientation, visibly enclosed groups and filtered counts,
+summary dialogs, visible recorded-item counts and full analysis gaps, folder roots with nested tree details and
+evidence, capability filters, Ctrl/Cmd+K search routes, modal focus trapping/dismissal, missing-detail
+request copying, entry → behavior → rules → entry state, original diagram and
+deprecated `tab=` links, invalid-link fallback, empty and legacy catalogs,
+ungrouped components, both themes and no network requests. Major entry and search
+text colors are measured against their composited backgrounds at WCAG 4.5:1.
+Flow checks cover edge/node owners, recorded step order, absent data and an
+explicitly synthetic uncertain parallel segment. Caution checks include exceptions,
+documentation evidence and numeric-rule pruning. Important limitations are visible
+before selection and the full analysis scope can be expanded. A multiple-owner
+fixture verifies that unrelated flows, rules and test evidence cannot leak across
+capability selections. Recorded test locations are explicitly not execution results.
+Uneven three-versus-one groups must enclose their cards, stack vertically and use
+the catalog width; desktop siblings share a row. Dialog checks cover keyboard
+focus trapping, Escape/backdrop dismissal, preserved selection/filters/page scroll,
+fixed close/actions while the body scrolls, and fresh internal disclosure state.
+Search replaces the summary without nesting dialogs. Manual-copy fallback stays
+usable inside the active summary and closes before it on Escape. Path/diagram/hash
+navigation releases inert/scroll locks. Detail return highlights the card without
+automatically reopening its dialog.
 The demo renderer also creates explicitly synthetic `entry-*.html` variants.
 Return checks assert that the selected card is focused and inside the viewport,
 both directly from behavior and through rules. Separate locale fixtures exercise
@@ -111,6 +267,47 @@ desktop/mobile in both languages: one-character `R`, `_` and `가` folders,
 root present/omitted, children recorded before parents, an omitted intermediate
 folder, and a sibling sharing a prefix (`Rextra`). Only recorded entries appear.
 Use a fresh demo directory after changing templates; old HTML embeds old assets.
+
+## Area hierarchy and node-lesson browser QA
+
+The demo renderer also creates `ko/journey/` and `en/journey/`: explicitly
+synthetic paired pages with a data edge and a second node's independent rule
+scene. Run the new entry journey using the same existing Playwright installation:
+
+```sh
+node tests/check_learning_journey_browser.cjs build/business-logic-demo /absolute/path/to/playwright
+```
+
+This checks area panels before the collapsed catalog, nested scope and breadcrumbs,
+reviewed interfaces, boundary-only transfers, distinct dependencies, missing
+interface data, browser history, reload and invalid-area fallback, direct capability links,
+keyboard activation, payload labels, isolation of another node's rules, showing
+all scenes, node and map focus restoration, missing details, Korean/English,
+desktop/phone layouts, both themes and absence of network requests. The older
+entry suite opens the catalog explicitly to continue testing its filters, dialogs,
+search, tree and legacy links. Detail return opens the owner area and focuses its matching component,
+with the catalog as a fallback. `test_atlas_regions.py` covers interface schema,
+parent containment, cycles, sibling overlap, unsupported parents, uncertainty
+and preservation through the public render contract without invented edges.
+
+## Optional viewer structural checks
+
+Use an existing development installation of Acorn 8 (JavaScript parser):
+
+```sh
+node --check skills/code-flow/templates/viewer.js
+node tests/check_viewer_static.cjs /absolute/path/to/acorn
+```
+
+The last argument is optional if Node can resolve `acorn`. This check does not
+install packages, and Acorn is not a runtime or Python-suite dependency. It rejects
+same-line closing-brace/function insertions, checks literal DOM references and
+translated text IDs against the HTML (with an explicit dynamically-created panel
+heading exception), and verifies renderer functions plus the final initialization
+call are at the IIFE body scope. AST inspection avoids false scope counts from
+braces inside strings, comments and regex. Fault-injected source/template variants
+prove those guards fail on the intended mistakes. Same-line declarations are legal
+JavaScript; the formatting guard and actual scope/initialization guard are distinct.
 
 ## Optional differential audit
 

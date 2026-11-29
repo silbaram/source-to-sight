@@ -4,13 +4,20 @@ Use this mode for the final drill-down: **project map â†’ capability/behavior â†
 
 Read `code-flow/references/rule-checklist.md` in the actual companion installation. Keep an internal behavior JSON and a reviewed logic JSON with the same subject, scope, nodes, edges, scenarios and state transitions. The logic input can enrich existing rules with a source-backed rationale and exceptions, and add rules/evidence. It cannot silently alter the behavior's facts. Use the companion's `author.py explain` for a draft; it deliberately does not endorse the rules.
 
+Node-specific navigation uses the existing `rules[].nodeIds` and rendered scene
+rule bindings. A behavior link may carry `s2s-node` and `s2s-behavior`; the shell
+focuses matching scenes, offers all rules, and restores the selected behavior
+location using the checked local link. Bind rules to their actual processing
+nodes so unrelated rules do not appear in a selected node's lesson. Missing or
+withheld scenes must not be replaced with invented explanatory content.
+
 ## Compose the lesson
 
 Use an **authored layout, version 2**, following [authored-layout.md](authored-layout.md) and [its schema](authored-layout.schema.json). Design the lesson with the main skill's visual-story instructions: a dominant picture, short explanations, topic-specific geometry, and a small interaction when it makes the real decision clearer. A supplied explainer such as the OAuth example can guide hierarchy, connected paths and step controls; do not copy its OAuth facts or turn its exact layout into a universal template.
 
 Each scene binds its HTML/SVG, CSS and optional script to reviewed `ruleIds` and any additional `claimIds` it uses. Those bindings let the builder withhold a scene and all its assets when its source support fails. The builder supplies the shared navigation, evidence disclosure, theme, offline assets, scope and metadata. The host still reviews the meaning of every label, arrow and interactive outcome against the source; schema validation cannot perform that review.
 
-Keep exact conditions, reasons and exceptions in the reviewed rules, with concise accurate labels in the picture. Do not introduce business policy, numerical values, timing, or execution order only in markup or JavaScript. Place detailed reference material after the picture or inside evidence disclosure. Defaulting to a list of condition/result cards does not satisfy a picture-first explanation request.
+Keep exact conditions, reasons and exceptions in the reviewed rules as plain-language explanations, with concise accurate labels in the picture. Preserve every decision boundary without displaying raw comparisons, assignments, calls or source excerpts. Evidence disclosures show locations and verification status. Do not introduce business policy, numerical values, timing, or execution order only in markup or JavaScript. Place detailed explanatory reference material after the picture or inside a disclosure. Defaulting to a list of condition/result cards does not satisfy a picture-first explanation request.
 
 ### Compatibility: compact rule reference
 
@@ -29,6 +36,7 @@ These legacy figures are not a timed workflow. Do not fall back to version 1 sil
 Set `PRIMER_ROOT` to the actual installed `visual-primer` folder and run from any directory. A sibling `code-flow` installation is discovered by its real path. Supply `--code-flow-root` if the two skills are installed separately.
 
 ~~~sh
+python3 "$PRIMER_ROOT/scripts/rules.py" doctor --code-flow-root "$FLOW_ROOT"
 python3 "$PRIMER_ROOT/scripts/rules.py" build-pair \
   --behavior-input behavior.json --input reviewed-rules.json --layout layout.json \
   --source-root /path/to/source \

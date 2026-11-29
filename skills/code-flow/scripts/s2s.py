@@ -142,10 +142,63 @@ def validate(data, stage="internal"):
     for item in entries:
         if item["kind"] == "file" and any(p.startswith(item["path"] + "/") for p in paths):
             raise InvalidGraph(f"{item['id']}: a file cannot contain structure entries.")
+    regions = {r["id"]: r for r in data["regions"]}
+    if data["layer"] != "atlas":
+        grouped = set()
+        for region in regions.values():
+            if region.get("role") != "primary":
+                continue
+            if grouped.intersection(region["nodeIds"]):
+                raise InvalidGraph("Capability summary groups must have disjoint processing nodes.")
+            grouped.update(region["nodeIds"])
+    if "composition" in data:
+        if data["layer"] != "atlas":
+            raise InvalidGraph("Project composition belongs only to an atlas.")
+        composition = data["composition"]
+        check(composition["regionIds"], regions, "composition")
+        check(composition["edgeIds"], edges, "composition")
+        members = {n for rid in composition["regionIds"] for n in regions[rid]["nodeIds"]}
+        for eid in composition["edgeIds"]:
+            if not {edges[eid]["from"], edges[eid]["to"]} <= members:
+                raise InvalidGraph("Composition edges must connect displayed components.")
+    if "featureDetails" in data:
+        if data["layer"] != "atlas" or stage != "render":
+            raise InvalidGraph("Feature previews are rendered atlas data only.")
+        seen = set()
+        catalog = {s["id"]: s for s in data["subjects"]}
+        for child in data["featureDetails"]:
+            validate(child, "render")
+            identifier = child["subject"]["id"]
+            subject = catalog.get(identifier)
+            if (identifier in seen or not subject or not subject["link"]["generated"]
+                    or not subject_matches(subject, child["subject"])
+                    or child["language"] != data["language"]
+                    or not source_matches(data, child, embedded_preview=True)):
+                raise InvalidGraph("Feature preview must match one available capability and source snapshot.")
+            seen.add(identifier)
+    if data["layer"] != "atlas" and any("parentId" in r for r in regions.values()):
+        raise InvalidGraph("Region hierarchy belongs only to a project atlas.")
     if data["layer"] == "atlas":
-        memberships = [n for r in data["regions"] for n in r["nodeIds"]]
-        if len(memberships) != len(set(memberships)):
-            raise InvalidGraph("Atlas regions must have disjoint node membership; use edges for shared dependencies.")
+        ancestors = {}
+        for region in regions.values():
+            chain, current = set(), region
+            while "parentId" in current:
+                parent = current["parentId"]
+                check([parent], regions, current["id"])
+                if parent == region["id"] or parent in chain:
+                    raise InvalidGraph("Atlas region parents must not form a cycle.")
+                chain.add(parent)
+                if not set(current["nodeIds"]) <= set(regions[parent]["nodeIds"]):
+                    raise InvalidGraph("A child region's members must be contained in its parent.")
+                current = regions[parent]
+            ancestors[region["id"]] = chain
+        owners = {}
+        for region in regions.values():
+            for node in region["nodeIds"]:
+                for other in owners.get(node, []):
+                    if other not in ancestors[region["id"]] and region["id"] not in ancestors[other]:
+                        raise InvalidGraph("Sibling atlas regions must have disjoint node membership; use edges for shared dependencies.")
+                owners.setdefault(node, []).append(region["id"])
     for warning in data["warnings"]:
         check(warning["relatedIds"], known, warning["id"])
     for item in data["evidence"]:
@@ -222,7 +275,7 @@ def read_embedded(path):
     return json.loads(match.group(1))
 
 
-def source_matches(left, right, source_root=None):
+def source_matches(left, right, source_root=None, *, embedded_preview=False):
     a, b = left["snapshot"], right["snapshot"]
     if a["repository"] != b["repository"] or a["commit"] != b["commit"]:
         return False
@@ -257,7 +310,11 @@ def source_matches(left, right, source_root=None):
                     return False
             except (OSError, ValueError, RuntimeError):
                 return False
-    if (source_root is not None and a["commit"]
+    # The atlas builder rereads both scopes before embedding a preview. Offline
+    # validation checks that captured snapshot's consistency; it cannot require
+    # a capability to have examined every file in its parent project map.
+    # External-page reuse still requires the live reread above.
+    if ((source_root is not None or embedded_preview) and a["commit"]
             and a["workingTreeClean"] is True and b["workingTreeClean"] is True):
         return True
     # Without a reread and shared clean commit, compare the entire recorded
@@ -319,8 +376,24 @@ def prepare(original, source_root, output_path=None, linked_pages=None):
                                if supported(s) and s["subjectNodeId"] in node_ids]
     data["regions"] = [r for r in data["regions"]
                        if supported(r) and set(r["nodeIds"]) <= node_ids]
+    while True:
+        region_ids = {r["id"] for r in data["regions"]}
+        retained = [r for r in data["regions"] if "parentId" not in r or r["parentId"] in region_ids]
+        if len(retained) == len(data["regions"]):
+            break
+        data["regions"] = retained
+        warn("coverage-limited", "상위 영역의 근거가 없어 하위 영역을 제외했습니다." if ko else
+             "Child regions omitted because their parent is unavailable.")
     data["subjects"] = [s for s in data["subjects"] if s["nodeId"] in node_ids
                         and ("scope" not in s or supported(s))]
+    if "composition" in data:
+        composition = data["composition"]
+        regions = {r["id"]: r for r in data["regions"]}
+        composition["regionIds"] = [rid for rid in composition["regionIds"] if rid in regions]
+        members = {n for rid in composition["regionIds"] for n in regions[rid]["nodeIds"]}
+        remaining_edges = {edge["id"]: edge for edge in data["edges"]}
+        composition["edgeIds"] = [eid for eid in composition["edgeIds"] if eid in remaining_edges
+                                  and {remaining_edges[eid]["from"], remaining_edges[eid]["to"]} <= members]
     if "structureEntries" in data:
         data["structureEntries"] = [s for s in data["structureEntries"] if supported(s)]
         for item in data["structureEntries"]:
@@ -421,11 +494,86 @@ def subject_matches(expected, actual):
 
 
 def ensure_no_source_bodies(data, anchors=()):
-    code_line = re.compile(r"(^|\n)\s*(def\s+\w+\s*\(|(?:export\s+default\s+)?function\s+\w+\s*\(|class\s+\w+\s*[:{])")
-    for value in strings(data):
-        if "```" in value or code_line.search(value):
-            raise InvalidGraph("Source-like code blocks must be rewritten as plain explanations.")
-        if any(len(anchor.strip()) >= 12 and anchor in value for anchor in anchors):
+    # This is an authoring guard, not a parser for every source language. Check
+    # short expressions as well as blocks: conditions, tooltips and search data
+    # must use the same plain-language contract as the main explanation.
+    identifier = r"[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*"
+    argument = (identifier + r"|[-+]?\d+(?:\.\d+)?|\"[^\"\n]*\"|'[^'\n]*'")
+    arguments = r"\s*(?:" + argument + r")(?:\s*,\s*(?:" + argument + r"))*\s*"
+    not_filename = r"(?!\.(?:py|js|jsx|ts|tsx|json|md|html|css|ya?ml|toml)\b)"
+    code = re.compile(
+        r"\b(?:async\s+)?(?:def|function)\s+\w+\s*\("
+        r"|\bclass\s+\w+\s*(?:\([^\n]*\))?\s*[:{]"
+        r"|\b(?:const|let|var)\s+\w+\s*="
+        r"|(?:^|[\n`])\s*(?:from\s+[\w.]+\s+import\s|import\s+[\w.{*])"
+        r"|\b(?:if|while|for|switch|catch)\s*\([^\n]*\)"
+        r"|\b(?:if|elif|while|for)\s+[^\n:]+:\s*(?:$|\n|return\b|yield\b|raise\b|pass\b|break\b|continue\b)"
+        r"|\b(?:return|yield|raise|throw)\s+(?:True\b|False\b|None\b|null\b|true\b|false\b|[\d\"'\[{])"
+        r"|\b" + identifier + r"\s*(?:===?|!==?|<=|>=|&&|\|\||=>)\s*\S"
+        r"|\b" + identifier + r"\s*(?:=(?!=)|\+=|-=|\*=|/=)\s*\S"
+        r"|\b" + identifier + r"\[[\w\"'][^\]\n]*\]" + not_filename
+    )
+    call = re.compile(r"\b(?P<name>" + identifier + r")\((?P<arguments>" + arguments + r")\)" + not_filename)
+
+    def prose_parenthesis(match):
+        name, argument = match.group("name"), match.group("arguments").strip()
+        # Conventional prose annotations are not implementation calls: optional
+        # plurals, complexity notation and acronym glosses such as HTTP(S).
+        return (bool(re.fullmatch(r"[A-Za-z]+", name)) and argument in ("s", "es")
+                or name == "O" and argument in ("n", "m", "1")
+                or bool(re.fullmatch(r"[A-Z]{2,}", name))
+                and bool(re.fullmatch(r"[A-Za-z]+", argument)))
+
+    request_prefixes = ("$code-flow ", "$codebase-atlas ", "$visual-primer ")
+    request_metadata = re.compile(r" \| (subject|language|targets|scope|locations|atlas)=")
+    decoder = json.JSONDecoder()
+
+    def fields(value, key=None):
+        if isinstance(value, str):
+            yield key, value
+            # Copied generation requests serialize the same metadata checked
+            # above. Restore its field names (and JSON escapes) so a symbol
+            # cannot acquire the exceptions reserved for prose annotations.
+            decoded = html.unescape(value)
+            if decoded.startswith(request_prefixes):
+                consumed = 0
+                for marker in request_metadata.finditer(decoded):
+                    if marker.start() < consumed or marker[1] not in ("targets", "scope", "locations"):
+                        continue
+                    start = marker.end()
+                    while start < len(decoded) and decoded[start].isspace():
+                        start += 1
+                    field_key = "symbol" if marker[1] in ("targets", "locations") else "scope"
+                    try:
+                        payload, consumed = decoder.raw_decode(decoded, start)
+                    except ValueError:
+                        following = request_metadata.search(decoded, start)
+                        consumed = following.start() if following else len(decoded)
+                        payload = decoded[start:consumed]
+                    yield from fields(payload, field_key)
+        elif isinstance(value, dict):
+            for name, child in value.items():
+                yield from fields(child, name)
+        elif isinstance(value, list):
+            for child in value:
+                yield from fields(child, key)
+
+    for key, value in fields(data):
+        decoded = html.unescape(value)
+        # Generated requests carry routing metadata, and URLs carry query
+        # parameters. Neither is an implementation assignment or a code sample.
+        prose = re.sub(r"https?://[^\s<>]+", "", decoded)
+        # Repository locations may include route brackets or parentheses. Keep
+        # checking their captured anchors without treating a filename as code.
+        if key in ("file", "path", "url"):
+            prose = ""
+        if prose.startswith(request_prefixes):
+            prose = request_metadata.sub("\n", prose)
+        metadata = key in ("codeName", "symbolOrKey", "symbol")
+        calls = any(metadata or not prose_parenthesis(match) for match in call.finditer(prose))
+        if "```" in decoded or code.search(prose) or calls:
+            raise InvalidGraph("Source-like code blocks or expressions must be rewritten as plain explanations.")
+        if any(len(anchor.strip()) >= 12 and anchor in decoded for anchor in anchors):
             raise InvalidGraph("An evidence anchor was copied into an output text field.")
 
 
@@ -443,11 +591,16 @@ def render(data):
     font = base64.b64encode((SKILL / "templates/vendor/NotoSansKR.woff2").read_bytes()).decode("ascii")
     font_css = '@font-face{font-family:S2S;src:url(data:font/woff2;base64,' + font + ') format("woff2");font-style:normal;font-weight:400 700;font-display:swap}'
     content = TEMPLATE.read_text(encoding="utf-8")
+    ko = data["language"].lower().startswith("ko")
     replacements = {
         "__S2S_DATA__": encoded, "__S2S_LAYOUT__": vendor,
         "__S2S_NOTICES__": html.escape(notices),
         "__S2S_TITLE__": html.escape(data["summary"]["title"]),
         "__S2S_LANGUAGE__": html.escape(data["language"], quote=True),
+        "__S2S_SKIP__": "그림으로 바로 이동" if ko else "Skip to diagram",
+        "__S2S_LICENSES_TITLE__": "오픈소스 라이선스" if ko else "Open-source licenses",
+        "__S2S_NOSCRIPT__": ("이 설명서를 보려면 브라우저에서 JavaScript를 켜야 합니다. 별도 서버나 인터넷 연결은 필요하지 않습니다." if ko else
+                             "This explanation needs JavaScript enabled. No server or network connection is required."),
         "__S2S_STYLE__": font_css + "\n" + (SKILL / "templates/viewer.css").read_text(encoding="utf-8"),
         "__S2S_VIEWER__": (SKILL / "templates/viewer.js").read_text(encoding="utf-8"),
     }

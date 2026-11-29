@@ -19,7 +19,17 @@ python3 "$ATLAS_ROOT/scripts/atlas.py" --code-flow-root "$FLOW_ROOT" init \
 
 The draft is insufficient until source reading supplies actual facts. If it already exists, read and update it rather than running `init` again; `init` refuses overwrites. `code-flow/scripts/author.py capture` works on this internal IR. Evidence anchors stay internal. Use the companion's assembly protocol for claim statuses, source snapshots and rendering restrictions.
 
-Use `layer: atlas` and `subject.kind: project`. `nodes` are responsibilities/components, `edges` are observed relationships, and `regions` are evidence-backed, non-overlapping groups of node IDs. A one-node map can omit regions and edges. The common core/detail field hides optional detail until requested; entering a region shows all its nodes and their immediate, explicitly connected neighbors.
+Use `layer: atlas` and `subject.kind: project`. `nodes` are responsibilities/components, `edges` are observed relationships, and `regions` are evidence-backed areas. Sibling regions have disjoint membership; a parent includes its children's node IDs. A one-node map can omit regions and edges. The detailed structure view can still show a region's members and their immediate recorded neighbors.
+
+Optional region fields support the area overview without breaking existing inputs:
+
+- `interface: {inputs: string[], activity: string, outputs: string[]}`: short, reviewed descriptions of what comes in, what the area does, and what it produces. The region's evidence must support all these claims. Empty arrays mean no recorded items; an omitted interface shows an explicit unrecorded state.
+- Optional interface `actor` names who performs the work; `entryLabel` says what the area action opens. Use everyday terms and a short verb phrase for `activity`.
+- Optional interface `example` has `kind: illustrative` and `input`/`output` artifacts. Each artifact has `type: request|record|page|selection`, `title`, and a nonempty string array `items`. These are short plain-language explanatory examples rendered as literal text, not source bodies, raw implementation expressions, arbitrary HTML or executed results. The renderer labels them as examples and withholds their artifacts when the region is not confirmed. Keep canonical inputs/outputs visible beside the example. Omit examples when they add no understanding.
+- `parentId`: another region's ID. Parents must exist, be acyclic and contain every child member. Overlap is valid only along this ancestry; shared dependencies use edges. Unsupported parents withhold descendant regions instead of promoting them to invented root areas.
+- `role: primary|support`: optionally separates cross-cutting support from the main areas. Legacy groups whose members are all detail nodes appear in support by default.
+
+The renderer groups boundary edges by peer area, direction, relation type and test context. It retains the original edge IDs and labels. It never creates transfers from interface text or group order. No extra handoff graph needs to be authored.
 
 Every `subjects` entry is a scoped capability with these fields:
 
@@ -30,9 +40,76 @@ Every `subjects` entry is a scoped capability with these fields:
 
 Older minimal catalog entries remain readable by the shared renderer; new atlas authoring requires scoped entries. The schema remains the unfrozen 0.1.0 draft, and the common authoring bundle is 0.8.0.
 
-## Entry overview and package landmarks
+## Composition and feature workspace
 
-Atlas HTML opens on an entry overview by default: the existing project title/purpose and scope, responsibility cards, a package/folder view, and a searchable representative capability catalog. `regions` supply role groups; when absent, factual nodes supply individual role cards. `subjects` supply feature cards and verified detail availability. A full-diagram button bypasses the catalog. Existing `view=structure` and `view=flow` links still open the detailed canvas directly; behavior and picture-rule templates keep their existing roles.
+For the current project overview, add `composition: {regionIds, edgeIds}`. These
+IDs select reviewed architectural groups and relationships from the atlas. The
+selected regions' node membership defines the visible components; every selected
+edge must have both endpoints among them. Use real service/package/environment/
+storage boundaries. Removed unsupported groups also remove their composition
+references and unavailable connections.
+
+The builder adds `featureDetails` to the public render graph only. Each entry is a
+checked public behavior graph for one available catalog subject, retaining its
+identity, summary input/output, nodes, edges, scenarios and evidence status. It
+uses the prepared requested child or an already linked child after the normal
+identity and current-source checks. It never embeds internal anchors, accepts an
+unrelated scope, merges shared owners, or rewrites an unrequested child. This
+projection is not saved into the private authoring atlas.
+
+The first screen shows the project's purpose and confirmed overall inputs/outputs
+(or an explicit unrecorded notice), followed by a concise group per capability
+and then the technical project composition below so readers reach features
+before internal architecture. Place incoming request/data → produced result above
+responsibility boxes. When a capability's owning region has a reviewed,
+confirmed `interface.example`, keep it accessible in that capability's scope as
+an explicitly labeled illustrative example without promoting it to a
+whole-project example; omit it when absent and withhold it when unconfirmed.
+Author capability responsibility boxes as the child's evidence-backed `regions`
+with `role: primary`, a short label, one-sentence summary and disjoint `nodeIds`.
+The member nodes are the detailed processing steps, not separate top-level boxes.
+Only crossing edges appear in the summary; internal checks, branches and scenario
+selection remain in the detail. Box links open their processing list through the
+region's `item` ID. A process node leads to its rule pictures. Without reviewed
+primary groups, show the I/O and detail action rather than repeating the detailed
+graph. A missing/stale child keeps an explicit gap and request. Return state
+focuses the feature heading. The old `area` field and region interfaces remain
+available for retained atlases without `composition`.
+
+Keep the full component diagram, searchable catalog, package tree and evidence
+inspection available. Follow [maintenance-story.md](maintenance-story.md) for the
+information a first-time maintainer needs.
+
+The table of contents follows the actual project headings, visible responsibility
+areas and feature explanations. Do not require seven sections or create content
+to fill a fixed outline. It updates after area navigation; its buttons scroll to
+and focus the corresponding heading without replacing the existing URL contract.
+On wide screens it stays beside the document; narrow screens use a horizontally
+scrolling row within the page width. Selection and restored detail links remain
+available independently of the table of contents.
+
+The recorded-item confirmation count is visible outside folded provenance.
+Recorded folder roots start expanded; their nested contents and evidence can
+still be opened on demand. Full unresolved questions, limitations, exclusions
+and next checks appear in the body without requiring expansion.
+
+If the atlas itself records scenarios, show its first recorded scenario intact
+in an optional body section, preserving conditions, ordering boundaries and
+uncertainty. If it records rules, show their conditions, outcomes, exceptions and
+related components in another optional section; reasons and evidence remain
+available on demand. Omit these sections and their navigation items when no such
+data is recorded. Never promote a child feature's trace or rules to project-wide
+claims or stitch independent capabilities into a fabricated execution sequence.
+
+Selecting a capability from the catalog opens a wide summary dialog (full-screen on small phones), with no permanent side pane. It shows the capability's own status, owner, a representative path, direct relationships and rule summaries. Other paths, source evidence, related flows, rule conditions/reasons/exceptions, tests and scope open on demand; these are not removed from the data. The fixed actions reach the existing precise detail page or diagram. Connections are not an exhaustive change-impact analysis. No feature or dialog opens automatically. Dismissal preserves selection, filters and page scroll, returning focus to the invoking card. Choosing a capability from search or a tree item's capability action opens its dialog; restored detail links highlight/focus the card without reopening it. Dialog state is local, not a new URL field. Close the dialog before opening search, a tree path or the diagram; clipboard fallback must remain usable inside it.
+
+Scenarios are related when a step references the owner node or an edge touching that owner. Render each matching scenario intact; never splice matching steps into a new sequence. **A shared owner does not establish an exact capability trace.** Label these as component-related flows and use the existing scoped detail page for precise behavior. Numbers mean explanation order, not runtime tracing. Preserve conditions, non-normal branches and `execution: parallel|unordered`. No matching scenarios means no contextual flow section; the full diagram still offers all recorded scenarios. Do not turn a capability list or folder order into an execution scenario.
+
+Cautions select existing `rules` through owner `nodeIds`, retaining each rule's own status, conditions/outcomes and expandable rationale/exceptions/evidence. Shared-component rules are not automatically exclusive to the selected capability. A caution summary does not replace the deeper picture-first lesson. Rules with `numeric: true` **or numeric text** are removed before rendering unless evidence and claim are confirmed; do not evade the safeguard by rewording an unsupported number.
+
+Project conventions in `CLAUDE.md`, `CONTRIBUTING.md` or similar documents may support evidence `kind: documentation`. This establishes **what the document says**, not **that all code follows it**. Phrase these as stated conventions and verify implementation separately before claiming compliance. The entry displays that distinction. Test evidence appears only when `kind: test` locations are explicitly attached to the capability or its owner. Recorded test locations are not passing test results. Missing mappings mean “not recorded,” not “no tests.”
+
+Keep decision-critical unresolved items and high-severity warnings concise. The entry surfaces the first high-severity warning, unresolved item or limitation before the cards, with a visible control to reach the full analysis gaps already displayed in the body. Record full unresolved questions in `analysis.unresolved`, limitations in `summary.limitations`, exclusions in `subject.scope.excludes`, and follow-up checks in `analysis.nextAttempts`. The compact top review label counts confirmed non-context nodes, regions, capabilities and structure entries among **recorded render items**; legacy capabilities inherit their owner's status. It is neither whole-repository completeness nor test coverage. Pruned items are outside its denominator, so record missing scope explicitly.
 
 The optional atlas-only `structureEntries` array records reviewed physical landmarks:
 
@@ -62,7 +139,7 @@ For example, after reviewing a real `src/orders` directory and its local evidenc
 
 This is a field example, not a discovered project fact: replace all paths, IDs and claims with actual reviewed input. Paths must be unique. The viewer nests an entry below its closest recorded ancestor; it does not invent roles for omitted intermediate directories. A file cannot be a parent. Unsupported structure claims are omitted, failed source rereads get unverified badges, and references to omitted owners are removed. Structures are retained in `atlas.internal.json` through normal builds. Older JSON without this array remains valid and shows an explicit unrecorded-structure message, not an invented folder map.
 
-Feature existence/ownership, evidence confidence, and detail availability are independent. Search covers recorded labels, summaries, symbols, modules and target/associated structure paths. Filters select a responsibility region or detail availability. The catalog counts only recorded capabilities, never all project functionality. Missing detail buttons copy a precise host request; the offline page does not run AI.
+Feature existence/ownership, evidence confidence, and detail availability are independent. Catalog filters cover labels, summaries, symbols, modules and target/associated structure paths, responsibility region and detail availability. The visible Find button or Ctrl/Cmd+K searches capabilities, non-context components and structure paths. Capability results clear filters and open the summary dialog with the chosen card as its return destination; component results open the diagram; path results open the tree and recorded ancestors. The catalog counts only recorded capabilities, never all project functionality. Missing-detail buttons copy a precise host request; the offline page does not run AI.
 
 ## Build the map
 
@@ -104,7 +181,7 @@ HTML and retained JSON are staged only after all rendering and storage checks su
 
 The map checks catalog target/scope/language, the source snapshot and an active return link to this map. A missing, incompatible, stale or one-way detail remains a generation request. To add the return link to an existing detail, explicitly supply its internal input in the pages manifest. Pages that were not requested are neither generated nor rewritten. Rebuild the map after generating another child to refresh its availability.
 
-Map-to-detail navigation carries either the overview's role/folder tab, search, filters and selected capability, or the diagram's current region, selection, camera and layout dimensions as URL state. Folder expansion is local UI state, not retained across pages. Returning uses the atlas URL recorded in the detail, never a supplied external destination. Camera coordinates are restored only for matching dimensions; after resizing or when opening an older link, the selected item is framed in the current layout. Browser storage is not required. These local links require the HTML files to be available and do not publish them.
+Map-to-detail navigation carries either the overview's search, filters and selected capability, or the diagram's current region, selection, camera and layout dimensions as URL state. New overview links omit `tab`; old `tab=roles|files` values are still validated and accepted but have no display effect. Folder expansion is local UI state, not retained across pages. Returning uses the atlas URL recorded in the detail, never a supplied external destination. A direct diagram selection returns to the matching component; catalog-only entries remain reachable in the expanded catalog. Node lesson links pass `s2s-node` and `s2s-behavior`; the lesson uses rule-to-node bindings and restores the selected behavior location through its own checked behavior link. Camera coordinates are restored only for matching dimensions; after resizing or when opening an older link, the selected item is framed in the current layout. Browser storage is not required. These local links require the HTML files to be available and do not publish them.
 
 ## Re-render, refresh and share
 

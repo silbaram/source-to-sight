@@ -226,6 +226,17 @@ class InstalledSkillTests(unittest.TestCase):
 
             run(flow / "author.py", "doctor")
             run(atlas, "doctor")
+            run(rules, "doctor")
+            atlas_draft = root / "atlas-init-draft.json"
+            run(atlas, "init", "--source-root", source, "--module", "pkg", "--target", "pkg",
+                "--question", "이 프로젝트가 무엇인지 설명해 줘", "--title", "테스트 지도",
+                "--include", "핵심 모듈", "--profile", "library-sdk", "--model", "test-model",
+                "--output", atlas_draft)
+            self.assertEqual(json.loads(atlas_draft.read_text(encoding="utf-8"))["snapshot"]["model"], "test-model")
+            run(atlas, "init", "--source-root", source, "--module", "pkg", "--target", "pkg",
+                "--question", "invalid profile", "--title", "bad",
+                "--include", "all", "--profile", "not-a-profile",
+                "--output", root / "atlas-bad-draft.json", success=False)
             data = graph()
             title = "한글·日本語·中文 🧪"
             data["summary"]["title"] = title
@@ -235,6 +246,16 @@ class InstalledSkillTests(unittest.TestCase):
             behavior_data = root / "behavior-render.json"
             run(flow / "author.py", "build", internal, "--source-root", source, "--output", behavior,
                 "--data-output", behavior_data)
+            behavior_html = behavior.read_text(encoding="utf-8")
+            self.assertIn("Content-Security-Policy", behavior_html)
+            self.assertIn("Open-source licenses", behavior_html)
+            self.assertNotIn("__S2S_", behavior_html)
+            ko_data = deepcopy(data)
+            ko_data["language"] = ko_data["regeneration"]["language"] = "ko"
+            ko_html = s2s.render(s2s.prepare(ko_data, source))
+            self.assertIn("오픈소스 라이선스", ko_html)
+            self.assertIn("그림으로 바로 이동", ko_html)
+            self.assertNotIn("__S2S_", ko_html)
             embedded = s2s.read_embedded(behavior)
             self.assertEqual(embedded["nodes"][0]["displayStatus"], "confirmed")
             self.assertEqual(embedded["summary"]["title"], title)

@@ -1,0 +1,15 @@
+{
+  "name": "source-to-sight-qa",
+  "private": true,
+  "description": "Development-only QA dependencies for Source to Sight. Runtime skills require only Python 3.10+.",
+  "scripts": {
+    "qa:python": "python3 -E -S -B -m unittest discover -s . -p 'test_*.py' -v",
+    "qa:static": "node --check ../skills/code-flow/templates/viewer.js && node --check ../skills/visual-primer/templates/rules.js && node check_viewer_static.cjs",
+    "qa:browser": "node run_browser_qa.cjs",
+    "qa:all": "npm run qa:python && npm run qa:static && npm run qa:browser"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "playwright": "1.60.0"
+  }
+}

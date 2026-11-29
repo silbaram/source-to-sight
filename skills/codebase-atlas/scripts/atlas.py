@@ -13,6 +13,7 @@ import tempfile
 from urllib.parse import quote, unquote, urlsplit
 
 SKILL = Path(__file__).resolve().parents[1]
+PROFILES = ("cli-utility", "library-sdk", "framework-plugin", "ai-agent", "data-event", "web")
 
 
 def companion(root=None):
@@ -251,6 +252,22 @@ def build_site(data, source_root, output, pages=(), data_output=None, code_flow_
     for path, graph in prepared.items():
         if path != output and not graph["links"]["atlas"]["generated"]:
             raise ValueError("The map and requested detail could not establish matching source evidence.")
+    # The overview reuses each exact capability's checked public graph. Shared
+    # owners and neighboring components never become an invented feature trace.
+    if "composition" in atlas:
+        previews = []
+        for subject in prepared[output]["subjects"]:
+            if not subject["link"]["generated"]:
+                continue
+            path = (output.parent / unquote(urlsplit(subject["link"]["url"]).path)).resolve()
+            child = prepared.get(path)
+            if child is None:
+                child = s2s.read_embedded(path)
+            s2s.validate(child, "render")
+            if (child["layer"] == "behavior" and s2s.subject_matches(subject, child["subject"])
+                    and s2s.source_matches(prepared[output], child, source_root)):
+                previews.append(copy.deepcopy(child))
+        prepared[output]["featureDetails"] = previews
     outputs = {}
     for path, graph in prepared.items():
         outputs[path] = (primer.render_rules(graph, layouts[path], s2s, original=graphs[path])[0]
@@ -295,9 +312,10 @@ def main(argv=None):
         init.add_argument("--" + name, required=True)
     init.add_argument("--include", dest="includes", action="append", required=True)
     init.add_argument("--exclude", dest="excludes", action="append", default=[])
-    init.add_argument("--profile", dest="profiles", action="append", required=True)
+    init.add_argument("--profile", dest="profiles", action="append", choices=PROFILES, required=True)
     init.add_argument("--language", default="ko")
     init.add_argument("--repository")
+    init.add_argument("--model")
     build = commands.add_parser("build")
     build.add_argument("input", type=Path)
     build.add_argument("--pages", type=Path)
@@ -313,7 +331,7 @@ def main(argv=None):
         s2s, author = companion(args.get("code_flow_root"))
         if action == "doctor":
             author.doctor()
-            for name in ("SKILL.md", "references/discovery.md", "references/assembly.md"):
+            for name in ("SKILL.md", "references/discovery.md", "references/assembly.md", "references/maintenance-story.md"):
                 if not (SKILL / name).is_file():
                     raise ValueError("Missing atlas resource: " + name)
             print("Atlas and shared renderer resources present; source discovery is performed by the host.")
