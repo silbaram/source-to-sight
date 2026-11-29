@@ -206,8 +206,24 @@
     body.append(title);
     if(edgeMap.has(item.id)) {
       const relation=edgePresentation(item);
-      body.append(element('p',relation.typeLabel,'inspection-relation'));
+      const fromNode=nodeMap.get(item.from),toNode=nodeMap.get(item.to);
+      body.append(element('p',relation.typeLabel,'inspection-relation '+relation.family+(relation.uncertain?' uncertain':'')));
       if(relation.meaning)body.append(element('p',relation.meaning,'inspection-relation-hint'));
+      const route=element('div',undefined,'inspection-route '+relation.family+(relation.uncertain?' uncertain':''));
+      const mkEndpoint=(role,badge,target)=>{
+        const btn=entryButton(undefined,()=>showItem(target,true),'inspection-route-node is-'+role);
+        btn.append(element('span',badge,'inspection-route-badge'),element('strong',target.label),element('small',target.roleLabel));
+        return btn;
+      };
+      const arrowWrap=element('div',undefined,'inspection-route-arrow');
+      arrowWrap.setAttribute('aria-hidden','true');
+      arrowWrap.append(element('span','↓'));
+      route.append(
+        mkEndpoint('from',t('출발','From'),fromNode),
+        arrowWrap,
+        mkEndpoint('to',t('도착','To'),toNode)
+      );
+      body.append(route);
     }
     if(nodeMap.has(item.id)&&!isAtlas) {
       const info=operationInfo(item),operation=element('p',undefined,'inspection-operation');
@@ -216,7 +232,7 @@
       body.append(operation);
     }
     const description = edgeMap.has(item.id) ? nodeMap.get(item.from).label + ' → ' + nodeMap.get(item.to).label : item.summary;
-    if (description) body.append(element('p', description, 'description'));
+    if (description && !edgeMap.has(item.id)) body.append(element('p', description, 'description'));
     if(nodeMap.has(item.id))renderNodeGuide(body,item);
     if(!isAtlas&&regionMap.has(item.id)) {
       const processes=element('section',undefined,'region-processes');
@@ -244,48 +260,94 @@
     }
     if (item.actions?.length) {
       reference.append(element('h3', t('구현에서 확인할 처리', 'Implementation checkpoints')));
-      const ul = element('ul');
+      const actionsWrap = element('div', undefined, 'action-list');
       for (const action of item.actions) {
-        const li = element('li', action.plainText);
-        li.append(document.createTextNode(' '), statusBadge(action));
-        evidenceSection(li, action.evidenceIds);
-        ul.append(li);
+        const card = element('div', undefined, 'action-card');
+        const head = element('div', undefined, 'action-card-head');
+        head.append(element('strong', action.plainText), statusBadge(action));
+        card.append(head);
+        evidenceSection(card, action.evidenceIds);
+        actionsWrap.append(card);
       }
-      reference.append(ul);
+      reference.append(actionsWrap);
     }
     for (const state of data.stateTransitions.filter(s => s.subjectNodeId === item.id)) {
-      body.append(element('h3', t('상태 변화', 'State change')));
+      const section = element('section', undefined, 'transition-section');
+      section.append(element('h3', t('상태 변화', 'State change')));
       const box = element('div', undefined, 'transition');
-      box.append(statusBadge(state), element('p', state.from + ' → ' + state.to),
-                 element('p', state.plainText));
-      list(box, t('변경 조건', 'Changes when'), [state.trigger]);
-      box.append(element('p', state.verificationNote, 'evidence-note'));
+      const flow = element('div', undefined, 'transition-flow');
+      flow.append(element('span', state.from, 'transition-pill'), element('span', '→', 'transition-arrow'), element('span', state.to, 'transition-pill is-next'));
+      box.append(statusBadge(state), flow, element('p', state.plainText, 'transition-summary'));
+      if (state.trigger) {
+        const trigger = element('div', undefined, 'transition-trigger');
+        trigger.append(element('span', t('변경 조건', 'Changes when'), 'transition-trigger-label'), element('p', state.trigger));
+        box.append(trigger);
+      }
+      if (state.verificationNote) box.append(element('p', state.verificationNote, 'evidence-note'));
       evidenceSection(box, state.evidenceIds);
-      body.append(box);
+      section.append(box);
+      body.append(section);
     }
     if (item.condition) {
-      list(body, t('이 조건이면', 'When'), [item.condition]);
-      list(body, t('이렇게 처리합니다', 'Then'), [item.outcome]);
+      const flow = element('div', undefined, 'inspection-rule-flow');
+      const mkStage = (kind, badge, label, text) => {
+        const card = element('div', undefined, 'rule-stage rule-stage-' + kind);
+        const head = element('div', undefined, 'node-data-head');
+        head.append(element('span', badge, 'node-data-badge'), element('h3', label));
+        card.append(head, element('p', text));
+        return card;
+      };
+      const conn = element('div', undefined, 'node-data-connector node-data-connector-out');
+      conn.setAttribute('aria-hidden', 'true');
+      conn.append(element('span', '↓', 'node-data-arrow'));
+      flow.append(
+        mkStage('when', t('조건', 'If'), t('이 조건이면', 'When'), item.condition),
+        conn,
+        mkStage('then', t('결과', 'Then'), t('이렇게 처리합니다', 'Then'), item.outcome)
+      );
+      body.append(flow);
     }
     if(isAtlas) {
       if(subjectMap.has(item.id)) {
-        if(item.scope){list(body,t('설명할 범위','Explanation scope'),item.scope.includes);list(body,t('제외하는 범위','Excluded'),item.scope.excludes);}
+        if(item.scope) {
+          const scopeWrap = element('div', undefined, 'panel-scope-grid');
+          const mkScope = (kind, badge, heading, items) => {
+            if (!items?.length) return null;
+            const card = element('section', undefined, 'panel-scope-card is-' + kind);
+            const head = element('div', undefined, 'node-data-head');
+            head.append(element('span', badge, 'node-data-badge'), element('h3', heading));
+            const ul = element('ul');
+            for (const entry of items) ul.append(element('li', entry));
+            card.append(head, ul);
+            return card;
+          };
+          const inc = mkScope('include', t('포함', 'In'), t('설명할 범위', 'Explanation scope'), item.scope.includes);
+          const exc = mkScope('exclude', t('제외', 'Out'), t('제외하는 범위', 'Excluded'), item.scope.excludes);
+          if (inc) scopeWrap.append(inc);
+          if (exc) scopeWrap.append(exc);
+          if (scopeWrap.childElementCount) body.append(scopeWrap);
+        }
         const navigation=element('div',undefined,'capability-action');
         navigation.append(linkControl('behavior',item.link));body.append(navigation);
       } else {
         if(regionMap.has(item.id)) {
-          const enter=element('button',t('이 구역 펼쳐 보기','Explore this region'),'enter-region');
+          const enter=element('button',t('이 구역 펼쳐 보기 →','Explore this region →'),'enter-region');
           enter.type='button';enter.addEventListener('click',()=>enterRegion(item.id));body.append(enter);
         }
         const owned=data.subjects.filter(s=>s.nodeId===item.id||item.nodeIds?.includes(s.nodeId));
-        if(owned.length){body.append(element('h3',t('이 부분의 주요 기능','Capabilities in this part')));for(const s of owned)body.append(capabilityButton(s));}
+        if(owned.length) {
+          const capWrap=element('section',undefined,'panel-capabilities');
+          capWrap.append(element('h3',t('이 부분의 주요 기능','Capabilities in this part')));
+          for(const s of owned)capWrap.append(capabilityButton(s));
+          body.append(capWrap);
+        }
       }
     }
     evidenceSection(reference, item.evidenceIds || []);
     body.append(reference);
     for (const sourceId of item.sourceIds || []) {
       const source = data.sources.find(s => s.id === sourceId);
-      const a = element('a', source.title + ' · ' + source.version);
+      const a = element('a', source.title + ' · ' + source.version, 'panel-source-link');
       a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       body.append(a);
     }

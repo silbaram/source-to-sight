@@ -1045,6 +1045,208 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   margin-top:8px;
 }
 .panel .transition>p{margin:6px 0 0;line-height:1.55}
+
+/* Unified card design for edge routes, rules, state transitions, actions, scope, and links. */
+.panel .inspection-relation.normal{--rel-color:var(--edge-call);color:var(--rel-color);background:color-mix(in srgb,var(--rel-color) 12%,transparent);border-color:color-mix(in srgb,var(--rel-color) 32%,transparent)}
+.panel .inspection-relation.data{--rel-color:var(--edge-data);color:var(--rel-color);background:color-mix(in srgb,var(--rel-color) 12%,transparent);border-color:color-mix(in srgb,var(--rel-color) 32%,transparent)}
+.panel .inspection-relation.structural{--rel-color:var(--edge-dependency);color:var(--rel-color);background:color-mix(in srgb,var(--rel-color) 12%,transparent);border-color:color-mix(in srgb,var(--rel-color) 32%,transparent)}
+.panel .inspection-relation.uncertain{--rel-color:var(--edge-warning);color:var(--rel-color);background:color-mix(in srgb,var(--rel-color) 14%,transparent);border-color:color-mix(in srgb,var(--rel-color) 36%,transparent)}
+
+.inspection-route{
+  --route-color:var(--edge-call);
+  margin-top:12px;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.inspection-route.data{--route-color:var(--edge-data)}
+.inspection-route.structural{--route-color:var(--edge-dependency)}
+.inspection-route.uncertain{--route-color:var(--edge-warning)}
+.inspection-route-node{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px;
+  width:100%;
+  padding:9px 11px;
+  text-align:left;
+  border:1px solid var(--line);
+  border-left:3px solid var(--route-color);
+  border-radius:9px;
+  background:var(--surface);
+  transition:border-color .15s ease,transform .14s ease;
+}
+.inspection-route-node:hover{border-color:var(--route-color);transform:translateX(2px)}
+.inspection-route-badge{
+  display:inline-flex;
+  padding:1px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:750;
+  color:var(--route-color);
+  background:color-mix(in srgb,var(--route-color) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--route-color) 34%,transparent);
+}
+.inspection-route-node strong{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.inspection-route-node small{font-size:10.5px;color:var(--muted);line-height:1.4}
+.inspection-route-arrow{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:20px;
+  position:relative;
+}
+.inspection-route-arrow::before{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  width:1.5px;
+  background:color-mix(in srgb,var(--route-color) 45%,transparent);
+}
+.inspection-route-arrow>span{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;height:18px;
+  border-radius:999px;
+  font-size:12px;font-weight:800;
+  color:var(--route-color);
+  background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--route-color) 45%,var(--line));
+}
+
+.inspection-rule-flow{
+  margin-top:14px;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.rule-stage{
+  padding:10px 11px;
+  border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--io-color) 30%,var(--line));
+  border-left:3px solid var(--io-color);
+  background:color-mix(in srgb,var(--io-color) 6%,var(--surface));
+}
+.rule-stage-when{--io-color:var(--amber)}
+.rule-stage-then{--io-color:var(--data)}
+.rule-stage h3{margin:0;font-size:11px;font-weight:650;color:var(--ink);letter-spacing:0}
+.rule-stage>p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+
+.transition-section{margin-top:14px}
+.transition-section>h3{margin:0 0 8px;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:0}
+.transition-flow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.transition-pill{
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+.transition-pill.is-next{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 40%,transparent);
+}
+.transition-arrow{color:var(--accent);font-weight:800}
+.transition-summary{font-size:12.5px;color:var(--ink);margin:8px 0 0;line-height:1.55}
+.transition-trigger{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+.transition-trigger-label{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.transition-trigger>p{margin:0;font-size:12px;color:var(--ink);line-height:1.5}
+
+.action-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.action-card{
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--surface);
+}
+.action-card-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.action-card-head>strong{font-size:12px;font-weight:600;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.action-card h3{margin:8px 0 4px}
+
+.panel-scope-grid{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.panel-scope-card{
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.panel-scope-card.is-include{--io-color:var(--data);border-left:3px solid var(--io-color)}
+.panel-scope-card.is-exclude{--io-color:var(--muted);border-style:dashed}
+.panel-scope-card h3{margin:0;font-size:11px;font-weight:650;color:var(--ink);letter-spacing:0}
+.panel-scope-card ul{margin:8px 0 0;padding-left:16px;font-size:12px;line-height:1.6;color:var(--ink)}
+.panel-scope-card li+li{margin-top:4px}
+
+.panel .enter-region{
+  display:block;
+  width:100%;
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:12.5px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+}
+.panel .enter-region:hover{border-color:var(--accent)}
+.panel-capabilities{
+  margin-top:14px;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel-capabilities>h3{margin:0 0 6px;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:0}
+.panel-capabilities .capability-button{background:var(--surface)}
+
+.panel-source-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:10px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--paper);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.panel-source-link::after{content:"↗";flex-shrink:0}
+.panel-source-link:hover{border-color:var(--accent);background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -1543,8 +1745,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     body.append(title);
     if(edgeMap.has(item.id)) {
       const relation=edgePresentation(item);
-      body.append(element('p',relation.typeLabel,'inspection-relation'));
+      const fromNode=nodeMap.get(item.from),toNode=nodeMap.get(item.to);
+      body.append(element('p',relation.typeLabel,'inspection-relation '+relation.family+(relation.uncertain?' uncertain':'')));
       if(relation.meaning)body.append(element('p',relation.meaning,'inspection-relation-hint'));
+      const route=element('div',undefined,'inspection-route '+relation.family+(relation.uncertain?' uncertain':''));
+      const mkEndpoint=(role,badge,target)=>{
+        const btn=entryButton(undefined,()=>showItem(target,true),'inspection-route-node is-'+role);
+        btn.append(element('span',badge,'inspection-route-badge'),element('strong',target.label),element('small',target.roleLabel));
+        return btn;
+      };
+      const arrowWrap=element('div',undefined,'inspection-route-arrow');
+      arrowWrap.setAttribute('aria-hidden','true');
+      arrowWrap.append(element('span','↓'));
+      route.append(
+        mkEndpoint('from',t('출발','From'),fromNode),
+        arrowWrap,
+        mkEndpoint('to',t('도착','To'),toNode)
+      );
+      body.append(route);
     }
     if(nodeMap.has(item.id)&&!isAtlas) {
       const info=operationInfo(item),operation=element('p',undefined,'inspection-operation');
@@ -1553,7 +1771,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       body.append(operation);
     }
     const description = edgeMap.has(item.id) ? nodeMap.get(item.from).label + ' → ' + nodeMap.get(item.to).label : item.summary;
-    if (description) body.append(element('p', description, 'description'));
+    if (description && !edgeMap.has(item.id)) body.append(element('p', description, 'description'));
     if(nodeMap.has(item.id))renderNodeGuide(body,item);
     if(!isAtlas&&regionMap.has(item.id)) {
       const processes=element('section',undefined,'region-processes');
@@ -1581,48 +1799,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     if (item.actions?.length) {
       reference.append(element('h3', t('구현에서 확인할 처리', 'Implementation checkpoints')));
-      const ul = element('ul');
+      const actionsWrap = element('div', undefined, 'action-list');
       for (const action of item.actions) {
-        const li = element('li', action.plainText);
-        li.append(document.createTextNode(' '), statusBadge(action));
-        evidenceSection(li, action.evidenceIds);
-        ul.append(li);
+        const card = element('div', undefined, 'action-card');
+        const head = element('div', undefined, 'action-card-head');
+        head.append(element('strong', action.plainText), statusBadge(action));
+        card.append(head);
+        evidenceSection(card, action.evidenceIds);
+        actionsWrap.append(card);
       }
-      reference.append(ul);
+      reference.append(actionsWrap);
     }
     for (const state of data.stateTransitions.filter(s => s.subjectNodeId === item.id)) {
-      body.append(element('h3', t('상태 변화', 'State change')));
+      const section = element('section', undefined, 'transition-section');
+      section.append(element('h3', t('상태 변화', 'State change')));
       const box = element('div', undefined, 'transition');
-      box.append(statusBadge(state), element('p', state.from + ' → ' + state.to),
-                 element('p', state.plainText));
-      list(box, t('변경 조건', 'Changes when'), [state.trigger]);
-      box.append(element('p', state.verificationNote, 'evidence-note'));
+      const flow = element('div', undefined, 'transition-flow');
+      flow.append(element('span', state.from, 'transition-pill'), element('span', '→', 'transition-arrow'), element('span', state.to, 'transition-pill is-next'));
+      box.append(statusBadge(state), flow, element('p', state.plainText, 'transition-summary'));
+      if (state.trigger) {
+        const trigger = element('div', undefined, 'transition-trigger');
+        trigger.append(element('span', t('변경 조건', 'Changes when'), 'transition-trigger-label'), element('p', state.trigger));
+        box.append(trigger);
+      }
+      if (state.verificationNote) box.append(element('p', state.verificationNote, 'evidence-note'));
       evidenceSection(box, state.evidenceIds);
-      body.append(box);
+      section.append(box);
+      body.append(section);
     }
     if (item.condition) {
-      list(body, t('이 조건이면', 'When'), [item.condition]);
-      list(body, t('이렇게 처리합니다', 'Then'), [item.outcome]);
+      const flow = element('div', undefined, 'inspection-rule-flow');
+      const mkStage = (kind, badge, label, text) => {
+        const card = element('div', undefined, 'rule-stage rule-stage-' + kind);
+        const head = element('div', undefined, 'node-data-head');
+        head.append(element('span', badge, 'node-data-badge'), element('h3', label));
+        card.append(head, element('p', text));
+        return card;
+      };
+      const conn = element('div', undefined, 'node-data-connector node-data-connector-out');
+      conn.setAttribute('aria-hidden', 'true');
+      conn.append(element('span', '↓', 'node-data-arrow'));
+      flow.append(
+        mkStage('when', t('조건', 'If'), t('이 조건이면', 'When'), item.condition),
+        conn,
+        mkStage('then', t('결과', 'Then'), t('이렇게 처리합니다', 'Then'), item.outcome)
+      );
+      body.append(flow);
     }
     if(isAtlas) {
       if(subjectMap.has(item.id)) {
-        if(item.scope){list(body,t('설명할 범위','Explanation scope'),item.scope.includes);list(body,t('제외하는 범위','Excluded'),item.scope.excludes);}
+        if(item.scope) {
+          const scopeWrap = element('div', undefined, 'panel-scope-grid');
+          const mkScope = (kind, badge, heading, items) => {
+            if (!items?.length) return null;
+            const card = element('section', undefined, 'panel-scope-card is-' + kind);
+            const head = element('div', undefined, 'node-data-head');
+            head.append(element('span', badge, 'node-data-badge'), element('h3', heading));
+            const ul = element('ul');
+            for (const entry of items) ul.append(element('li', entry));
+            card.append(head, ul);
+            return card;
+          };
+          const inc = mkScope('include', t('포함', 'In'), t('설명할 범위', 'Explanation scope'), item.scope.includes);
+          const exc = mkScope('exclude', t('제외', 'Out'), t('제외하는 범위', 'Excluded'), item.scope.excludes);
+          if (inc) scopeWrap.append(inc);
+          if (exc) scopeWrap.append(exc);
+          if (scopeWrap.childElementCount) body.append(scopeWrap);
+        }
         const navigation=element('div',undefined,'capability-action');
         navigation.append(linkControl('behavior',item.link));body.append(navigation);
       } else {
         if(regionMap.has(item.id)) {
-          const enter=element('button',t('이 구역 펼쳐 보기','Explore this region'),'enter-region');
+          const enter=element('button',t('이 구역 펼쳐 보기 →','Explore this region →'),'enter-region');
           enter.type='button';enter.addEventListener('click',()=>enterRegion(item.id));body.append(enter);
         }
         const owned=data.subjects.filter(s=>s.nodeId===item.id||item.nodeIds?.includes(s.nodeId));
-        if(owned.length){body.append(element('h3',t('이 부분의 주요 기능','Capabilities in this part')));for(const s of owned)body.append(capabilityButton(s));}
+        if(owned.length) {
+          const capWrap=element('section',undefined,'panel-capabilities');
+          capWrap.append(element('h3',t('이 부분의 주요 기능','Capabilities in this part')));
+          for(const s of owned)capWrap.append(capabilityButton(s));
+          body.append(capWrap);
+        }
       }
     }
     evidenceSection(reference, item.evidenceIds || []);
     body.append(reference);
     for (const sourceId of item.sourceIds || []) {
       const source = data.sources.find(s => s.id === sourceId);
-      const a = element('a', source.title + ' · ' + source.version);
+      const a = element('a', source.title + ' · ' + source.version, 'panel-source-link');
       a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
       body.append(a);
     }
