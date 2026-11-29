@@ -317,6 +317,49 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 .legend-arrow.active .legend-arrow-shaft{stroke-width:3.4}
 .inspection-relation{font-size:12px;color:var(--muted);margin-top:8px}
 .canvas-footer>.canvas-controls{margin-left:auto}
+
+/* Compact behavior controls, clear inspector scroll boundary, and calm overview density. */
+.behavior-page .intro{padding:14px 28px 12px}
+.behavior-page .diagram-toolbar{padding:10px 28px 6px}
+.behavior-page .map-title{padding:2px 28px 8px}
+.behavior-page .process-context{padding:4px 28px 14px}
+.behavior-page .canvas-wrap{margin:14px 20px 0}
+@media(min-width:901px){
+  .behavior-page .process-context{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .behavior-page .process-groups-label{margin:0;white-space:nowrap}
+  .behavior-page .process-groups{margin:0;gap:6px}
+  .behavior-page .process-groups button{min-height:34px;padding:5px 11px}
+  .behavior-page .process-path-control{margin-left:auto;flex:0 1 360px}
+  .behavior-page .process-path-control select{min-height:34px;padding:5px 8px}
+  .behavior-page .process-current{flex-basis:100%;margin-top:4px}
+}
+.panel:has(.focus-related:not([hidden])) .panel-body{border-bottom:1px solid var(--line);padding-bottom:14px}
+.panel .focus-related{margin-top:12px}
+.feature-project .intro{padding-top:18px;padding-bottom:10px}
+.feature-project .review-details{margin-top:4px}
+.feature-project .entry-project-io{padding:10px 14px;margin-bottom:10px}
+.feature-project .entry-alerts{margin-top:8px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.feature-project .entry-alerts button{border:0;padding:2px 6px;color:var(--accent);font-weight:600}
+@media(max-width:720px){
+  .feature-project .intro{padding:14px 16px 8px}
+  .feature-project .intro h1{font-size:24px;line-height:1.3}
+  .feature-project .intro .purpose{font-size:13px;line-height:1.55;margin-top:4px}
+  .feature-project .atlas-summary{margin-top:6px}
+  .feature-project .entry-layout{gap:10px}
+  .feature-project .entry-toc>p{display:none}
+  .feature-project .entry-toc button,.feature-project .entry-toc-feature button{min-height:36px;padding:6px 10px}
+  .feature-project .entry-overview{margin-bottom:12px}
+  .feature-project .entry-project-io{padding:8px 12px;margin-bottom:8px}
+  .feature-project .entry-project-io[open]>summary{margin-bottom:4px}
+  .feature-project .entry-summary{padding:4px 0 0;gap:10px}
+  .feature-project .entry-alerts{padding:6px 10px;margin-top:6px;gap:4px 8px}
+  .feature-project .entry-alerts button{min-height:32px;padding:4px 6px}
+  .feature-project .entry-heading{margin-bottom:10px;gap:8px}
+  .feature-project .entry-heading h2{font-size:20px}
+  .feature-project .entry-tools button{min-height:36px;padding:6px 8px}
+  .feature-project .feature-jumps{flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:thin}
+  .feature-project .feature-jumps a{flex-shrink:0;white-space:nowrap;padding:6px 10px}
+}
 @media(max-width:900px){
   .legend{grid-template-columns:minmax(0,1fr);gap:14px}
   .legend-group+.legend-group{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}

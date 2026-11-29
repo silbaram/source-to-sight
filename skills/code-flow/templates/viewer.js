@@ -2359,7 +2359,7 @@
     $('summary-details-title').parentElement.hidden=isAtlas&&!data.summary.inputs.length&&!data.summary.outputs.length;
     if(!isAtlas&&data.analysis.status!=='insufficient')$('summary-details-title').parentElement.open=true;
     $('rail').setAttribute('aria-label',t('설명 탐색','Explore explanation'));
-    $('rail-label').textContent='EXPLORE';
+    $('rail-label').textContent=t('탐색','EXPLORE');
     $('search').placeholder=t('구성 요소 검색','Search components');
     $('search').setAttribute('aria-label',$('search').placeholder);
     $('overview').textContent=data.layer==='atlas'?t('◈ 전체 구성','◈ Overview'):t('◈ 설명 범위의 구성','◈ Scoped overview');
