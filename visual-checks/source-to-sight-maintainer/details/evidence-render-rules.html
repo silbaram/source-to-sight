@@ -427,6 +427,101 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   body.atlas-page:not(.atlas-overview) #atlas-navigation{padding:4px 0 2px}
   body.atlas-page:not(.atlas-overview) .canvas-controls{justify-content:space-between}
 }
+
+/* Dynamic canvas depth, directional flowing edges, and semantic node silhouettes. */
+.canvas{
+  background-image:radial-gradient(color-mix(in srgb,var(--line) 68%,transparent) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.edge-flow{
+  fill:none;
+  stroke:var(--edge-color);
+  stroke-width:5.5;
+  stroke-linecap:round;
+  stroke-dasharray:4 7 18 35;
+  opacity:.3;
+  pointer-events:none;
+  animation:s2s-edge-wave 2.1s linear infinite;
+}
+.edge.data .edge-flow{animation-duration:1.75s;opacity:.34}
+.edge:hover .edge-flow,.edge.active .edge-flow,.edge:focus-visible .edge-flow{
+  stroke-width:7;
+  opacity:.48;
+  animation-duration:1.05s;
+}
+.edge.dim .edge-flow{opacity:0}
+@keyframes s2s-edge-wave{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.edge-flow{display:none}}
+
+.node{transition:transform .16s ease,box-shadow .18s ease,border-color .16s ease,background-color .16s ease}
+.node:hover{transform:translateY(-2px);box-shadow:0 10px 22px #0f172a1c}
+:root[data-theme=dark] .node:hover{box-shadow:0 10px 24px #0007}
+.atlas-node-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
+.atlas-node-head .node-role{margin:0}
+.atlas-kind-icon{width:15px;height:15px;flex-shrink:0;color:var(--accent)}
+.node[data-kind=boundary] .atlas-kind-icon{color:var(--amber)}
+.node[data-kind=state] .atlas-kind-icon{color:var(--blue)}
+
+/* Distinct silhouettes by node kind and reviewed resource type (DB, file, API, queue, cache, code). */
+.node[data-kind=actor]{border-radius:28px}
+.node[data-kind=boundary]{border-radius:18px;border-style:dashed}
+.node[data-kind=state]{border-radius:20px}
+.node[data-kind=artifact],
+.node[data-target-kind=file],
+.semantic-node[data-target-kind=file]{
+  border-radius:10px 24px 10px 10px;
+}
+.node[data-kind=artifact]:not(.explaining)::after,
+.node[data-target-kind=file]:not(.explaining)::after{
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:18px;height:18px;
+  border-bottom-left-radius:8px;
+  background:linear-gradient(225deg,transparent 48%,color-mix(in srgb,var(--line) 58%,transparent) 50%);
+  pointer-events:none;
+}
+.node[data-target-kind=database],
+.semantic-node[data-target-kind=database]{
+  border-radius:18px / 13px;
+  border-top:2px solid color-mix(in srgb,var(--accent) 45%,var(--node-line));
+  border-bottom:2px solid color-mix(in srgb,var(--accent) 32%,var(--node-line));
+  box-shadow:inset 0 8px 0 -2px color-mix(in srgb,var(--accent) 18%,transparent),inset 0 -8px 0 -2px color-mix(in srgb,var(--accent) 12%,transparent),var(--node-shadow);
+}
+.node[data-target-kind=database].selected,
+.semantic-node[data-target-kind=database].selected{
+  box-shadow:inset 0 8px 0 -2px color-mix(in srgb,var(--accent) 26%,transparent),inset 0 -8px 0 -2px color-mix(in srgb,var(--accent) 18%,transparent),0 0 0 2px var(--accent),0 8px 20px #18203b38;
+}
+.node[data-target-kind=queue],
+.semantic-node[data-target-kind=queue]{
+  border-radius:10px 22px 22px 10px;
+  box-shadow:4px 4px 0 color-mix(in srgb,var(--line) 88%,transparent),var(--node-shadow);
+}
+.node[data-target-kind=queue].selected,
+.semantic-node[data-target-kind=queue].selected{
+  box-shadow:4px 4px 0 color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 2px var(--accent),0 8px 20px #18203b38;
+}
+.node[data-target-kind=api],
+.node[data-target-kind=service],
+.semantic-node[data-target-kind=api],
+.semantic-node[data-target-kind=service]{
+  border-radius:22px 8px 22px 8px;
+}
+.node[data-target-kind=cache],
+.semantic-node[data-target-kind=cache]{
+  border-radius:6px 20px 6px 20px;
+}
+.node[data-operation-kind=decide],
+.semantic-node[data-operation-kind=decide]{
+  border-radius:24px 6px 24px 6px;
+}
+.node[data-operation-kind=decide]::before{
+  width:5px;
+  border-radius:3px;
+}
+.semantic-node[data-operation-kind=stop]{
+  border-radius:24px;
+}
 @media(max-width:1100px){
   .feature-project .entry-toc-group{display:none}
 }
@@ -469,12 +564,6 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
 .semantic-node .node-description{display:block;font-size:12px;line-height:1.75;color:var(--muted);overflow-wrap:anywhere}
 .semantic-node .node-operation-target{display:block;font-size:12px;line-height:1.6;font-weight:650;overflow-wrap:anywhere;padding:5px 8px;background:var(--paper);border-radius:5px;color:var(--ink)}
 .semantic-node .node-guide-label{margin-top:auto;padding-top:8px;font-size:10px;line-height:1.5}
-.semantic-node[data-target-kind=database]{border-top-width:4px;border-top-style:double;border-radius:16px}
-.semantic-node[data-target-kind=file]{border-radius:4px 24px 4px 4px}
-.semantic-node[data-target-kind=api]{border-radius:22px 6px 22px 6px}
-.semantic-node[data-target-kind=queue]{border-bottom-width:4px;border-bottom-style:double}
-.semantic-node[data-operation-kind=decide]{border-radius:24px 6px 24px 6px}
-.semantic-node[data-operation-kind=stop]{border-radius:24px}
 .inspection-operation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;margin:14px 0;color:var(--ink)}
 .inspection-operation>span{flex-basis:100%;color:var(--muted)}
 .process-board #connections{display:none}

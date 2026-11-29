@@ -425,6 +425,28 @@
     for(const path of drawings[kind]||drawings.process)icon.append(svg('path',{d:path}));
     return icon;
   }
+  function atlasKindIcon(kind) {
+    const drawings={
+      component:['m8 8-4 4 4 4','m16 8 4 4-4 4','m14 4-4 16'],
+      artifact:['M6 3h8l4 4v14H6Z','M14 3v5h4','M9 12h6M9 16h6'],
+      actor:['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8','M5 20a7 7 0 0 1 14 0'],
+      boundary:['M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'],
+      state:['M12 3 21 12 12 21 3 12Z','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6']
+    };
+    const icon=svg('svg',{class:'atlas-kind-icon',viewBox:'0 0 24 24','aria-hidden':'true',fill:'none',stroke:'currentColor','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round'});
+    for(const path of drawings[kind]||drawings.component)icon.append(svg('path',{d:path}));
+    return icon;
+  }
+  function smoothPath(points) {
+    if(points.length<=2)return points.map((p,i)=>(i?'L ':'M ')+p.x+' '+p.y).join(' ');
+    let d='M '+points[0].x+' '+points[0].y;
+    for(let i=1;i<points.length-1;i++) {
+      const mx=(points[i].x+points[i+1].x)/2,my=(points[i].y+points[i+1].y)/2;
+      d+=' Q '+points[i].x+' '+points[i].y+' '+mx+' '+my;
+    }
+    const last=points.at(-1);
+    return d+' L '+last.x+' '+last.y;
+  }
   function renderProcessNode(node) {
     const info=operationInfo(node),button=element('button',undefined,'node '+node.displayStatus+(isAtlas?'':' semantic-node'));
     button.type='button';button.dataset.id=node.id;button.dataset.kind=node.kind;
@@ -435,8 +457,13 @@
       const heading=element('span',undefined,'node-operation');
       heading.append(operationIcon(info.icon),element('span',info.label,'node-operation-label'));
       button.append(heading);
+    } else {
+      const roleRow=element('span',undefined,'atlas-node-head');
+      roleRow.append(atlasKindIcon(node.kind),element('span',node.roleLabel,'node-role'));
+      button.append(roleRow);
     }
-    button.append(element('span',node.roleLabel,'node-role'),element('span',node.label,'node-label'));
+    if(!isAtlas)button.append(element('span',node.roleLabel,'node-role'));
+    button.append(element('span',node.label,'node-label'));
     if(!isAtlas) {
       if(info.target)button.append(element('span',t('대상 · ','Target · ')+info.target,'node-operation-target'));
       button.append(element('span',node.summary,'node-description'));
@@ -575,10 +602,13 @@
         }
       }
       const points = routed.map(p => ({x:p.x+dx, y:p.y+dy}));
-      const path = points.map((p,i) => (i ? 'L ' : 'M ')+p.x+' '+p.y).join(' ');
+      const path = smoothPath(points);
       group.append(svg('path', {class:'edge-hit',d:path}));
       group.append(svg('path', {class:'edge-halo',d:path,'aria-hidden':'true'}));
       group.append(svg('path', {class:'edge-path',d:path,'marker-end':'url(#arrow-'+color+')', 'data-marker':color}));
+      if(e.displayStatus==='confirmed'&&movingRelations.has(e.type)) {
+        group.append(svg('path', {class:'edge-flow',d:path,'aria-hidden':'true'}));
+      }
       const lines = wrap(presentation.label, 16);
       group.append(svg('rect', {class:'edge-label-bg',x:result.x+dx-result.width/2-5,
         y:result.y+dy-result.height/2,width:result.width+10,height:result.height}));
