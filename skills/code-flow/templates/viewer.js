@@ -966,11 +966,14 @@
       node.setAttribute('aria-current',node.dataset.id === (edge?.to || step?.nodeId) ? 'step' : 'false');
       node.setAttribute('aria-pressed', String(node.dataset.id === (subjectMap.get(selected)?.nodeId||selected)));
     }
+    const selectedNode = subjectMap.get(selected)?.nodeId || (nodeMap.has(selected) ? selected : null);
     for (const node of document.querySelectorAll('.edge')) {
       const active = node.dataset.id === activeEdge;
       const relation = edgeMap.get(node.dataset.id);
+      const connected = !!selectedNode && (relation.from === selectedNode || relation.to === selectedNode);
       node.classList.toggle('dim', !!neighbors && relation.from !== focusId && relation.to !== focusId);
       node.classList.toggle('active',active || node.dataset.id === selected);
+      node.classList.toggle('connected',connected);
       node.setAttribute('aria-pressed',String(active || node.dataset.id === selected));
       node.setAttribute('aria-current',active?'step':'false');
     }
@@ -1530,7 +1533,7 @@
   function initializeAtlas() {
     if(!isAtlas)return;
     document.body.classList.add('atlas-page');$('atlas-navigation').hidden=false;$('atlas-summary').hidden=false;
-    const counts=t('책임 구역 ','Responsibility regions ')+data.regions.length+' · '+t('구성 요소 ','Components ')+data.nodes.length+' · '+t('주요 기능 ','Capabilities ')+data.subjects.length;
+    const counts=t('역할별 묶음 ','Role groups ')+data.regions.length+' · '+t('구성 요소 ','Components ')+data.nodes.length+' · '+t('주요 기능 ','Capabilities ')+data.subjects.length;
     $('atlas-summary').append(element('span',counts));
     // Count recorded, reviewed items, not repository-wide or test coverage.
     // Legacy capabilities inherit the owner's review state, as their cards do.
@@ -1548,7 +1551,7 @@
       }
       else {const section=$('scope-title').parentElement;section.open=true;section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'});}
     });$('atlas-summary').append(scope);
-    $('atlas-regions-title').textContent=t('책임 구역','RESPONSIBILITIES');$('atlas-regions-title').hidden=!data.regions.length;
+    $('atlas-regions-title').textContent=t('역할별 묶음','ROLE GROUPS');$('atlas-regions-title').hidden=!data.regions.length;
     $('capabilities-title').textContent=t('주요 기능','CAPABILITIES');$('capabilities-title').hidden=!data.subjects.length;
     for(const region of data.regions){const button=element('button',region.label);button.type='button';button.dataset.regionId=region.id;
       button.append(element('small',region.nodeIds.length+t('개 구성 · 펼쳐 보기',' parts · explore')));button.addEventListener('click',()=>enterRegion(region.id));$('atlas-regions').append(button);}
@@ -2775,7 +2778,7 @@
     $('copy-inspection').setAttribute('aria-label',t('이 설명 링크 복사','Copy link to this explanation'));
     $('copy-inspection').addEventListener('click',copyPosition);
     $('keyboard-help-title').textContent=t('키보드 안내','Keyboard help');
-    $('keyboard-help-text').textContent=t('그림에서 Enter로 구성 요소 탐색을 시작합니다. 노드의 방향키로 옆 부분을 찾고 Enter로 설명을 엽니다. 빈 그림 영역에서는 방향키로 지도를 이동하고 + / −로 확대·축소합니다. 흐름 보기에서 [ / ]는 이전·다음 단계, P는 재생·정지입니다. 검색창과 선택 목록에서는 원래 키 동작을 유지합니다.',
+    $('keyboard-help-text').textContent=t('그림에서 Enter로 구성 요소 탐색을 시작합니다. 선택한 요소에서 방향키로 옆 부분을 찾고 Enter로 설명을 엽니다. 빈 그림 영역에서는 방향키로 지도를 이동하고 + / −로 확대·축소합니다. 흐름 보기에서 [ / ]는 이전·다음 단계, P는 재생·정지입니다. 검색창과 선택 목록에서는 원래 키 동작을 유지합니다.',
       'Enter on the map starts component navigation. Arrow keys on a node focus nearby parts; Enter opens the explanation. Arrow keys on the empty map pan; + / − zoom. In walkthrough view, [ / ] move between steps and P plays or pauses. Search and selection controls keep their native keys.');
     $('copy-label').textContent=t('텍스트를 선택해 복사해 주세요.','Select this text to copy it.');
     $('close-copy').textContent=t('닫기','Close');
@@ -2917,21 +2920,30 @@
         t('대상과 설명은 카드에 표시합니다. 카드 위치는 실행 순서가 아닙니다.','Targets and explanations appear on each card. Card positions do not imply execution order.'));
     }
     const shapes=new Set(data.nodes.map(node=>nodeShapeKey(node)));
-    const nodeEntries=[['component',t('구성 요소','Component')],['selected',t('선택한 노드','Selected node')]];
+    const nodeEntries=[
+      ['component',isAtlas?t('구성 요소','Component'):t('일반 처리','Processing step')],
+      ['selected',isAtlas?t('선택한 요소','Selected component'):t('선택한 단계','Selected step')]
+    ];
     if(shapes.has('database'))nodeEntries.push(['database',t('DB · 저장소','Database')]);
     if(shapes.has('artifact'))nodeEntries.push(['artifact',t('파일·문서','File / document')]);
     if(shapes.has('queue'))nodeEntries.push(['queue',t('메시지 큐','Queue')]);
     if(shapes.has('api'))nodeEntries.push(['api',t('외부 API·서비스','API / service')]);
     if(shapes.has('cache'))nodeEntries.push(['cache',t('캐시','Cache')]);
     if(shapes.has('decide'))nodeEntries.push(['decide',t('조건 판단','Decision')]);
-    if(shapes.has('boundary'))nodeEntries.push(['boundary',t('처리 경계·종료','Processing boundary / end')]);
+    if(shapes.has('boundary'))nodeEntries.push(['boundary',isAtlas?t('외부 경계','External boundary'):t('중단·종료','Stop / boundary')]);
     if(shapes.has('stop')&&!shapes.has('boundary'))nodeEntries.push(['stop',t('종료','Stop')]);
     if(shapes.has('state'))nodeEntries.push(['state',t('상태','State')]);
     if(shapes.has('actor'))nodeEntries.push(['actor',t('참여자','Actor')]);
-    addGroup('nodes',t('노드','Nodes'),t('도형 모양으로 역할 구분','Shapes show roles'),nodeEntries,
-      shapes.has('boundary')?t('노란 점선 테두리는 경계·종료를 뜻하며, 오류 발생 표시는 아닙니다.',
-        'A yellow dashed outline marks a boundary or end, not a live error.'):
-        t('보라색 테두리는 현재 선택한 노드입니다.','A purple outline marks the selected node.'));
+    addGroup('nodes',isAtlas?t('구성 요소 모양','Component shapes'):t('처리 단계 모양','Step shapes'),
+      t('도형 모양으로 역할 구분','Shapes show roles'),nodeEntries,
+      shapes.has('boundary')?(isAtlas?
+        t('노란 점선 테두리는 외부 실행 환경·경계를 뜻하며, 오류 발생 표시는 아닙니다.',
+          'A yellow dashed outline marks an external boundary or host environment, not an error.'):
+        t('노란 점선 테두리는 조건에 따른 중단·종료 지점을 뜻하며, 오류 발생 표시는 아닙니다.',
+          'A yellow dashed outline marks a stop or boundary point, not a live error.')):
+        (isAtlas?
+          t('보라색 테두리는 현재 선택한 구성 요소입니다.','A purple outline marks the selected component.'):
+          t('보라색 테두리는 현재 선택한 처리 단계입니다.','A purple outline marks the selected step.')));
     if(!processBoard())addGroup('arrows',t('화살표','Arrows'),t('연결선의 색과 모양','Connection colors and styles'),[
       ['normal',t('호출·제어','Calls / control')],
       ['data',t('데이터 읽기·저장·전달·발행·수신','Data read / write / transfer / publish / consume')],

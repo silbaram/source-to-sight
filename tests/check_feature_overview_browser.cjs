@@ -254,7 +254,7 @@ const {chromium}=require(process.argv[3]||'playwright');
   assert.equal(await page.locator('.node.selected').count(),1,'Node inspection works after resizing');
   assert.equal(await page.locator('#legend .legend-group').count(),2);
   assert.equal(await page.locator('[data-legend-group="operations"]').count(),1,'Board explains its operation symbols');
-  assert.equal(await page.locator('[data-legend-group="nodes"] h3').innerText(),language==='ko'?'노드':'Nodes');
+  assert.equal(await page.locator('[data-legend-group="nodes"] h3').innerText(),language==='ko'?'처리 단계 모양':'Step shapes');
   assert.equal(await page.locator('[data-legend-group="arrows"]').count(),0,'Hidden arrows do not dominate the default legend');
   await page.locator('#show-connections').click();
   assert.equal(await page.locator('[data-legend-group="arrows"] h3').innerText(),language==='ko'?'화살표':'Arrows');
