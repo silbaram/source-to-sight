@@ -447,17 +447,24 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   stroke-width:5.5;
   stroke-linecap:round;
   stroke-dasharray:4 7 18 35;
-  opacity:.3;
+  opacity:0;
   pointer-events:none;
+  transition:opacity .2s ease;
   animation:s2s-edge-wave 2.1s linear infinite;
+  animation-play-state:paused;
 }
-.edge.data .edge-flow{animation-duration:1.75s;opacity:.34}
+.edge.connected .edge-flow{
+  opacity:.34;
+  animation-play-state:running;
+}
+.edge.data.connected .edge-flow{animation-duration:1.75s;opacity:.38}
 .edge:hover .edge-flow,.edge.active .edge-flow,.edge:focus-visible .edge-flow{
   stroke-width:7;
   opacity:.48;
-  animation-duration:1.05s;
+  animation-duration:1.15s;
+  animation-play-state:running;
 }
-.edge.dim .edge-flow{opacity:0}
+.edge.dim .edge-flow{opacity:0;animation-play-state:paused}
 @keyframes s2s-edge-wave{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.edge-flow{display:none}}
 
@@ -1253,6 +1260,133 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
 @media(prefers-reduced-motion:reduce){.authored-picture *,.authored-picture *::before,.authored-picture *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .node-lesson-context{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);padding:16px 22px;border-radius:12px;margin:0 0 28px;font-size:14px}.node-lesson-context p{line-height:1.7}.node-lesson-context button{font-size:12px;flex-shrink:0;min-height:44px}.primer .review-details{margin:14px 0}
 @media(max-width:640px){.node-lesson-context{align-items:flex-start;flex-direction:column;padding:16px;font-size:13px}}
+
+/* Harmonize 03 / Rules & Reasons with 01 Atlas and 02 Behavior card language. */
+.primer .links a,.primer .links button{
+  font-weight:600;
+  color:var(--ink);
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.primer .links a:hover,.primer .links button:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.primer-contents{
+  gap:8px;
+  padding:14px 0;
+}
+.primer-contents a{
+  display:inline-flex;
+  align-items:center;
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+}
+.primer-contents a:hover{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--accent);
+}
+.rule-figure+.rule-figure{border-top:1px solid var(--line)}
+.rule-condition{
+  border-left:4px solid var(--amber);
+  background:color-mix(in srgb,var(--amber) 5%,var(--paper));
+}
+.rule-outcome{
+  border-left:4px solid var(--data);
+  background:color-mix(in srgb,var(--data) 6%,var(--paper));
+}
+.rule-condition h3{color:var(--amber);font-weight:750}
+.rule-outcome h3{color:var(--data);font-weight:750}
+.figure-arrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  justify-self:center;
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  font-size:20px;
+  font-weight:700;
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
+}
+.authored-evidence,
+.primer-scope{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface);
+  padding:14px 18px;
+  margin-top:20px;
+}
+.primer-notices{
+  border:1px solid var(--warning-line);
+  border-left:4px solid var(--amber);
+  border-radius:14px;
+  background:color-mix(in srgb,var(--warning) 45%,var(--surface));
+  padding:14px 18px;
+  margin-top:20px;
+}
+.authored-evidence>summary,
+.primer-notices>summary,
+.primer-scope>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13.5px;
+  font-weight:650;
+  color:var(--ink);
+  margin:0;
+}
+.authored-evidence>summary::-webkit-details-marker,
+.primer-notices>summary::-webkit-details-marker,
+.primer-scope>summary::-webkit-details-marker{display:none}
+.authored-evidence>summary::before,
+.primer-notices>summary::before,
+.primer-scope>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  transition:transform .16s ease;
+}
+.authored-evidence[open]>summary::before,
+.primer-notices[open]>summary::before,
+.primer-scope[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.authored-evidence[open]>summary,
+.primer-notices[open]>summary,
+.primer-scope[open]>summary{
+  padding-bottom:12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.rule-locations li{
+  border-radius:10px;
+  background:var(--paper);
+  padding:11px 13px;
+}
+.scene-claim{
+  padding:14px 16px;
+  margin-top:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.scene-claim>p{margin:8px 0 10px;font-size:13px;color:var(--ink)}
+.primer .scope-body-grid>div{
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.primer .scope-body-grid ul{margin:8px 0 0;padding-left:18px}
+.primer .scope-body-grid li+li{margin-top:5px}
 </style>
 </head>
 <body class="primer primer-story">

@@ -438,17 +438,24 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   stroke-width:5.5;
   stroke-linecap:round;
   stroke-dasharray:4 7 18 35;
-  opacity:.3;
+  opacity:0;
   pointer-events:none;
+  transition:opacity .2s ease;
   animation:s2s-edge-wave 2.1s linear infinite;
+  animation-play-state:paused;
 }
-.edge.data .edge-flow{animation-duration:1.75s;opacity:.34}
+.edge.connected .edge-flow{
+  opacity:.34;
+  animation-play-state:running;
+}
+.edge.data.connected .edge-flow{animation-duration:1.75s;opacity:.38}
 .edge:hover .edge-flow,.edge.active .edge-flow,.edge:focus-visible .edge-flow{
   stroke-width:7;
   opacity:.48;
-  animation-duration:1.05s;
+  animation-duration:1.15s;
+  animation-play-state:running;
 }
-.edge.dim .edge-flow{opacity:0}
+.edge.dim .edge-flow{opacity:0;animation-play-state:paused}
 @keyframes s2s-edge-wave{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.edge-flow{display:none}}
 
