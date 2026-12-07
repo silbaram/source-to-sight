@@ -52,7 +52,7 @@
   let cameraMotion = null, cameraFrame = null, preparingStep = false;
   let playbackRate = 1, navigationReady = false, restoringLocation = false;
   const isAtlas=data.layer==='atlas';
-  let showConnections=false;
+  let showConnections=true;
   const processBoard=()=>!isAtlas&&view==='structure'&&!showConnections;
   if(isAtlas)view='overview';
   const regionMap=new Map(data.regions.map(r=>[r.id,r]));
@@ -62,7 +62,7 @@
   let entryTab='roles', entryQuery='', entryGroup='', entryAvailability='', entrySelected=null;
   let entryObserver=null, entryTocTargets=[], entryTocFrame=null;
   let closeEntryPalette=()=>{}, closeEntryContext=()=>{}, openEntryContext=()=>{};
-  let entryArea=null, entrySection='overview';
+  let entryArea=null, entrySection='overview', panelPosition=null;
   const pagedEntry=()=>isAtlas&&!!data.composition;
   const itemMap = new Map([...data.nodes,...data.edges,...data.rules,...data.regions,...data.stateTransitions,...subjectMap.values()].map(item=>[item.id,item]));
   const incomingAtlas=new URLSearchParams(location.search).get('s2s-atlas');
@@ -465,6 +465,8 @@
     $('panel-size').textContent=document.body.classList.contains('panel-expanded')?t('그림 더 보기','More map'):t('설명 확대','More explanation');
     $('panel-size').setAttribute('aria-expanded',String(document.body.classList.contains('panel-expanded')));
     if (mobile) {
+      panel.style.removeProperty('left');
+      panel.style.removeProperty('right');
       panel.style.removeProperty('top');
       panel.style.removeProperty('max-height');
       return;
@@ -476,13 +478,75 @@
     // When the map itself leaves the viewport, let its inspector leave with it.
     // Otherwise keep both the panel and its controls inside the visible map.
     const available = bottom-top;
+    const maxH = Math.max(160, available >= 160 ? available :
+      Math.min(frame.height-inset*2, innerHeight-inset*2));
+    if (panelPosition) {
+      const margin = 8;
+      const maxLeft = Math.max(margin, frame.width - panel.offsetWidth - margin);
+      const maxTop = Math.max(margin, frame.height - Math.min(panel.offsetHeight || maxH, maxH) - margin);
+      panelPosition.left = Math.min(maxLeft, Math.max(margin, panelPosition.left));
+      panelPosition.top = Math.min(maxTop, Math.max(margin, panelPosition.top));
+      panel.style.left = Math.round(panelPosition.left) + 'px';
+      panel.style.right = 'auto';
+      panel.style.top = Math.round(panelPosition.top) + 'px';
+      panel.style.maxHeight = Math.max(160, Math.min(maxH, frame.height - panelPosition.top - margin)) + 'px';
+      return;
+    }
+    panel.style.removeProperty('left');
+    panel.style.removeProperty('right');
     panel.style.top = (available >= 160 ? top : inset) + 'px';
     panel.style.maxHeight = Math.max(0, available >= 160 ? available :
       Math.min(frame.height-inset*2, innerHeight-inset*2)) + 'px';
   }
+  function initializePanelDrag() {
+    const panel = $('panel');
+    const header = panel.querySelector('.panel-header');
+    if (!header) return;
+    header.title = t('드래그해서 이동 · 더블클릭으로 원래 위치','Drag to move · double-click to reset');
+    let drag = null;
+    const end = () => {
+      if (!drag) return;
+      panel.classList.remove('dragging');
+      drag = null;
+    };
+    header.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || matchMedia('(max-width:900px)').matches) return;
+      if (event.target.closest('button, a, input, select')) return;
+      const wrap = $('canvas').parentElement.getBoundingClientRect();
+      const box = panel.getBoundingClientRect();
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        originLeft: box.left - wrap.left,
+        originTop: box.top - wrap.top
+      };
+      panel.classList.add('dragging');
+      header.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+    header.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      panelPosition = {
+        left: drag.originLeft + (event.clientX - drag.startX),
+        top: drag.originTop + (event.clientY - drag.startY)
+      };
+      positionPanel();
+    });
+    header.addEventListener('pointerup', end);
+    header.addEventListener('pointercancel', end);
+    header.addEventListener('dblclick', event => {
+      if (matchMedia('(max-width:900px)').matches || event.target.closest('button, a')) return;
+      panelPosition = null;
+      positionPanel();
+    });
+  }
   function closePanel(restoreFocus = true) {
     finishCamera();
-    $('panel').classList.remove('open');
+    panelPosition = null;
+    $('panel').classList.remove('open','dragging');
+    $('panel').style.removeProperty('left');
+    $('panel').style.removeProperty('right');
     $('panel').inert = true;
     document.body.classList.remove('panel-open');
     if (restoreFocus && returnFocus?.isConnected) returnFocus.focus();
@@ -1170,7 +1234,8 @@
       const panel=$('panel').getBoundingClientRect();
       if (panel.left<area.right && panel.right>area.left) {
         if (matchMedia('(max-width:900px)').matches) area.bottom=Math.min(area.bottom,panel.top-16);
-        else area.right=Math.min(area.right,panel.left-16);
+        else if (!panelPosition || panel.left-area.left >= area.right-panel.right) area.right=Math.min(area.right,panel.left-16);
+        else area.left=Math.max(area.left,panel.right+16);
       }
     }
     return area;
@@ -1245,12 +1310,13 @@
     const left=frame.left+stage.offsetLeft+box.left*zoom-canvas.scrollLeft;
     const top=frameTop+stage.offsetTop+box.top*zoom-canvas.scrollTop;
     const width=(box.right-box.left)*zoom,height=(box.bottom-box.top)*zoom;
-    if (left>=area.left && left+width<=area.right && top>=area.top && top+height<=area.bottom) {
+    if ((!processBoard() || preserveZoom || zoom>=.85) && left>=area.left && left+width<=area.right && top>=area.top && top+height<=area.bottom) {
       moveCamera({...readCamera(),pageTop},smooth,done);
       return;
     }
     const ratio=Math.min((area.right-area.left)/width,(area.bottom-area.top)/height,1);
-    const targetZoom=!preserveZoom && ratio>0 && ratio<1 ? Math.max(processBoard() ? .85 : .2,zoom*ratio*.94) : zoom;
+    const desiredZoom=!preserveZoom && ratio>0 && ratio<1 ? zoom*ratio*.94 : zoom;
+    const targetZoom=!preserveZoom && processBoard() ? Math.max(.85,desiredZoom) : Math.max(.2,desiredZoom);
     const oversized=processBoard()&&((box.bottom-box.top)*targetZoom>area.bottom-area.top||(box.right-box.left)*targetZoom>area.right-area.left);
     moveCamera({zoom:targetZoom,pageTop,
       left:oversized?stage.offsetLeft+box.left*targetZoom-(area.left-frame.left):stage.offsetLeft+(box.left+box.right)*targetZoom/2-((area.left+area.right)/2-frame.left),
@@ -1331,7 +1397,7 @@
     $('back').hidden=!history.length;
     if(!isAtlas) {
       $('show-connections').hidden=view!=='structure';
-      $('show-connections').textContent=showConnections?t('연결선 숨기기','Hide links'):t('연결선','Links');
+      $('show-connections').textContent=showConnections?t('연결선 숨기기','Hide links'):t('연결선 보기','Show links');
       $('show-connections').setAttribute('aria-pressed',String(showConnections));
       $('diagram-title').textContent=view==='flow'?t('처리 순서 따라가기','Follow the processing path'):processBoard()?t('무엇을 처리하나요?','What happens here?'):t('처리 간 연결','Connections between operations');
       $('diagram-hint').hidden=false;
@@ -1353,7 +1419,7 @@
   }
   function locationHash() {
     const params=new URLSearchParams({s2s:'1',subject:data.subject.id,view,detail:detail?'detail':'core',speed:String(playbackRate)});
-    if(!isAtlas&&view==='structure'&&showConnections)params.set('connections','1');
+    if(!isAtlas&&view==='structure'&&!showConnections)params.set('connections','0');
     if(isAtlas&&view==='overview') {
       if(entryQuery)params.set('q',entryQuery);
       if(entryGroup)params.set('group',entryGroup);
@@ -1402,9 +1468,9 @@
       (params.has('detail')&&!['core','detail'].includes(params.get('detail')))||
       (params.has('speed')&&!['1','1.5','2'].includes(params.get('speed')))||
       (params.has('panel')&&params.get('panel')!=='1')||
-      (params.has('connections')&&(isAtlas||params.get('view')!=='structure'||params.get('connections')!=='1')))throw new Error('Invalid location');
+      (params.has('connections')&&(isAtlas||params.get('view')!=='structure'||!['0','1'].includes(params.get('connections')))))throw new Error('Invalid location');
     const result={view:params.get('view'),detail:params.get('detail')==='detail',rate:Number(params.get('speed')||1),scenario:0,step:-1,
-      item:null,panel:params.has('panel'),focus:params.get('focus'),region:params.get('region'),camera:null,layout:null,connections:params.has('connections')};
+      item:null,panel:params.has('panel'),focus:params.get('focus'),region:params.get('region'),camera:null,layout:null,connections:params.has('connections')?params.get('connections')==='1':true};
     if(result.view==='overview') {
       if(['scenario','step','node','edge','item','panel','focus','region','camera','layout'].some(k=>params.has(k))||
         (params.has('tab')&&!['roles','files'].includes(params.get('tab')))||
@@ -1445,7 +1511,7 @@
   }
   function restoreLocation(hash) {
     if(hash&&hash!=='#'&&!hash.startsWith('#s2s='))return;
-    let restored={view:isAtlas?'overview':'structure',detail:false,rate:1,scenario:0,step:-1,item:null,panel:false,focus:null},invalid=false;
+    let restored={view:isAtlas?'overview':'structure',detail:false,rate:1,scenario:0,step:-1,item:null,panel:false,focus:null,connections:true},invalid=false;
     if(hash&&hash!=='#') {
       try{restored=readLocation(hash);}catch{invalid=true;}
     }
@@ -1454,7 +1520,7 @@
     stop();history.length=0;closePanel(false);
     selected=null;focusId=null;stepIndex=-1;stepElapsed=0;playbackState='idle';
     view=restored.view;detail=restored.detail;scenarioIndex=restored.scenario;playbackRate=restored.rate;regionId=restored.region||null;
-    showConnections=!!restored.connections;
+    showConnections=restored.connections!==false;
     if(isAtlas) {
       if(view==='overview') {
         entryTab=restored.tab||'roles';entryQuery=restored.query||'';entryGroup=restored.group||'';
@@ -1487,7 +1553,7 @@
       else if(subjectMap.has(selected))revealNode(subjectMap.get(selected).nodeId);
       else if(!isAtlas&&regionMap.has(selected))revealRegion(selected);
       else if(view==='flow')revealStep(false);
-      else fit(processBoard()||isAtlas);
+      else fit(true);
       $('player').hidden=view!=='flow'||!data.scenarios.length;
       renderLegend();updateNavigation();paint();
       // Coordinates belong to the layout they were captured in. After a resize
@@ -1995,10 +2061,17 @@
       button.append(element('p',subject.summary||child?.summary.purpose||nodeMap.get(subject.nodeId).summary,'feature-home-summary'));
       if(child) {
         const io=element('div',undefined,'feature-home-io');
+        const row=(kind,badge,text)=>{
+          const line=element('span',undefined,'feature-home-io-row is-'+kind);
+          line.append(element('span',badge,'feature-home-io-tag'),element('span',text,'feature-home-io-text'));
+          return line;
+        };
+        const arrow=element('span','↓','feature-home-arrow');
+        arrow.setAttribute('aria-hidden','true');
         io.append(
-          element('span',child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
-          element('span','→','feature-home-arrow'),
-          element('span',child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
+          row('in',t('입력','IN'),child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
+          arrow,
+          row('out',t('결과','OUT'),child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
         );
         button.append(io);
       }
@@ -2879,7 +2952,7 @@
       syncLocation();
     });
     $('workflow').addEventListener('click',()=>setView('flow'));
-    $('overview').addEventListener('click',()=>{history.length=0;focusId=null;selected=null;closePanel();regionId=null;showConnections=false;draw();setView('structure');fit(processBoard());});
+    $('overview').addEventListener('click',()=>{history.length=0;focusId=null;selected=null;closePanel();regionId=null;showConnections=true;draw();setView('structure');fit(true);});
     $('focus-related').addEventListener('click',()=>{
       if(!nodeMap.has(selected))return;
       if(focusId===selected){focusId=null;updateNavigation();paint();return;}
@@ -3214,6 +3287,7 @@
     initializeProcessContext();
     initializeCanvas();
     initializeCanvasResize();
+    initializePanelDrag();
     initializeAtlas();
     // Do not serialize intermediate initialization states over a supplied link.
     navigationReady=true;
