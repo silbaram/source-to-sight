@@ -62,7 +62,7 @@
   let entryTab='roles', entryQuery='', entryGroup='', entryAvailability='', entrySelected=null;
   let entryObserver=null, entryTocTargets=[], entryTocFrame=null;
   let closeEntryPalette=()=>{}, closeEntryContext=()=>{}, openEntryContext=()=>{};
-  let entryArea=null, entrySection='overview';
+  let entryArea=null, entrySection='overview', panelPosition=null;
   const pagedEntry=()=>isAtlas&&!!data.composition;
   const itemMap = new Map([...data.nodes,...data.edges,...data.rules,...data.regions,...data.stateTransitions,...subjectMap.values()].map(item=>[item.id,item]));
   const incomingAtlas=new URLSearchParams(location.search).get('s2s-atlas');
@@ -465,6 +465,8 @@
     $('panel-size').textContent=document.body.classList.contains('panel-expanded')?t('그림 더 보기','More map'):t('설명 확대','More explanation');
     $('panel-size').setAttribute('aria-expanded',String(document.body.classList.contains('panel-expanded')));
     if (mobile) {
+      panel.style.removeProperty('left');
+      panel.style.removeProperty('right');
       panel.style.removeProperty('top');
       panel.style.removeProperty('max-height');
       return;
@@ -476,13 +478,75 @@
     // When the map itself leaves the viewport, let its inspector leave with it.
     // Otherwise keep both the panel and its controls inside the visible map.
     const available = bottom-top;
+    const maxH = Math.max(160, available >= 160 ? available :
+      Math.min(frame.height-inset*2, innerHeight-inset*2));
+    if (panelPosition) {
+      const margin = 8;
+      const maxLeft = Math.max(margin, frame.width - panel.offsetWidth - margin);
+      const maxTop = Math.max(margin, frame.height - Math.min(panel.offsetHeight || maxH, maxH) - margin);
+      panelPosition.left = Math.min(maxLeft, Math.max(margin, panelPosition.left));
+      panelPosition.top = Math.min(maxTop, Math.max(margin, panelPosition.top));
+      panel.style.left = Math.round(panelPosition.left) + 'px';
+      panel.style.right = 'auto';
+      panel.style.top = Math.round(panelPosition.top) + 'px';
+      panel.style.maxHeight = Math.max(160, Math.min(maxH, frame.height - panelPosition.top - margin)) + 'px';
+      return;
+    }
+    panel.style.removeProperty('left');
+    panel.style.removeProperty('right');
     panel.style.top = (available >= 160 ? top : inset) + 'px';
     panel.style.maxHeight = Math.max(0, available >= 160 ? available :
       Math.min(frame.height-inset*2, innerHeight-inset*2)) + 'px';
   }
+  function initializePanelDrag() {
+    const panel = $('panel');
+    const header = panel.querySelector('.panel-header');
+    if (!header) return;
+    header.title = t('드래그해서 이동 · 더블클릭으로 원래 위치','Drag to move · double-click to reset');
+    let drag = null;
+    const end = () => {
+      if (!drag) return;
+      panel.classList.remove('dragging');
+      drag = null;
+    };
+    header.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || matchMedia('(max-width:900px)').matches) return;
+      if (event.target.closest('button, a, input, select')) return;
+      const wrap = $('canvas').parentElement.getBoundingClientRect();
+      const box = panel.getBoundingClientRect();
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        originLeft: box.left - wrap.left,
+        originTop: box.top - wrap.top
+      };
+      panel.classList.add('dragging');
+      header.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+    header.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      panelPosition = {
+        left: drag.originLeft + (event.clientX - drag.startX),
+        top: drag.originTop + (event.clientY - drag.startY)
+      };
+      positionPanel();
+    });
+    header.addEventListener('pointerup', end);
+    header.addEventListener('pointercancel', end);
+    header.addEventListener('dblclick', event => {
+      if (matchMedia('(max-width:900px)').matches || event.target.closest('button, a')) return;
+      panelPosition = null;
+      positionPanel();
+    });
+  }
   function closePanel(restoreFocus = true) {
     finishCamera();
-    $('panel').classList.remove('open');
+    panelPosition = null;
+    $('panel').classList.remove('open','dragging');
+    $('panel').style.removeProperty('left');
+    $('panel').style.removeProperty('right');
     $('panel').inert = true;
     document.body.classList.remove('panel-open');
     if (restoreFocus && returnFocus?.isConnected) returnFocus.focus();
@@ -1170,7 +1234,8 @@
       const panel=$('panel').getBoundingClientRect();
       if (panel.left<area.right && panel.right>area.left) {
         if (matchMedia('(max-width:900px)').matches) area.bottom=Math.min(area.bottom,panel.top-16);
-        else area.right=Math.min(area.right,panel.left-16);
+        else if (!panelPosition || panel.left-area.left >= area.right-panel.right) area.right=Math.min(area.right,panel.left-16);
+        else area.left=Math.max(area.left,panel.right+16);
       }
     }
     return area;
@@ -3215,6 +3280,7 @@
     initializeProcessContext();
     initializeCanvas();
     initializeCanvasResize();
+    initializePanelDrag();
     initializeAtlas();
     // Do not serialize intermediate initialization states over a supplied link.
     navigationReady=true;

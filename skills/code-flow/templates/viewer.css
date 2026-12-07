@@ -1441,3 +1441,23 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
   .feature-project .feature-request-arrow{transform:rotate(90deg);width:28px;height:28px;font-size:15px}
   .atlas-diagram-switch{width:auto;display:inline-flex}
 }
+
+/* Desktop draggable inspector panel header grip and dragging feedback. */
+@media(min-width:901px){
+  .panel-header{cursor:grab;user-select:none;align-items:center}
+  .panel-header #panel-status{margin-right:auto}
+  .panel-header::before{
+    content:"⋮⋮";
+    font-size:13px;
+    line-height:1;
+    letter-spacing:-2px;
+    color:var(--muted);
+    opacity:.6;
+    margin-right:0;
+    flex-shrink:0;
+  }
+  .panel-header:hover::before{opacity:1;color:var(--accent)}
+  .panel.dragging{box-shadow:0 24px 60px #0f172a36;border-color:var(--accent)}
+  :root[data-theme=dark] .panel.dragging{box-shadow:0 24px 64px #000a}
+  .panel.dragging .panel-header{cursor:grabbing}
+}
