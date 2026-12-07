@@ -7,7 +7,7 @@
 
 > **Try Live Interactive Demos (no install required):**
 >
-> [Demo Hub](https://silbaram.github.io/source-to-sight/) · [01 Project Map](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 Shapes & Connections Demo](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [03 Rules Picture](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/details/project-map-rules.html) · [OAuth Visual Primer](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [Demo Hub](https://silbaram.github.io/source-to-sight/) · **Real-World Open-Source Maps:** [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) / [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [01 Project Map](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 Shapes & Connections Demo](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [OAuth Visual Primer](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
 ![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo.gif)
 
@@ -38,6 +38,17 @@ $code-flow Explain how this project's request lifecycle works.
 $code-flow --explain Explain the retry and failure rules for this operation.
 $visual-primer Explain OAuth.
 ```
+
+---
+
+## Real-World Open-Source Examples (Live Demos)
+
+Source-verified offline HTML bundles generated from real open-source repositories in both **English (`en`)** and **Korean (`ko`)**:
+
+| Target Repository | Traced Capabilities (`01 → 02 → 03`) | Verified Evidence | Live Demo |
+| --- | --- | --- | --- |
+| **Hono** (`honojs/hono`) | Request dispatch & onion middleware chain, SmartRouter selection & fallback, context validation & response building | 39 / 39 passed | [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) |
+| **MCP Python SDK v2** (`modelcontextprotocol/python-sdk`) | MCPServer tool registration & execution, session initialization handshake gate, stdio / Streamable HTTP / SSE stream bridges | 58 / 58 passed | [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) |
 
 ---
 

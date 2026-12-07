@@ -14,6 +14,8 @@
 
 | 경로 | 구성 | 용도 |
 | --- | --- | --- |
+| `examples/hono/{ko,en}/` | 한·영 각 7개 HTML (`project.html` + `details/` 6개, 총 14개) | `honojs/hono` 실제 소스 기반(39/39 근거 검증) 웹 프레임워크 요청 분배·스마트 라우팅·검증 시각화 예시 |
+| `examples/mcp-python-sdk/{ko,en}/` | 한·영 각 7개 HTML (`project.html` + `details/` 6개, 총 14개) | `modelcontextprotocol/python-sdk` v2 실제 소스 기반(58/58 근거 검증) 도구 실행·세션 핸드셰이크·전송 스트림 시각화 예시 |
 | `source-to-sight-maintainer/` | `project.html` 1개 + `details/` 동작 흐름 5개 + 규칙 그림 5개 (총 11개 HTML) | `source-to-sight` 저장소 자체를 분석해 3단계 탐색(`01 프로젝트 지도 → 02 기능별 처리 과정 → 03 조건·결과 그림`)과 상호 링크·복원을 검증 |
 | `operations-demo/operations.html` | 합성 주문 처리 동작 흐름 1개 | DB 읽기/저장, 외부 API 요청, 메시지 큐 발행, 파일 저장, 조건 분기, 종료 등 모든 표준 SVG 도형과 곡선 연결선·인스펙터 동작을 검증 |
 | `ux-review.md` | UI/UX 정보 배치·조작·참고 기준 | 처음 보는 사람 기준으로 화면 계층과 탐색 동선을 정리한 설계 기준 |
