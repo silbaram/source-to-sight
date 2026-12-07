@@ -1,13 +1,13 @@
 # Source to Sight
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/?lang=ko)
 
 **Source to Sight**는 소스 코드를 브라우저에서 바로 열어 볼 수 있는 **오프라인 시각적 설명서**로 바꾸는 Agent Skills 패키지입니다. 유틸리티·라이브러리·프레임워크·AI 에이전트·이벤트 시스템·웹 프로젝트에 **01 프로젝트 지도(`codebase-atlas`) → 02 기능별 처리 과정(`code-flow`) → 03 조건·규칙 그림(`visual-primer`)** 의 3단계 탐색 구조를 공통으로 적용합니다.
 
 > **라이브 데모 바로 체험하기 (설치 없이 브라우저에서 열기):**
 >
-> [데모 허브](https://silbaram.github.io/source-to-sight/) · **실제 오픈소스 분석:** [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) / [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko) · **실제 오픈소스 분석:** [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) / [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모 (KO)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) / [(EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
 ![Source to Sight 3단계 탐색 및 인터랙션 데모](assets/source-to-sight-demo.gif)
 

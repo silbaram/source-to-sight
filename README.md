@@ -1,15 +1,15 @@
 # Source to Sight
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/?lang=en)
 
 **Source to Sight** is an Agent Skills package that turns source code into **offline, interactive visual explanations** you can open directly in any browser. It applies one consistent 3-stage reading journey—**01 Project Map (`codebase-atlas`) → 02 Behavior & Collaboration (`code-flow`) → 03 Rules & Rationale (`visual-primer`)**—across utilities, libraries, frameworks, AI agents, event systems, and web apps.
 
 > **Try Live Interactive Demos (no install required):**
 >
-> [Demo Hub](https://silbaram.github.io/source-to-sight/) · **Real-World Open-Source Maps:** [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) / [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [01 Project Map](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 Shapes & Connections Demo](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [OAuth Visual Primer](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [Demo Hub (EN/KO)](https://silbaram.github.io/source-to-sight/?lang=en) · **Real-World Open-Source Maps:** [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) / [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [02 Shapes & Connections Demo (EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [01 Maintainer Map (KO)](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [OAuth Visual Primer (KO)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
-![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo.gif)
+![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo-en.gif)
 
 ---
 
@@ -57,17 +57,17 @@ Source-verified offline HTML bundles generated from real open-source repositorie
 ### 01 · Project Map (`codebase-atlas`)
 Opens on a focused **Overview** screen showing the project's purpose, a symmetric **Inputs & Outputs** bridge, and **3-line capability I/O cards (`IN → ↓ → OUT`)**. Switch cleanly between dedicated single-topic screens—individual capability summaries, project composition, capability comparison, packages/folders, and scope limits—using the sidebar menu (top horizontal tabs on mobile), and flip between `[ Document | Diagram ]` at any time.
 
-![01 Project map overview screen](assets/preview-01-project-map.png)
+![01 Project map overview screen](assets/preview-01-project-map-en.png)
 
 ### 02 · Behavior & Collaboration (`code-flow`)
 Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** (`Input → Process → Output`, rules, and verified source locations). Toggle `Hide connections` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
 
-![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow.png)
+![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow-en.png)
 
 ### 03 · Rules & Concept Pictures (`visual-primer`)
 Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth visual primer example](assets/oauth-visual-primer-example.html)—use tailored diagrams and interactions rather than forcing one fixed layout.
 
-![03 Interactive rules and rationale diagram](assets/preview-03-rules-picture.png)
+![03 Interactive rules and rationale diagram](assets/preview-03-rules-picture-en.png)
 
 ---
 
