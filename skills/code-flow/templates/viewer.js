@@ -1814,26 +1814,47 @@
     const section=element('section',undefined,'project-composition');
     if(!data.composition.regionIds.length)section.append(element('p',t('표시할 프로젝트 구성이 없습니다.','No project composition is available.'),'feature-lane-note'));
     const groups=element('div',undefined,'composition-groups');
+    const nodeCards=new Map();
     for(const id of data.composition.regionIds) {
       const region=regionMap.get(id),group=element('section',undefined,'composition-group');group.dataset.regionId=id;
       group.classList.toggle('composition-cluster',region.nodeIds.length>2);
       const heading=element('h3',region.label);group.append(heading);
       if(region.displayStatus!=='confirmed')heading.append(statusBadge(region));
-      for(const id of region.nodeIds) {
-        const node=nodeMap.get(id),box=element('div',undefined,'composition-node');box.dataset.nodeId=id;
-        box.append(element('small',node.roleLabel),element('strong',node.label),element('p',node.summary));
-        if(node.displayStatus!=='confirmed')box.append(statusBadge(node));group.append(box);
+      for(const nodeId of region.nodeIds) {
+        const node=nodeMap.get(nodeId);
+        const box=entryButton(undefined,()=>openEntryDiagram(()=>showItem(node,true)),'composition-node');
+        box.dataset.nodeId=nodeId;
+        box.append(
+          element('small',node.roleLabel),
+          element('strong',node.label),
+          element('p',node.summary),
+          element('span',t('관계도에서 보기 →','View in diagram →'),'composition-node-action')
+        );
+        if(node.displayStatus!=='confirmed')box.append(statusBadge(node));
+        nodeCards.set(nodeId,box);
+        group.append(box);
       }
       groups.append(group);
     }
     section.append(groups);
     const connections=element('div',undefined,'composition-connections');
     for(const id of data.composition.edgeIds) {
-      const edge=edgeMap.get(id),row=element('div',undefined,'composition-connection');row.dataset.edgeId=id;
+      const edge=edgeMap.get(id);
+      const row=entryButton(undefined,()=>openEntryDiagram(()=>showItem(edge,true)),'composition-connection');
+      row.dataset.edgeId=id;
       const presentation=edgePresentation(edge);row.dataset.relation=presentation.family;row.dataset.unverified=String(presentation.uncertain);
       labelRelationDirection(row,nodeMap.get(edge.from).label,nodeMap.get(edge.to).label);
       row.append(element('strong',nodeMap.get(edge.from).label),overviewRelationArrow(presentation),element('strong',nodeMap.get(edge.to).label),element('small',presentation.label));
-      if(edge.displayStatus!=='confirmed')row.append(statusBadge(edge));connections.append(row);
+      if(edge.displayStatus!=='confirmed')row.append(statusBadge(edge));
+      const highlight=on=>{
+        nodeCards.get(edge.from)?.classList.toggle('is-linked',on);
+        nodeCards.get(edge.to)?.classList.toggle('is-linked',on);
+      };
+      row.addEventListener('mouseenter',()=>highlight(true));
+      row.addEventListener('mouseleave',()=>highlight(false));
+      row.addEventListener('focus',()=>highlight(true));
+      row.addEventListener('blur',()=>highlight(false));
+      connections.append(row);
     }
     section.append(connections);return section;
   }
@@ -1850,12 +1871,12 @@
     update();link.addEventListener('click',select);link.addEventListener('auxclick',select);
     if(group) {
       link.dataset.groupId=group.id;
-      link.append(element('strong',group.label),element('p',group.summary),element('span',t('처리 상세 보기 →','Processing details →'),'feature-step-action'));
+      link.append(element('strong',group.label),element('p',group.summary),element('span',t('처리 과정 열기 (02) →','Open process (02) →'),'feature-step-action'));
       if(group.displayStatus!=='confirmed')link.append(statusBadge(group));
       for(const node of child.nodes.filter(node=>group.nodeIds.includes(node.id)&&node.displayStatus!=='confirmed')) {
         const status=statusBadge(node);status.title=node.label;link.append(status);
       }
-    } else link.textContent=t('처리 상세 보기 →','Processing details →');
+    } else link.textContent=t('처리 과정 열기 (02) →','Open process (02) →');
     return link;
   }
   function renderFeatureLane(subject,child) {
@@ -1977,7 +1998,7 @@
         );
         button.append(io);
       }
-      button.append(element('span',t('기능 화면 열기 →','Open capability →'),'feature-home-action'));
+      button.append(element('span',t('기능 요약 보기 →','View summary →'),'feature-home-action'));
       button.addEventListener('click',()=>openEntrySection('feature:'+subject.id));
       grid.append(button);
     });
@@ -2012,7 +2033,7 @@
       composition:t('프로젝트 구성','Project composition'),
       'recorded-flow':t('기록된 처리 흐름','Recorded processing flow'),
       'recorded-cautions':t('기록된 판단 기준과 주의사항','Recorded rules and cautions'),
-      catalog:t('기능 목록','Capability catalog'),
+      catalog:t('기능 필터·비교','Filter & compare'),
       files:t('패키지·폴더 구조','Packages and folders'),
       gaps:t('분석 범위와 한계','Analysis scope and open questions')
     };
@@ -2053,7 +2074,19 @@
   }
   function renderFeatureProject(stage) {
     entryArea=null;document.body.classList.add('feature-project');document.body.classList.remove('atlas-scoped');
-    $('entry-area-breadcrumb').replaceChildren();$('entry-reading-path').replaceChildren();
+    $('entry-area-breadcrumb').replaceChildren();
+    const journey=element('ol',undefined,'reading-path feature-journey');
+    journey.setAttribute('aria-label',t('문서 탐색 단계','Documentation stages'));
+    [
+      [t('01 프로젝트 지도','01 Project map'),true],
+      [t('02 기능별 처리 과정','02 Capability process'),false],
+      [t('03 조건·결과 그림','03 Condition & result pictures'),false]
+    ].forEach(([label,current])=>{
+      const step=element('li',label);
+      if(current)step.setAttribute('aria-current','step');
+      journey.append(step);
+    });
+    $('entry-reading-path').replaceChildren(journey);
     const projectIo=document.querySelector('.entry-project-io');
     if(projectIo)projectIo.open=true;
     const details=new Map((data.featureDetails||[]).map(child=>[child.subject.id,child]));
@@ -2074,9 +2107,11 @@
     });
     const compositionPanel=element('section',undefined,'feature-composition-panel');
     compositionPanel.dataset.entryPanel='composition';
+    const compHead=element('div',undefined,'composition-panel-head');
     const compHeading=element('h3',t('실행 환경·패키지·저장소 구성','Architecture and component composition'),'entry-panel-title');
     compHeading.id='entry-composition-title';compHeading.tabIndex=-1;
-    compositionPanel.append(compHeading,renderComposition());
+    compHead.append(compHeading,entryButton(t('전체 관계도 캔버스로 보기 ↗','Open interactive diagram ↗'),()=>openEntryDiagram(),'composition-open-diagram'));
+    compositionPanel.append(compHead,renderComposition());
     stage.append(compositionPanel);
     updateEntrySelection();
     renderToc();
@@ -2190,11 +2225,10 @@
     const limits=[...new Set([...data.warnings.filter(w=>w.severity==='high').map(w=>w.message),...data.analysis.unresolved,...data.summary.limitations])];
     const alerts=$('entry-alerts');alerts.replaceChildren();alerts.hidden=!limits.length;
     if(limits.length) {
-      alerts.append(element('span',t('분석 범위','ANALYSIS SCOPE'),'entry-alert-label'),element('p',limits[0]),
-        entryButton(t('분석 범위 보기','Review scope'),()=>{
-          if(pagedEntry())openEntrySection('gaps');
-          else focusEntry($('entry-gaps-title'));
-        }));
+      alerts.append(element('span',t('분석 범위','ANALYSIS SCOPE'),'entry-alert-label'),element('p',limits[0]));
+      if(!pagedEntry()) {
+        alerts.append(entryButton(t('분석 범위 보기','Review scope'),()=>focusEntry($('entry-gaps-title'))));
+      }
     }
   }
   function renderEntryFilters() {
@@ -2223,7 +2257,7 @@
         const count=element('span',t('기능 ','Capabilities: ')+(shown===total?total:shown+' / '+total),'entry-group-count');
         count.title=t('현재 필터에 표시된 기능 / 이 그룹에 기록된 기능','Visible capabilities / capabilities recorded in this group');heading.append(count);
         if(regionMap.has(group.id))heading.append(statusBadge(group));
-        heading.append(entryButton(t('그룹 관계도 ↗','Group diagram ↗'),()=>openEntryDiagram(()=>{
+        heading.append(entryButton(t('구역 관계도 보기 ↗','View group diagram ↗'),()=>openEntryDiagram(()=>{
           if(regionMap.has(group.id))enterRegion(group.id);else chooseNode(owner);
         })));
         const cards=element('div',undefined,'entry-grid');
@@ -2251,11 +2285,11 @@
       card.append(state);
       const actions=element('div',undefined,'entry-actions');
       const control=linkControl('behavior',subject.link);
-      control.textContent=subject.link.generated?t('상세 흐름 →','Detailed flow →'):t('상세 생성 요청 복사','Copy detail request');
+      control.textContent=subject.link.generated?t('처리 과정 열기 (02) →','Open process (02) →'):t('상세 생성 요청 복사','Copy detail request');
       // Capture the selected capability before return-state serialization.
       const select=()=>{entrySelected=subject.id;updateEntrySelection();syncLocation();};
       for(const event of ['click','auxclick'])control.addEventListener(event,select,{capture:true});
-      actions.append(control,entryButton(t('구조에서 위치 보기','Locate in diagram'),()=>{entrySelected=subject.id;openEntryDiagram(()=>chooseNode(owner,item));}));
+      actions.append(control,entryButton(t('관계도에서 보기','View in diagram'),()=>{entrySelected=subject.id;openEntryDiagram(()=>chooseNode(owner,item));}));
       card.append(actions);containers.get(group.id).append(card);
     }
     if(!matches.length)$('entry-features').append(element('p',data.subjects.length?
@@ -2484,6 +2518,7 @@
         item.append(button);list.append(item);
         entryTocTargets.push({section,button});
       };
+      list.append(element('li',t('한눈에 보기','Overview'),'entry-toc-group'));
       addItem('overview','title',t('개요','Overview'));
       if(data.subjects.length) {
         const heading=element('li',t('주요 기능','Main capabilities'),'entry-toc-group');
@@ -2492,10 +2527,11 @@
           addItem('feature:'+subject.id,'entry-feature-heading-'+subject.id,String(index+1).padStart(2,'0')+' / '+subject.label,true);
         });
       }
+      list.append(element('li',t('구조 · 찾아보기','Structure & tools'),'entry-toc-group'));
       addItem('composition','entry-composition-title',t('프로젝트 구성','Project composition'));
       if(data.scenarios.length)addItem('recorded-flow','entry-recorded-flow-title',t('기록된 처리 흐름','Recorded processing flow'));
       if(data.rules.length)addItem('recorded-cautions','entry-recorded-cautions-title',t('기록된 판단 기준','Recorded rules'));
-      addItem('catalog','entry-catalog-title',t('기능 목록','Capability catalog'));
+      addItem('catalog','entry-catalog-title',t('기능 필터·비교','Filter & compare'));
       addItem('files','entry-files-title',t('패키지·폴더 구조','Packages and folders'));
       addItem('gaps','entry-gaps-title',t('분석 범위와 한계','Analysis scope & limits'));
       $('entry-toc').hidden=!entryTocTargets.length;
@@ -2603,8 +2639,8 @@
       'entry-toc-title':pagedEntry()?t('이 문서의 주제','Topics'):t('이 문서의 내용','On this page'),
       'entry-title':t('프로젝트는 어떤 영역으로 구성되어 있나요?','What areas make up the project?'),
       'entry-summary-title':t('입력과 결과','Inputs & outputs'),
-      'entry-diagram':t('전체 관계도','Full diagram'),
-      'entry-catalog-title':t('기능 목록에서 찾기','Find in the capability catalog'),
+      'entry-diagram':t('관계도로 보기 ↗','Diagram view ↗'),
+      'entry-catalog-title':t('기능 필터·비교','Filter & compare capabilities'),
       'entry-palette-open':t('검색 · Ctrl / ⌘ K','Search · Ctrl / ⌘ K'),
       'entry-palette-label':t('기능·구성 요소·경로 찾기','Find capabilities, components or paths'),
       'entry-palette-close':t('닫기','Close'),
@@ -2627,7 +2663,7 @@
       'entry-recorded-cautions-title':t('기록된 판단 기준과 주의사항','Recorded rules and cautions'),
       'entry-gaps-title':t('분석 범위와 아직 모르는 것','Analysis scope and open questions'),
       'entry-gaps-note':t('기록된 항목의 확인 비율은 전체 프로젝트의 분석률이 아닙니다. 목록이 비어 있어도 전체 검증을 뜻하지 않습니다.','The recorded-item review ratio is not whole-project coverage. An empty list does not establish exhaustive validation.'),
-      'entry-home':t('← 프로젝트 입구','← Project overview')
+      'entry-home':t('← 문서로 돌아가기','← Document view')
     };
     for(const [id,value] of Object.entries(texts))$(id).textContent=value;
     $('entry-search').placeholder=t('기능 이름이나 코드 경로','Capability name or code path');
