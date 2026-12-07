@@ -1,59 +1,79 @@
 # Source to Sight
 
-Source to Sight is an Agent Skills package that turns source code into offline visual explanations. It supports project maps (`codebase-atlas`), behavior walkthroughs (`code-flow`), and rules explanations (`visual-primer`) for utilities, libraries, frameworks, AI agents, event systems, and web projects.
+**Source to Sight** is an Agent Skills package that turns source code into **offline, interactive visual explanations** you can open directly in any browser. It applies one consistent 3-stage reading journey—**01 Project Map (`codebase-atlas`) → 02 Behavior & Collaboration (`code-flow`) → 03 Rules & Rationale (`visual-primer`)**—across utilities, libraries, frameworks, AI agents, event systems, and web apps.
+
+![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo.gif)
+
+---
 
 ## Install
 
-New here? Follow the [step-by-step quickstart](docs/quickstart.en.md) for tool checks, installation, copyable agent requests, opening your first HTML, and troubleshooting. [한국어 안내](docs/quickstart.md) is also available.
+New here? Follow the [step-by-step quickstart](docs/quickstart.en.md) for tool checks, installation, copyable agent prompts, opening your first HTML, and troubleshooting. ([한국어 안내](docs/quickstart.md))
 
-Installation needs Git and Node.js 22.20.0+ with npm/npx, following the current [Skills CLI requirement](https://github.com/vercel-labs/skills/blob/main/package.json).
+- **Install requirements**: Git and Node.js **22.20.0+** with `npm`/`npx` ([Skills CLI requirements](https://github.com/vercel-labs/skills/blob/main/package.json))
+- **Generation requirements**: Python **3.10+** (the validator is vendored, so no extra `pip` packages or virtual environment are needed)
 
-```text
+```sh
 npx skills add silbaram/source-to-sight --global --skill '*'
 ```
 
-This installs all skills for use across projects. To install only the skills your host needs, replace `--skill '*'` with specific names such as `--skill code-flow`. Each skill directory must be copied or installed as a complete directory, including its references, templates, vendored assets, and licenses.
+This installs all three skills (`codebase-atlas`, `code-flow`, `visual-primer`) globally across projects. To install a single skill, replace `--skill '*'` with e.g. `--skill code-flow`. Each skill directory must be kept intact with its references, templates, vendored assets, and licenses.
 
-Source-backed generation requires Python 3.10+; the validator is included, so no additional Python packages or virtual environment are needed.
+---
 
 ## Use
 
+Open the target project folder in your coding agent and prompt in chat:
+
 ```text
+$codebase-atlas Explain this project's purpose, responsibilities and representative capabilities.
 $code-flow Explain how this project's request lifecycle works.
 $code-flow --explain Explain the retry and failure rules for this operation.
-$codebase-atlas Explain this project's purpose, responsibilities and representative capabilities.
 $visual-primer Explain OAuth.
 ```
 
-Explore **project map → capability/behavior → a picture-first explanation of the important business rules**. The last page uses topic-specific diagrams and meaningful interactions, with the teaching approach illustrated by the [OAuth example](assets/oauth-visual-primer-example.html), rather than requiring another fixed flowchart or rule-card layout.
+---
 
-Project maps open on a focused **Overview** screen with the project's purpose, representative inputs/outputs, and clickable capability summary cards. The sidebar topic menu (horizontal tabs on narrow screens) switches cleanly between dedicated single-topic screens—each individual capability (with its request/result header, collaborating responsibility boxes, labeled transfers and any scope-matched illustrative example), **Project composition** (applications, packages, execution environments, storage and external connections), **Capability catalog**, **Packages and folders**, and **Analysis scope & limits**—avoiding one long mixed scroll. A payment feature might contain controller, service and database responsibilities inside its screen; each preview reuses the exact checked behavior graph, preserving alternate/error paths and parallel boundaries. A processing box opens its matching node explanation and rule pictures; return links restore that capability's screen. Add reviewed composition references to retained inputs and rebuild to use this view; old area-based inputs remain readable.
+## Visual Walkthrough
 
-The host agent reads the target source, records evidence and authors the visual lesson. The builders check evidence locations, identity and links, and package offline HTML that opens directly in a browser. Maps and walkthroughs use the maintained canvas; business-rule lessons use authored visuals inside the shared navigation/evidence shell. No server is required. Request the details you need; clicking an ungenerated item copies a request rather than running analysis in the browser.
+### 01 · Project Map (`codebase-atlas`)
+Opens on a focused **Overview** screen showing the project's purpose, a symmetric **Inputs & Outputs** bridge, and **3-line capability I/O cards (`IN → ↓ → OUT`)**. Switch cleanly between dedicated single-topic screens—individual capability summaries, project composition, capability comparison, packages/folders, and scope limits—using the sidebar menu (top horizontal tabs on mobile), and flip between `[ Document | Diagram ]` at any time.
 
-Every page presents explanations, diagrams, evidence locations and verification status. Source excerpts and raw implementation expressions stay out of the UI and embedded display data, including expanded details. File and line locations identify the relevant implementation; functional command-copy controls remain available.
+![01 Project map overview screen](assets/preview-01-project-map.png)
 
-Atlas builds automatically retain reusable analysis, evidence and picture-layout JSON below the HTML directory in `_internal/<map filename without extension>/`. Without an output-location request, use `docs/atlas/<project-key>.html` and `docs/atlas/_internal/<project-key>/`. These JSON files are regeneration inputs and may contain source excerpts: exclude them from sharing and web publishing. See the [quickstart's retention and refresh instructions](docs/quickstart.en.md#keep-share-and-regenerate-your-files).
+### 02 · Behavior & Collaboration (`code-flow`)
+Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** (`Input → Process → Output`, rules, and verified source locations). Toggle `Hide connections` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
 
-Project entries have a table of contents based on the actual headings and
-features, with keyboard navigation and a current-position indicator. Recorded
-review counts, folder roots and analysis limitations are visible. Project-level
-flow and rule sections appear only when the atlas records them; there is no fixed
-section count.
+![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow.png)
 
-## Repository layout
+### 03 · Rules & Concept Pictures (`visual-primer`)
+Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth visual primer example](assets/oauth-visual-primer-example.html)—use tailored diagrams and interactions rather than forcing one fixed layout.
+
+![03 Interactive rules and rationale diagram](assets/preview-03-rules-picture.png)
+
+---
+
+## Core Design Principles
+
+- **Fully offline HTML**: Opens directly in a browser with no server or external network requests. Includes dark/light themes, keyboard navigation, and shareable deep-link copying.
+- **No source-body leakage & verified evidence**: The host agent reads the source and authors claims with evidence; the bundled builders verify file/line locations, hashes, and cross-page links while keeping raw source bodies, excerpts, and implementation expressions out of the UI and embedded display data.
+- **Retained regeneration inputs (`_internal/`)**: Atlas builds save reusable analysis, evidence, and layout JSON under `_internal/<map-name>/` next to the HTML (default: `docs/atlas/<project-key>.html` and `docs/atlas/_internal/<project-key>/`). Because `_internal/` may contain source excerpts, exclude it from shared bundles and static hosting. See the [quickstart retention guide](docs/quickstart.en.md#keep-share-and-regenerate-your-files).
+
+---
+
+## Repository Layout
 
 ```text
 skills/code-flow/       Source-backed behavior walkthroughs and shared canvas renderer
 skills/visual-primer/   Concept and source-backed rules explanations
 skills/codebase-atlas/  Project maps and links to representative capabilities
-docs/                   Product guidance and distribution policy
-assets/                 A browsable visual-primer example
-visual-checks/          Selected HTML snapshots and screenshots for UI review
+docs/                   Product guidance, quickstarts, and distribution policy
+assets/                 README previews and browsable OAuth visual-primer example
+visual-checks/          Maintainer snapshot bundle (11 HTML pages) and operations shape demo
+tests/                  Dev-only QA suite (90 Python tests, static checks, 8 Playwright suites)
 ```
 
-See the [documentation index](docs/README.md) and [distribution file policy](docs/distribution.md). Development evaluation cases and temporary prototypes were removed from the product branch; test generated pages in a separate workspace when needed.
-
-The [maintainer-document visual check](visual-checks/README.md) keeps the current project map, its linked walkthroughs and rule pictures, and desktop/mobile screenshots together for review.
+- [Documentation index](docs/README.md) · [Distribution file policy](docs/distribution.md)
+- [Maintainer visual checks](visual-checks/README.md) · [Project map snapshot](visual-checks/source-to-sight-maintainer/project.html) · [Operations shape demo](visual-checks/operations-demo/operations.html)
 
 English | [한국어](README.ko.md)
