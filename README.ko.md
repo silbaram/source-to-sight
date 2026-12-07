@@ -1,6 +1,13 @@
 # Source to Sight
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/)
+
 **Source to Sight**는 소스 코드를 브라우저에서 바로 열어 볼 수 있는 **오프라인 시각적 설명서**로 바꾸는 Agent Skills 패키지입니다. 유틸리티·라이브러리·프레임워크·AI 에이전트·이벤트 시스템·웹 프로젝트에 **01 프로젝트 지도(`codebase-atlas`) → 02 기능별 처리 과정(`code-flow`) → 03 조건·규칙 그림(`visual-primer`)** 의 3단계 탐색 구조를 공통으로 적용합니다.
+
+> **라이브 데모 바로 체험하기 (설치 없이 브라우저에서 열기):**
+>
+> [데모 허브](https://silbaram.github.io/source-to-sight/) · [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [03 조건·규칙 그림](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/details/project-map-rules.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
 ![Source to Sight 3단계 탐색 및 인터랙션 데모](assets/source-to-sight-demo.gif)
 
@@ -75,5 +82,9 @@ tests/                  개발용 회귀 테스트 (Python 90개 + 정적 검사
 
 - [문서 목록](docs/README.md) · [배포 파일 기준](docs/distribution.md)
 - [유지보수 문서 시각 검증](visual-checks/README.md) · [프로젝트 지도 스냅샷](visual-checks/source-to-sight-maintainer/project.html) · [도형·동작 데모](visual-checks/operations-demo/operations.html)
+
+## 라이선스
+
+이 프로젝트는 [MIT License](LICENSE)로 배포됩니다. 포함된 서드파티 번들(`fastjsonschema`, `dagre`, `Noto Sans KR`)의 라이선스와 고지는 `skills/code-flow/` 아래 각 `vendor/` 디렉터리에 함께 보존되어 있습니다.
 
 [English](README.md) | 한국어

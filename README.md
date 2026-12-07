@@ -1,6 +1,13 @@
 # Source to Sight
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/)
+
 **Source to Sight** is an Agent Skills package that turns source code into **offline, interactive visual explanations** you can open directly in any browser. It applies one consistent 3-stage reading journey—**01 Project Map (`codebase-atlas`) → 02 Behavior & Collaboration (`code-flow`) → 03 Rules & Rationale (`visual-primer`)**—across utilities, libraries, frameworks, AI agents, event systems, and web apps.
+
+> **Try Live Interactive Demos (no install required):**
+>
+> [Demo Hub](https://silbaram.github.io/source-to-sight/) · [01 Project Map](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 Shapes & Connections Demo](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [03 Rules Picture](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/details/project-map-rules.html) · [OAuth Visual Primer](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
 ![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo.gif)
 
@@ -75,5 +82,9 @@ tests/                  Dev-only QA suite (90 Python tests, static checks, 8 Pla
 
 - [Documentation index](docs/README.md) · [Distribution file policy](docs/distribution.md)
 - [Maintainer visual checks](visual-checks/README.md) · [Project map snapshot](visual-checks/source-to-sight-maintainer/project.html) · [Operations shape demo](visual-checks/operations-demo/operations.html)
+
+## License
+
+Released under the [MIT License](LICENSE). Bundled third-party assets (`fastjsonschema`, `dagre`, `Noto Sans KR`) retain their respective licenses and notices under `skills/code-flow/**/vendor/`.
 
 English | [한국어](README.ko.md)
