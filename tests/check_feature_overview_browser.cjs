@@ -58,6 +58,15 @@ const {chromium}=require(process.argv[3]||'playwright');
   }),'Controls have their own surface, divider and space before the graph viewport');
   assert.notEqual(await page.locator('.map-region.selected').evaluate(n=>getComputedStyle(n).boxShadow),'none');
   assert(await page.evaluate(()=>{
+    const group=document.querySelector('.map-region.selected').getBoundingClientRect();
+    const canvas=document.getElementById('canvas').getBoundingClientRect();
+    const panel=document.getElementById('panel').getBoundingClientRect();
+    return group.left>=canvas.left&&group.right<=canvas.right&&group.top>=Math.max(0,canvas.top)&&
+      group.bottom<=Math.min(innerHeight,canvas.bottom)&&
+      (innerWidth>900?group.right<=panel.left:group.bottom<=panel.top);
+  }),'Default connections view frames the whole selected responsibility clear of the inspector');
+  await page.locator('#show-connections').click();
+  assert(await page.evaluate(()=>{
     const group=document.querySelector('.map-region.selected .map-region-label').getBoundingClientRect();
     const first=document.querySelector('.node.group-member').getBoundingClientRect();
     const canvas=document.getElementById('canvas').getBoundingClientRect();
@@ -66,21 +75,12 @@ const {chromium}=require(process.argv[3]||'playwright');
     return scale>=.85&&[group,first].every(box=>box.left>=canvas.left&&box.right<=canvas.right&&
       box.top>=Math.max(0,canvas.top)&&box.bottom<=Math.min(innerHeight,canvas.bottom)&&
       (innerWidth>900?box.right<=panel.left:box.bottom<=panel.top));
-  }),'Selected responsibilities start with readable headings and cards clear of the inspector');
-  await page.locator('#show-connections').click();
-  assert(await page.evaluate(()=>{
-    const group=document.querySelector('.map-region.selected').getBoundingClientRect();
-    const canvas=document.getElementById('canvas').getBoundingClientRect();
-    const panel=document.getElementById('panel').getBoundingClientRect();
-    return group.left>=canvas.left&&group.right<=canvas.right&&group.top>=Math.max(0,canvas.top)&&
-      group.bottom<=Math.min(innerHeight,canvas.bottom)&&
-      (innerWidth>900?group.right<=panel.left:group.bottom<=panel.top);
-  }),'Optional connections can still frame the whole selected responsibility');
-  await page.locator('#show-connections').click();
+  }),'Optional card board starts with readable headings and cards clear of the inspector');
   assert(await page.locator('.node.group-member').evaluateAll(nodes=>nodes.every(node=>{
     const box=node.getBoundingClientRect(),hit=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);
     return hit?.closest('.node')===node;
   })),'Raised group backgrounds must not cover their processing nodes');
+  await page.locator('#show-connections').click();
   await page.reload();await ready();
   assert.equal(await page.locator('.map-region.selected').getAttribute('data-id'),'group-request','Group emphasis survives reload');
   if(language==='ko'){
@@ -122,8 +122,10 @@ const {chromium}=require(process.argv[3]||'playwright');
   const positions=await page.locator('.node').evaluateAll(nodes=>nodes.map(n=>[n.dataset.id,n.style.left,n.style.top]));
   await page.locator('#structure').click();
   assert.equal(await page.locator('#process-current').isVisible(),false);
-  assert.equal(await page.locator('#canvas.process-board').count(),1,'Structure uses readable operation cards');
-  assert.equal(await page.locator('#connections').isVisible(),false,'Structure hides connections until requested');
+  assert.equal(await page.locator('#connections').isVisible(),true,'Structure defaults to showing recorded connections');
+  await page.locator('#show-connections').click();
+  assert.equal(await page.locator('#canvas.process-board').count(),1,'Optional board mode uses readable operation cards');
+  assert.equal(await page.locator('#connections').isVisible(),false,'Board mode hides connections when toggled off');
   await page.locator('#workflow').click();
   assert.deepEqual(await page.locator('.node').evaluateAll(nodes=>nodes.map(n=>[n.dataset.id,n.style.left,n.style.top])),positions,'Returning to the path restores its connection layout');
   await page.locator('#mode').selectOption('detail');
@@ -131,6 +133,7 @@ const {chromium}=require(process.argv[3]||'playwright');
   assert.equal(await page.locator('#mode option:checked').innerText(),language==='ko'?'전체 처리':'All processing');
   assert.equal(await page.locator('.node').count(),child.nodes.length);
   await page.locator('#structure').click();
+  await page.locator('#show-connections').click();
   await page.locator('#mode').selectOption('core');
   assert.equal(await page.locator('.node').count(),child.nodes.filter(node=>node.importance==='core').length);
   await page.locator('#mode').selectOption('detail');
@@ -252,16 +255,17 @@ const {chromium}=require(process.argv[3]||'playwright');
   await page.locator('#fit').click();
   await page.locator('.node').first().click();
   assert.equal(await page.locator('.node.selected').count(),1,'Node inspection works after resizing');
-  assert.equal(await page.locator('#legend .legend-group').count(),2);
-  assert.equal(await page.locator('[data-legend-group="operations"]').count(),1,'Board explains its operation symbols');
+  assert.equal(await page.locator('#legend .legend-group').count(),3);
+  assert.equal(await page.locator('[data-legend-group="operations"]').count(),1,'Structure explains its operation symbols');
   assert.equal(await page.locator('[data-legend-group="nodes"] h3').innerText(),language==='ko'?'처리 단계 모양':'Step shapes');
-  assert.equal(await page.locator('[data-legend-group="arrows"]').count(),0,'Hidden arrows do not dominate the default legend');
-  await page.locator('#show-connections').click();
   assert.equal(await page.locator('[data-legend-group="arrows"] h3').innerText(),language==='ko'?'화살표':'Arrows');
   assert.equal(await page.locator('[data-legend-group="nodes"] .legend-arrow').count(),0);
   assert.equal(await page.locator('[data-legend-group="arrows"] .legend-node').count(),0);
   assert.equal(await page.locator('.legend-arrow.data').count(),1,'Data-transfer arrows have their own legend');
   assert.equal(await page.locator('.legend-arrow.uncertain .legend-arrow-shaft').evaluate(n=>getComputedStyle(n).strokeDasharray),'1px, 6px');
+  await page.locator('#show-connections').click();
+  assert.equal(await page.locator('#legend .legend-group').count(),2);
+  assert.equal(await page.locator('[data-legend-group="arrows"]').count(),0,'Hidden arrows do not dominate the optional card board legend');
   await page.locator('#show-connections').click();
   assert(await page.locator('#legend').evaluate(n=>n.scrollWidth<=n.clientWidth+1),'Legend wraps within the viewport');
   await page.locator('#legend').scrollIntoViewIfNeeded();

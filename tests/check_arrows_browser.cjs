@@ -70,8 +70,11 @@ async function checkContrast(page,phase){
     await page.goto(pathToFileURL(path.resolve(process.argv[2],language,'arrows.html')).href);
     await page.waitForSelector('html[data-ready=true]');
     if(dark)await page.locator('#theme-toggle').click();
-    assert.equal(await page.locator('#connections').isVisible(),false,'The default operation board stays free of arrows');
+    assert.equal(await page.locator('#connections').isVisible(),true,'Default structure shows recorded connections');
     await page.locator('#show-connections').click();
+    assert.equal(await page.locator('#connections').isVisible(),false,'Hiding links switches to the arrow-free card board');
+    await page.locator('#show-connections').click();
+    assert.equal(await page.locator('#connections').isVisible(),true,'Re-enabling links restores connections');
     const edge=id=>page.locator('.edge[data-id="edge-'+id+'"]');
     const original=await Promise.all([0,1,2,3,4].map(id=>styleOf(edge(id))));
     assert.equal(new Set(original.slice(0,4).map(style=>style.stroke)).size,4,'Calls, data, dependencies and uncertainty have distinct colors');

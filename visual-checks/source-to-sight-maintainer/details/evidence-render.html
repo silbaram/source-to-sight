@@ -1521,7 +1521,7 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
         <div class="diagram-header">
           <div class="diagram-toolbar">
             <div class="crumb"><button id="back" type="button" hidden></button><span id="crumb"></span></div>
-            <div class="diagram-view-controls"><button id="show-connections" type="button" aria-pressed="false" hidden></button><div id="view-switch" class="view-switch"><button id="structure" type="button" aria-pressed="true"></button><button id="workflow" type="button" aria-pressed="false"></button></div></div>
+            <div class="diagram-view-controls"><button id="show-connections" type="button" aria-pressed="true" hidden></button><div id="view-switch" class="view-switch"><button id="structure" type="button" aria-pressed="true"></button><button id="workflow" type="button" aria-pressed="false"></button></div></div>
           </div>
           <div class="map-title"><h2 id="diagram-title"></h2><p id="diagram-hint"></p></div>
           <section id="process-context" class="process-context" hidden>
@@ -1795,7 +1795,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   let cameraMotion = null, cameraFrame = null, preparingStep = false;
   let playbackRate = 1, navigationReady = false, restoringLocation = false;
   const isAtlas=data.layer==='atlas';
-  let showConnections=false;
+  let showConnections=true;
   const processBoard=()=>!isAtlas&&view==='structure'&&!showConnections;
   if(isAtlas)view='overview';
   const regionMap=new Map(data.regions.map(r=>[r.id,r]));
@@ -2988,12 +2988,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const left=frame.left+stage.offsetLeft+box.left*zoom-canvas.scrollLeft;
     const top=frameTop+stage.offsetTop+box.top*zoom-canvas.scrollTop;
     const width=(box.right-box.left)*zoom,height=(box.bottom-box.top)*zoom;
-    if (left>=area.left && left+width<=area.right && top>=area.top && top+height<=area.bottom) {
+    if ((!processBoard() || preserveZoom || zoom>=.85) && left>=area.left && left+width<=area.right && top>=area.top && top+height<=area.bottom) {
       moveCamera({...readCamera(),pageTop},smooth,done);
       return;
     }
     const ratio=Math.min((area.right-area.left)/width,(area.bottom-area.top)/height,1);
-    const targetZoom=!preserveZoom && ratio>0 && ratio<1 ? Math.max(processBoard() ? .85 : .2,zoom*ratio*.94) : zoom;
+    const desiredZoom=!preserveZoom && ratio>0 && ratio<1 ? zoom*ratio*.94 : zoom;
+    const targetZoom=!preserveZoom && processBoard() ? Math.max(.85,desiredZoom) : Math.max(.2,desiredZoom);
     const oversized=processBoard()&&((box.bottom-box.top)*targetZoom>area.bottom-area.top||(box.right-box.left)*targetZoom>area.right-area.left);
     moveCamera({zoom:targetZoom,pageTop,
       left:oversized?stage.offsetLeft+box.left*targetZoom-(area.left-frame.left):stage.offsetLeft+(box.left+box.right)*targetZoom/2-((area.left+area.right)/2-frame.left),
@@ -3074,7 +3075,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     $('back').hidden=!history.length;
     if(!isAtlas) {
       $('show-connections').hidden=view!=='structure';
-      $('show-connections').textContent=showConnections?t('연결선 숨기기','Hide links'):t('연결선','Links');
+      $('show-connections').textContent=showConnections?t('연결선 숨기기','Hide links'):t('연결선 보기','Show links');
       $('show-connections').setAttribute('aria-pressed',String(showConnections));
       $('diagram-title').textContent=view==='flow'?t('처리 순서 따라가기','Follow the processing path'):processBoard()?t('무엇을 처리하나요?','What happens here?'):t('처리 간 연결','Connections between operations');
       $('diagram-hint').hidden=false;
@@ -3096,7 +3097,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function locationHash() {
     const params=new URLSearchParams({s2s:'1',subject:data.subject.id,view,detail:detail?'detail':'core',speed:String(playbackRate)});
-    if(!isAtlas&&view==='structure'&&showConnections)params.set('connections','1');
+    if(!isAtlas&&view==='structure'&&!showConnections)params.set('connections','0');
     if(isAtlas&&view==='overview') {
       if(entryQuery)params.set('q',entryQuery);
       if(entryGroup)params.set('group',entryGroup);
@@ -3145,9 +3146,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       (params.has('detail')&&!['core','detail'].includes(params.get('detail')))||
       (params.has('speed')&&!['1','1.5','2'].includes(params.get('speed')))||
       (params.has('panel')&&params.get('panel')!=='1')||
-      (params.has('connections')&&(isAtlas||params.get('view')!=='structure'||params.get('connections')!=='1')))throw new Error('Invalid location');
+      (params.has('connections')&&(isAtlas||params.get('view')!=='structure'||!['0','1'].includes(params.get('connections')))))throw new Error('Invalid location');
     const result={view:params.get('view'),detail:params.get('detail')==='detail',rate:Number(params.get('speed')||1),scenario:0,step:-1,
-      item:null,panel:params.has('panel'),focus:params.get('focus'),region:params.get('region'),camera:null,layout:null,connections:params.has('connections')};
+      item:null,panel:params.has('panel'),focus:params.get('focus'),region:params.get('region'),camera:null,layout:null,connections:params.has('connections')?params.get('connections')==='1':true};
     if(result.view==='overview') {
       if(['scenario','step','node','edge','item','panel','focus','region','camera','layout'].some(k=>params.has(k))||
         (params.has('tab')&&!['roles','files'].includes(params.get('tab')))||
@@ -3188,7 +3189,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function restoreLocation(hash) {
     if(hash&&hash!=='#'&&!hash.startsWith('#s2s='))return;
-    let restored={view:isAtlas?'overview':'structure',detail:false,rate:1,scenario:0,step:-1,item:null,panel:false,focus:null},invalid=false;
+    let restored={view:isAtlas?'overview':'structure',detail:false,rate:1,scenario:0,step:-1,item:null,panel:false,focus:null,connections:true},invalid=false;
     if(hash&&hash!=='#') {
       try{restored=readLocation(hash);}catch{invalid=true;}
     }
@@ -3197,7 +3198,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     stop();history.length=0;closePanel(false);
     selected=null;focusId=null;stepIndex=-1;stepElapsed=0;playbackState='idle';
     view=restored.view;detail=restored.detail;scenarioIndex=restored.scenario;playbackRate=restored.rate;regionId=restored.region||null;
-    showConnections=!!restored.connections;
+    showConnections=restored.connections!==false;
     if(isAtlas) {
       if(view==='overview') {
         entryTab=restored.tab||'roles';entryQuery=restored.query||'';entryGroup=restored.group||'';
@@ -3230,7 +3231,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       else if(subjectMap.has(selected))revealNode(subjectMap.get(selected).nodeId);
       else if(!isAtlas&&regionMap.has(selected))revealRegion(selected);
       else if(view==='flow')revealStep(false);
-      else fit(processBoard()||isAtlas);
+      else fit(true);
       $('player').hidden=view!=='flow'||!data.scenarios.length;
       renderLegend();updateNavigation();paint();
       // Coordinates belong to the layout they were captured in. After a resize
@@ -4622,7 +4623,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       syncLocation();
     });
     $('workflow').addEventListener('click',()=>setView('flow'));
-    $('overview').addEventListener('click',()=>{history.length=0;focusId=null;selected=null;closePanel();regionId=null;showConnections=false;draw();setView('structure');fit(processBoard());});
+    $('overview').addEventListener('click',()=>{history.length=0;focusId=null;selected=null;closePanel();regionId=null;showConnections=true;draw();setView('structure');fit(true);});
     $('focus-related').addEventListener('click',()=>{
       if(!nodeMap.has(selected))return;
       if(focusId===selected){focusId=null;updateNavigation();paint();return;}
