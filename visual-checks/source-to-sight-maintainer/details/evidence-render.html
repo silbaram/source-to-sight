@@ -391,8 +391,13 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 .feature-home-tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;border-radius:5px}
 .feature-home-card>strong{font-size:16px;line-height:1.45}
 .feature-home-summary{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0}
-.feature-home-io{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;width:100%;padding:8px 10px;border-radius:8px;background:var(--paper);font-size:11px;line-height:1.5;color:var(--ink);margin-top:2px}
-.feature-home-arrow{color:var(--accent);font-weight:700}
+.feature-home-io{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:11.5px;line-height:1.45;color:var(--ink);margin-top:4px}
+.feature-home-io-row{display:flex;align-items:baseline;gap:7px;min-width:0}
+.feature-home-io-tag{display:inline-flex;align-items:center;justify-content:center;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:750;flex-shrink:0;color:var(--io-color);background:color-mix(in srgb,var(--io-color) 15%,transparent);border:1px solid color-mix(in srgb,var(--io-color) 32%,transparent)}
+.feature-home-io-row.is-in{--io-color:var(--blue)}
+.feature-home-io-row.is-out{--io-color:var(--data)}
+.feature-home-io-text{min-width:0;overflow-wrap:anywhere;color:var(--ink)}
+.feature-home-arrow{display:inline-flex;align-items:center;justify-content:center;width:18px;height:14px;margin-left:7px;font-size:12px;line-height:1;color:var(--accent);font-weight:800}
 .feature-home-action{font-size:11.5px;font-weight:600;color:var(--accent);margin-top:auto;padding-top:6px}
 .feature-pager{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
 .feature-pager-steps{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -3898,10 +3903,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       button.append(element('p',subject.summary||child?.summary.purpose||nodeMap.get(subject.nodeId).summary,'feature-home-summary'));
       if(child) {
         const io=element('div',undefined,'feature-home-io');
+        const row=(kind,badge,text)=>{
+          const line=element('span',undefined,'feature-home-io-row is-'+kind);
+          line.append(element('span',badge,'feature-home-io-tag'),element('span',text,'feature-home-io-text'));
+          return line;
+        };
+        const arrow=element('span','↓','feature-home-arrow');
+        arrow.setAttribute('aria-hidden','true');
         io.append(
-          element('span',child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
-          element('span','→','feature-home-arrow'),
-          element('span',child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
+          row('in',t('입력','IN'),child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
+          arrow,
+          row('out',t('결과','OUT'),child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
         );
         button.append(io);
       }

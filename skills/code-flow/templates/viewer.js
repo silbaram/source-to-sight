@@ -2061,10 +2061,17 @@
       button.append(element('p',subject.summary||child?.summary.purpose||nodeMap.get(subject.nodeId).summary,'feature-home-summary'));
       if(child) {
         const io=element('div',undefined,'feature-home-io');
+        const row=(kind,badge,text)=>{
+          const line=element('span',undefined,'feature-home-io-row is-'+kind);
+          line.append(element('span',badge,'feature-home-io-tag'),element('span',text,'feature-home-io-text'));
+          return line;
+        };
+        const arrow=element('span','↓','feature-home-arrow');
+        arrow.setAttribute('aria-hidden','true');
         io.append(
-          element('span',child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
-          element('span','→','feature-home-arrow'),
-          element('span',child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
+          row('in',t('입력','IN'),child.summary.inputs.join(' + ')||t('입력 미기록','Inputs not recorded')),
+          arrow,
+          row('out',t('결과','OUT'),child.summary.outputs.join(' + ')||t('결과 미기록','Outputs not recorded'))
         );
         button.append(io);
       }
