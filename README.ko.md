@@ -7,7 +7,7 @@
 
 > **라이브 데모 바로 체험하기 (설치 없이 브라우저에서 열기):**
 >
-> [데모 허브](https://silbaram.github.io/source-to-sight/) · [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [03 조건·규칙 그림](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/details/project-map-rules.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [데모 허브](https://silbaram.github.io/source-to-sight/) · **실제 오픈소스 분석:** [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) / [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
 
 ![Source to Sight 3단계 탐색 및 인터랙션 데모](assets/source-to-sight-demo.gif)
 
@@ -38,6 +38,17 @@ $code-flow 이 프로젝트의 요청 생명주기를 설명해줘.
 $code-flow --explain 이 동작의 재시도와 실패 규칙을 설명해줘.
 $visual-primer OAuth를 설명해줘.
 ```
+
+---
+
+## 실제 오픈소스 분석 예시 (Live Demos)
+
+Source to Sight 스킬로 유명 오픈소스 저장소의 실제 코드를 읽고 근거를 검증해 생성한 **한국어(KO) · 영어(EN)** 오프라인 문서 세트입니다.
+
+| 대상 저장소 | 다룬 핵심 동작 (`01 → 02 → 03`) | 근거 검증 | 라이브 데모 |
+| --- | --- | --- | --- |
+| **Hono** (`honojs/hono`) | 요청 분배·양파 미들웨어 체인, SmartRouter 고속 라우팅·폴백, 컨텍스트 검증·응답 조립 | 39 / 39 통과 | [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) |
+| **MCP Python SDK v2** (`modelcontextprotocol/python-sdk`) | MCPServer 도구 등록·인자 검증·실행, 세션 초기화 핸드셰이크 게이트, stdio·HTTP·SSE 스트림 브리지 | 58 / 58 통과 | [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) |
 
 ---
 
