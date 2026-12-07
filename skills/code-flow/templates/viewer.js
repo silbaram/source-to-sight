@@ -1947,12 +1947,16 @@
       return article;
     }
     const ribbon=element('div',undefined,'feature-request');ribbon.setAttribute('aria-label',t('이 기능의 요청과 결과','This capability’s request and result'));
-    for(const [key,label,missing] of [
-      ['inputs',t('들어오는 요청·데이터','INCOMING REQUEST / DATA'),t('입력 정보 미기록','Inputs not recorded')],
-      ['outputs',t('만들어지는 결과','PRODUCED RESULT'),t('결과 정보 미기록','Outputs not recorded')]
+    for(const [key,kind,badge,label,missing] of [
+      ['inputs','in',t('입력','Input'),t('들어오는 요청·데이터','Incoming request / data'),t('입력 정보 미기록','Inputs not recorded')],
+      ['outputs','out',t('결과','Output'),t('만들어지는 결과','Produced result'),t('결과 정보 미기록','Outputs not recorded')]
     ]) {
       if(key==='outputs'){const arrow=element('span','→','feature-request-arrow');arrow.setAttribute('aria-hidden','true');ribbon.append(arrow);}
-      const side=element('div');side.append(element('small',label),element('strong',child.summary[key].join(' + ')||missing));ribbon.append(side);
+      const side=element('div',undefined,'feature-request-side feature-request-'+kind);
+      const head=element('div',undefined,'feature-request-head');
+      head.append(element('span',badge,'node-data-badge'),element('small',label));
+      side.append(head,element('strong',child.summary[key].join(' + ')||missing));
+      ribbon.append(side);
     }
     article.append(ribbon);
     const purpose=element('p',subject.summary||child.summary.purpose,'feature-purpose');
@@ -2639,7 +2643,9 @@
       'entry-toc-title':pagedEntry()?t('이 문서의 주제','Topics'):t('이 문서의 내용','On this page'),
       'entry-title':t('프로젝트는 어떤 영역으로 구성되어 있나요?','What areas make up the project?'),
       'entry-summary-title':t('입력과 결과','Inputs & outputs'),
-      'entry-diagram':t('관계도로 보기 ↗','Diagram view ↗'),
+      'entry-doc-tab':t('문서로 보기','Document'),
+      'entry-diagram':t('관계도로 보기','Diagram'),
+      'diagram-active-tab':t('관계도로 보기','Diagram'),
       'entry-catalog-title':t('기능 필터·비교','Filter & compare capabilities'),
       'entry-palette-open':t('검색 · Ctrl / ⌘ K','Search · Ctrl / ⌘ K'),
       'entry-palette-label':t('기능·구성 요소·경로 찾기','Find capabilities, components or paths'),
@@ -2663,7 +2669,7 @@
       'entry-recorded-cautions-title':t('기록된 판단 기준과 주의사항','Recorded rules and cautions'),
       'entry-gaps-title':t('분석 범위와 아직 모르는 것','Analysis scope and open questions'),
       'entry-gaps-note':t('기록된 항목의 확인 비율은 전체 프로젝트의 분석률이 아닙니다. 목록이 비어 있어도 전체 검증을 뜻하지 않습니다.','The recorded-item review ratio is not whole-project coverage. An empty list does not establish exhaustive validation.'),
-      'entry-home':t('← 문서로 돌아가기','← Document view')
+      'entry-home':t('문서로 보기','Document')
     };
     for(const [id,value] of Object.entries(texts))$(id).textContent=value;
     $('entry-search').placeholder=t('기능 이름이나 코드 경로','Capability name or code path');
@@ -2676,6 +2682,7 @@
     $('atlas-entry').addEventListener('toggle',renderToc,true);
     window.addEventListener('scroll',scheduleEntryToc,{passive:true});
     window.addEventListener('resize',scheduleEntryToc);
+    $('atlas-diagram-switch').hidden=false;
     $('entry-home').hidden=false;
     $('entry-home').addEventListener('click',()=>{
       stop();closePanel(false);history.length=0;view='overview';selected=null;focusId=null;regionId=null;
