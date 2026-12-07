@@ -38,7 +38,7 @@
       <section id="entry-features-section" aria-labelledby="entry-title">
         <div class="entry-heading">
           <div><p id="entry-route" class="entry-kicker"></p><h2 id="entry-title" tabindex="-1" data-entry-toc></h2></div>
-          <div class="entry-tools"><button id="entry-palette-open" type="button" class="entry-palette-open" aria-haspopup="dialog" aria-controls="entry-palette"></button><button id="entry-diagram" type="button" class="entry-secondary"></button></div>
+          <div class="entry-tools"><button id="entry-palette-open" type="button" class="entry-palette-open" aria-haspopup="dialog" aria-controls="entry-palette"></button><div class="atlas-mode-switch" role="group"><span id="entry-doc-tab" class="atlas-mode-active" aria-current="page"></span><button id="entry-diagram" type="button" class="entry-secondary"></button></div></div>
         </div>
         <div class="atlas-area-shell">
           <nav id="entry-area-breadcrumb" class="atlas-area-breadcrumb" aria-label="Current area"></nav>
@@ -64,7 +64,7 @@
     </section>
     <section id="workspace" class="workspace">
       <nav id="rail" class="rail">
-        <button id="entry-home" type="button" hidden></button>
+        <div id="atlas-diagram-switch" class="atlas-mode-switch atlas-diagram-switch" role="group" hidden><button id="entry-home" type="button"></button><span id="diagram-active-tab" class="atlas-mode-active" aria-current="page"></span></div>
         <p id="rail-label" class="rail-label"></p>
         <input id="search" class="search" type="search" autocomplete="off">
         <div id="results" class="results" hidden></div>
