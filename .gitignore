@@ -7,5 +7,6 @@ test-results/
 playwright-report/
 build/
 plans/
-# Source excerpts and authoring inputs stay out of shared visual checks.
+# Keep private authoring inputs and source excerpts out of Git.
+/docs/atlas/_internal/
 /visual-checks/**/_internal/

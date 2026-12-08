@@ -16,7 +16,7 @@
 | `visual-checks/` | **시각 검증 · 라이브 데모** | — | O (`_internal/` 제외) | Hono·MCP Python SDK 한·영 예제(28개), 자체 유지보수 스냅샷(11개), 도형 데모(KO/EN) |
 | `.github/workflows/pages.yml` | **배포 자동화** | — | O | `main` 푸시 시 `assets/` + `visual-checks/`를 GitHub Pages로 자동 배포 (`_internal/` 자동 제거) |
 | `tests/` | **개발 전용 QA** | X | O | Python 90개 + 정적 DOM 검사 + Playwright 8개 스위트 (런타임 의존성 없음) |
-| `build/`, `**/_internal/` | **로컬 작업 · 비공개 원본** | X | **절대 제외** | 재생성용 분석 JSON·소스 발췌 보관 (`.gitignore` 제외) |
+| `build/`, `**/_internal/` | **로컬 작업 · 비공개 원본** | X | **절대 제외** | 재생성용 분석 JSON·소스 발췌 보관. Git 제외 범위는 아래 기준 참조 |
 
 ---
 
@@ -39,7 +39,8 @@
 2. **비공개 원본 (`_internal/<지도 파일명>/`)**
    - 지도 빌더가 재생성용으로 자동 저장하는 분석·근거·원본 레이아웃 JSON은 **소스 발췌를 포함할 수 있습니다.**
    - 공유 묶음이나 정적 사이트(GitHub Pages 등) 게시 시 **`_internal/` 폴더 전체를 반드시 제외**하세요. (별도 `--internal-dir`를 썼다면 그 경로를 제외해야 하며, 밑줄 접두사만으로 접근이 차단되지 않습니다.)
-   - `.gitignore`의 `/visual-checks/**/_internal/` 및 [pages.yml](../.github/workflows/pages.yml)의 자동 정리 단계로 이 저장소의 공개 스냅샷에서도 이중으로 차단합니다.
+   - 이 저장소의 `.gitignore`는 `build/`, `/docs/atlas/_internal/`, `/visual-checks/**/_internal/`을 제외합니다. [Pages 워크플로](../.github/workflows/pages.yml)는 게시 파일에서 `_internal/`을 별도로 제거합니다. Git 제외 규칙은 수동 ZIP에 적용되지 않습니다.
+   - 다른 프로젝트에서 스킬을 쓸 때는 **대상 저장소**의 `.gitignore`에 비공개 출력 경로를 직접 추가하세요. 기본값이면 `/docs/atlas/_internal/`을, `--internal-dir`를 썼다면 해당 경로를 추가하세요. 공개 지도 HTML은 제외하지 마세요.
 
 ---
 
