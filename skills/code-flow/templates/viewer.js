@@ -1031,10 +1031,12 @@
       node.setAttribute('aria-pressed', String(node.dataset.id === (subjectMap.get(selected)?.nodeId||selected)));
     }
     const selectedNode = subjectMap.get(selected)?.nodeId || (nodeMap.has(selected) ? selected : null);
+    const selectedRegionNodes = regionMap.has(selected) ? new Set(regionMap.get(selected).nodeIds) : null;
     for (const node of document.querySelectorAll('.edge')) {
       const active = node.dataset.id === activeEdge;
       const relation = edgeMap.get(node.dataset.id);
-      const connected = !!selectedNode && (relation.from === selectedNode || relation.to === selectedNode);
+      const connected = (!!selectedNode && (relation.from === selectedNode || relation.to === selectedNode)) ||
+        (!!selectedRegionNodes && (selectedRegionNodes.has(relation.from) || selectedRegionNodes.has(relation.to)));
       node.classList.toggle('dim', !!neighbors && relation.from !== focusId && relation.to !== focusId);
       node.classList.toggle('active',active || node.dataset.id === selected);
       node.classList.toggle('connected',connected);
