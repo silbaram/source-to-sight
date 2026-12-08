@@ -60,12 +60,12 @@ Opens on a focused **Overview** screen showing the project's purpose, a symmetri
 ![01 Project map overview screen](assets/preview-01-project-map-en.png)
 
 ### 02 · Behavior & Collaboration (`code-flow`)
-Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** (`Input → Process → Output`, rules, and verified source locations). Toggle `Hide connections` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
+Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** (`Input → Process → Output`, rules, and verified source locations). Toggle `Hide links` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
 
 ![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow-en.png)
 
 ### 03 · Rules & Concept Pictures (`visual-primer`)
-Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth visual primer example](assets/oauth-visual-primer-example.html)—use tailored diagrams and interactions rather than forcing one fixed layout.
+Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth visual primer live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)—use tailored diagrams and interactions rather than forcing one fixed layout.
 
 ![03 Interactive rules and rationale diagram](assets/preview-03-rules-picture-en.png)
 
