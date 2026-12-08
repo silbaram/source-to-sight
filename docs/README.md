@@ -1,25 +1,39 @@
-# Source to Sight 프로젝트 안내
+# Source to Sight 문서 안내
 
-처음 사용하는 분은 [한국어 퀵스타터](quickstart.md) 또는 [English quickstart](quickstart.en.md)부터 시작하세요. 입력할 장소, 복사할 요청, 단계별 완료 기준을 따라 첫 HTML을 만들 수 있습니다.
+처음 사용하는 분은 [한국어 퀵스타터](quickstart.md) 또는 [English quickstart](quickstart.en.md)부터 시작하세요. 설치 전에 결과물부터 보고 싶다면 [라이브 데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko)에서 실제 생성된 Hono·MCP Python SDK·도형 데모를 바로 열어볼 수 있습니다.
 
-Source to Sight는 소프트웨어의 목적·구성·동작·규칙을 소스 근거와 함께 쉽게 설명하는 에이전트 스킬 모음입니다. 결과는 브라우저에서 열 수 있는 오프라인 HTML이며, 설명·그림·근거 위치·검증 상태를 제공합니다. 코드 본문·발췌·원시 구현 식은 펼친 상세와 HTML에 포함된 표시 데이터에도 넣지 않습니다. 조건과 동작은 의미를 보존한 자연어로 설명하며, 파일·줄 위치와 기능상 필요한 명령 복사는 사용할 수 있습니다.
+---
 
-현재 `code-flow`는 범위가 정해진 기능·공개 API·생명주기를 설명합니다. 유틸리티, 라이브러리, 프레임워크, AI 에이전트, 데이터/이벤트, 웹에 공통 모델과 화면을 사용합니다. 소스 탐색과 내용 검토는 호스트 에이전트가 수행하고, 도구는 근거 위치·해시·데이터 구조를 검증해 HTML을 생성합니다.
+## 3단계 문서 구조 한눈에 보기
 
-`visual-primer`는 개념과 소스 기반 규칙을 그림 중심으로 설명합니다. `$code-flow --explain`은 동작의 사실을 재사용해 핵심 비즈니스 로직을 주제별 그림과 필요한 인터랙션으로 설명하고, 정확한 조건·이유·예외·근거를 연결합니다. 기본 탐색 흐름은 **프로젝트 맵 → 기능·상세 흐름 → 핵심 비즈니스 로직의 그림 설명**이며, `codebase-atlas`가 필요한 페이지를 연결합니다.
+Source to Sight는 코딩 에이전트가 실제 소스를 읽고 작성한 설명을 **오프라인 단일 HTML**로 검증·생성합니다.
 
-동작 화면에서는 배속·단계 선택·키보드 탐색과 모바일 설명 패널 크기 조절을 사용할 수 있습니다. 현재 위치 링크를 복사하면 같은 HTML의 노드나 흐름 단계를 다시 열 수 있으며 자동재생은 시작하지 않습니다.
+| 단계 | 스킬 | 핵심 화면과 기능 |
+| --- | --- | --- |
+| **01 · 프로젝트 지도** | `codebase-atlas` | 프로젝트 목적, 대칭형 입력·결과 요약, 3줄 기능 카드(`입력 → ↓ → 결과`), 좌측 주제 메뉴, `[ 문서로 보기 \| 관계도로 보기 ]` 전환 |
+| **02 · 기능별 처리 과정** | `code-flow` | 표준 SVG 도형(DB·API·큐·분기·파일·종료), 곡선 연결선 기본 표시(`연결선 숨기기`로 2열 카드 보드 전환), 선택·재생 물결 흐름, 드래그 인스펙터, 배속 재생·현재 위치 링크 복사 |
+| **03 · 조건·결과 그림** | `visual-primer` | 핵심 비즈니스 규칙을 앰버(조건)→청록(결과) 카드와 맞춤형 인터랙션 그림으로 설명 (`$code-flow --explain` 또는 단독 개념 설명 `$visual-primer`) |
 
-| 안내 | 내용 |
+> **공통 원칙**: 모든 HTML은 외부 네트워크 요청 없이 오프라인으로 열리며, 펼친 상세·검색·숨김 데이터 어디에도 **원본 코드 본문·발췌·원시 구현 식을 넣지 않습니다.** 대신 검증된 파일·줄 위치와 확인 상태를 표시합니다.
+
+---
+
+## 문서 목록
+
+### 사용자 안내
+| 문서 | 설명 |
 | --- | --- |
-| [한국어 퀵스타터](quickstart.md) / [English quickstart](quickstart.en.md) | 도구·설치 확인, 복사 가능한 요청, 첫 결과 열기, 선택 기능, 공유·갱신·문제 해결 |
-| [한국어 시작 안내](../README.ko.md) / [English](../README.md) | 설치, 스킬 사용, 실제 사례와 지원 범위 |
-| [프로젝트 지도](project-maps.md) | 책임 구역, 기능 선택과 지도↔동작↔규칙 이동 |
-| [유지보수 문서 시각 검증](../visual-checks/README.md) | 실제 프로젝트의 HTML 11개와 데스크톱·모바일 화면 캡처 |
-| [배포 파일 기준](distribution.md) | 제품 스킬·안내와 개발·검증 보관물의 구분 |
-| [code-flow](../skills/code-flow/SKILL.md) | 동작 설명 스킬의 입력·출력과 사용 계약 |
-| [규칙 설명 생성](../skills/visual-primer/references/source-rules.md) | 소스 기반 맞춤형 그림 설명과 지도·동작 페이지 연결 |
-| [맞춤형 그림 작성](../skills/visual-primer/references/authored-layout.md) | 버전 2 HTML/SVG·인터랙션 구성, 근거 연결과 검증 기준 |
-| [렌더러 계약](../skills/code-flow/references/renderer-contract.md) | 데이터·근거·오프라인 화면의 동작 기준 |
+| [한국어 퀵스타터](quickstart.md) / [English quickstart](quickstart.en.md) | 준비물 확인, 1줄 설치, 복사용 프롬프트, 보관·갱신·문제 해결 |
+| [README (한국어)](../README.ko.md) / [README (English)](../README.md) | 제품 소개, 움직이는 GIF 데모, 라이브 예시, 저장소 구성 |
+| [프로젝트 지도 사용 안내](project-maps.md) | 01→02→03 화면 탐색 동선, 미생성 상세 요청 복사, 원본 보관·재생성 |
+| [배포 파일 기준](distribution.md) | 제품 스킬·라이브 데모·개발 QA·`_internal/` 비공개 원본의 구분 |
+| [시각 검증 및 데모 안내](../visual-checks/README.md) | Hono·MCP Python SDK 한·영 예제, 자체 문서 스냅샷, 도형 데모와 QA 기준 |
 
-이 디렉터리에는 제품 설명과 사용 안내를 관리합니다. 배포 경계와 보관 원칙은 [배포 파일 기준](distribution.md)에 정리되어 있습니다.
+### 스킬 계약 · 고급 참고 문서
+| 문서 | 설명 |
+| --- | --- |
+| [codebase-atlas SKILL](../skills/codebase-atlas/SKILL.md) · [조립 안내](../skills/codebase-atlas/references/assembly.md) | 프로젝트 지도 작성 절차와 빌더 조립 명령 |
+| [code-flow SKILL](../skills/code-flow/SKILL.md) · [조립 프로토콜](../skills/code-flow/references/assembly-protocol.md) | 동작 설명 입력·출력 계약 및 직접 생성 명령 |
+| [렌더러 계약](../skills/code-flow/references/renderer-contract.md) | 스키마, 근거 검증, 도형·연결선, 오프라인 화면 동작 기준 |
+| [visual-primer SKILL](../skills/visual-primer/SKILL.md) · [규칙 설명 생성](../skills/visual-primer/references/source-rules.md) | 개념 그림 및 소스 기반 규칙 페이지 연결 절차 |
+| [맞춤형 그림 작성](../skills/visual-primer/references/authored-layout.md) | 버전 2 HTML/SVG·인터랙션 구성, 근거 연결과 검증 기준 |
