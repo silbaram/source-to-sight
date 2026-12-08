@@ -77,7 +77,7 @@ Do not modify source code or configuration.
 
 ## 4. Optional: add a capability walkthrough (`02`)
 
-Click **Copy detail request** on any capability in the map, paste it into the agent chat, and append:
+Open any capability in the map (or check **Filter & compare**), click **Copy detail request**, paste it into the agent chat, and append:
 
 ```text
 Keep the copied request's subject, scope, and output path to generate this capability's behavior explanation.
@@ -108,7 +108,7 @@ and refresh the map, behavior, and rules pages together so links work both ways.
   $code-flow Explain <function name or file path>'s inputs, processing, results, and error handling in English HTML.
   Save under build/source-to-sight/ with internal data under _internal/.
   ```
-- **Standalone concept explainer (`$visual-primer`)** — see [OAuth example](../assets/oauth-visual-primer-example.html)
+- **Standalone concept explainer (`$visual-primer`)** — see [OAuth live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
   ```text
   $visual-primer Explain OAuth to a complete beginner using a picture-first English HTML page at build/source-to-sight/oauth.html.
   ```

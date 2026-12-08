@@ -29,7 +29,7 @@
 
 ### 03 · 조건·결과 그림 (`details/*-rules.html`)
 - 상세 노드의 `조건·결과 그림 열기`로 진입합니다.
-- 핵심 비즈니스 규칙을 앰버(조건)→청록(결과) 카드와 버전 2 맞춤형 인터랙션 그림([OAuth 예시](../assets/oauth-visual-primer-example.html)과 같은 그림 중심 방식)으로 설명합니다.
+- 핵심 비즈니스 규칙을 앰버(조건)→청록(결과) 카드와 버전 2 맞춤형 인터랙션 그림([OAuth 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)과 같은 그림 중심 방식)으로 설명합니다.
 - 상단 돌아가기 링크를 누르면 직전에 읽던 기능과 선택 노드를 그대로 복원합니다.
 
 ---

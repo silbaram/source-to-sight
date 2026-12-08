@@ -78,7 +78,7 @@ Source to Sight 실행 준비만 먼저 확인해줘 (아직 HTML 생성 X).
 
 ## 4. 선택: 특정 기능의 동작 흐름 추가 (`02`)
 
-지도에서 보고 싶은 기능 카드의 **상세 생성 요청 복사** 버튼을 누른 뒤, 에이전트 대화창에 붙여넣고 아래 문장을 덧붙여 보냅니다.
+지도에서 보고 싶은 기능을 열어 **상세 생성 요청 복사** 버튼(또는 **기능 필터·비교** 목록의 버튼)을 누른 뒤, 에이전트 대화창에 붙여넣고 아래 문장을 덧붙여 보냅니다.
 
 ```text
 복사한 요청의 대상·범위·출력 경로를 유지해 이 기능의 동작 설명을 만들어줘.
@@ -109,7 +109,7 @@ $code-flow --explain 방금 연결한 기능의 조건·결과·이유·예외�
   $code-flow <대상 함수명 또는 파일 경로>의 입력, 처리 과정, 결과와 오류 처리를 한국어 HTML로 설명해줘.
   build/source-to-sight/에 저장하고 내부 데이터는 _internal/ 아래에 보관해줘.
   ```
-- **일반 개념 그림 (`$visual-primer`)** — [OAuth 예시](../assets/oauth-visual-primer-example.html)
+- **일반 개념 그림 (`$visual-primer`)** — [OAuth 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
   ```text
   $visual-primer OAuth가 무엇인지 처음 배우는 사람에게 그림 중심의 한국어 HTML로 설명해줘.
   build/source-to-sight/oauth.html에 저장해줘.

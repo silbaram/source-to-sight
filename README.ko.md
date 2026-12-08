@@ -65,7 +65,7 @@ Source to Sight 스킬로 유명 오픈소스 저장소의 실제 코드를 읽�
 ![02 동작과 협력 흐름도 및 인스펙터 화면](assets/preview-02-behavior-flow.png)
 
 ### 03 · 조건·결과 그림과 개념 설명 (`visual-primer`)
-중요한 비즈니스 규칙과 판단 기준을 앰버(조건)→청록(결과) 카드와 맞춤형 인터랙션 그림으로 풀어냅니다. 개념 설명 역시 [OAuth 그림 설명서 예시](assets/oauth-visual-primer-example.html)처럼 주제에 맞는 큰 그림과 인터랙션으로 구성합니다.
+중요한 비즈니스 규칙과 판단 기준을 앰버(조건)→청록(결과) 카드와 맞춤형 인터랙션 그림으로 풀어냅니다. 개념 설명 역시 [OAuth 그림 설명서 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)처럼 주제에 맞는 큰 그림과 인터랙션으로 구성합니다.
 
 ![03 조건과 결과 규칙 그림 화면](assets/preview-03-rules-picture.png)
 
