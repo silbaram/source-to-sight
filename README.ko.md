@@ -86,13 +86,13 @@ skills/code-flow/       소스 기반 동작 설명과 공통 캔버스 렌더�
 skills/visual-primer/   개념·소스 기반 규칙 설명과 맞춤형 그림 템플릿
 skills/codebase-atlas/  프로젝트 지도와 대표 기능 연결
 docs/                   제품 안내, 퀵스타터, 배포 파일 기준
-assets/                 README 미리보기와 OAuth 시각화 예시
-visual-checks/          실제 생성 스냅샷(11개 HTML)과 도형·동작 데모
+assets/                 README 미리보기·GIF, GitHub Pages 데모 허브, OAuth 예시
+visual-checks/          Hono·MCP SDK 한·영 예제(28개), 자체 스냅샷(11개), 도형 데모(KO/EN)
 tests/                  개발용 회귀 테스트 (Python 90개 + 정적 검사 + Playwright 8개 스위트)
 ```
 
 - [문서 목록](docs/README.md) · [배포 파일 기준](docs/distribution.md)
-- [유지보수 문서 시각 검증](visual-checks/README.md) · [프로젝트 지도 스냅샷](visual-checks/source-to-sight-maintainer/project.html) · [도형·동작 데모](visual-checks/operations-demo/operations.html)
+- [시각 검증 안내](visual-checks/README.md) · [프로젝트 지도 라이브 데모](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [도형·동작 라이브 데모](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html)
 
 ## 라이선스
 

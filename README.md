@@ -86,13 +86,13 @@ skills/code-flow/       Source-backed behavior walkthroughs and shared canvas re
 skills/visual-primer/   Concept and source-backed rules explanations
 skills/codebase-atlas/  Project maps and links to representative capabilities
 docs/                   Product guidance, quickstarts, and distribution policy
-assets/                 README previews and browsable OAuth visual-primer example
-visual-checks/          Maintainer snapshot bundle (11 HTML pages) and operations shape demo
+assets/                 README previews/GIFs, GitHub Pages demo hub, and OAuth example
+visual-checks/          Hono & MCP SDK examples (EN/KO), maintainer map, and shape demos
 tests/                  Dev-only QA suite (90 Python tests, static checks, 8 Playwright suites)
 ```
 
 - [Documentation index](docs/README.md) · [Distribution file policy](docs/distribution.md)
-- [Maintainer visual checks](visual-checks/README.md) · [Project map snapshot](visual-checks/source-to-sight-maintainer/project.html) · [Operations shape demo](visual-checks/operations-demo/operations.html)
+- [Visual checks guide](visual-checks/README.md) · [Maintainer map (live, KO)](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [Operations shape demo (live, EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html)
 
 ## License
 
