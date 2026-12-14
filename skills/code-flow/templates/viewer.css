@@ -1121,8 +1121,272 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   border-color:var(--accent);
   color:var(--accent);
 }
+
+.panel-trust{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.panel-trust-badge,
+.panel-trust-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.panel-trust-badge.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.panel-trust-badge.is-inferred,
+.panel-trust-badge.is-uncertain{
+  color:var(--amber);
+  background:var(--badge);
+  border:1px solid var(--warning-line);
+}
+.panel-trust-count{
+  color:var(--muted);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-passed{
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-failed{
+  color:var(--amber);
+  background:var(--warning);
+  border:1px solid var(--warning-line);
+}
+
+.panel .panel-report{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel .panel-report>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.45;
+  padding:2px 0;
+}
+.panel .panel-report>summary::-webkit-details-marker{display:none}
+.panel .panel-report>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .16s ease;
+}
+.panel .panel-report[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.panel .panel-report[open]>summary{
+  color:var(--ink);
+  margin-bottom:8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.panel-report-body{display:flex;flex-direction:column;gap:8px}
+.panel-report-label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+.panel-report-note{
+  width:100%;
+  padding:7px 10px;
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+}
+.panel-report-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.panel-report-copy,
+.panel-report-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  text-decoration:none;
+}
+.panel-report-copy{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.panel-report-copy:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.panel-report-link{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.panel-report-link:hover{
+  border-color:var(--accent);
+  background:var(--hover);
+}
+
+.trust-summary{
+  margin-top:12px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper);
+}
+.trust-summary.is-attention{
+  border-color:var(--warning-line);
+  border-left:3px solid var(--amber);
+  background:var(--warning);
+}
+.trust-summary-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.trust-summary-label{
+  font-size:11px;
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.trust-summary-metrics{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trust-metric{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.trust-metric.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.trust-metric.is-warn{
+  color:var(--amber);
+  background:var(--badge);
+  border-color:var(--warning-line);
+}
+.trust-summary-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-left:auto;
+}
+.trust-report-copy,
+.trust-report-template{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-decoration:none;
+}
+.trust-report-copy{color:var(--ink)}
+.trust-report-copy:hover{border-color:var(--accent);color:var(--accent)}
+.trust-report-template{color:var(--accent)}
+.trust-report-template:hover{border-color:var(--accent);background:var(--hover)}
+.trust-summary-callout{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--warning-line);
+}
+.trust-callout-title{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--amber);
+  line-height:1.5;
+}
+.trust-callout-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin-top:8px;
+}
+.trust-callout-group strong{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.trust-callout-group ul{
+  margin:0;
+  padding-left:16px;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-callout-group li+li{margin-top:3px}
+.trust-callout-fallback{
+  margin:0;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-summary-jump{
+  margin-top:9px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--warning-line);
+}
+.trust-summary-jump:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:900px){
-  .node-location-actions button{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .node-location-actions button,
+  .panel-report-copy,
+  .panel-report-link,
+  .trust-report-copy,
+  .trust-report-template,
+  .trust-summary-jump{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .trust-summary-actions{margin-left:0}
 }
 
 .panel .capability-button,

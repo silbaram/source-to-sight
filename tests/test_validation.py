@@ -165,6 +165,101 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaises(validation.InvalidSchema):
             validation.check_schema({"$ref": "#/$defs/value", "type": "string", "$defs": {"value": {}}})
 
+    def test_zero_evidence_claims_cannot_be_confirmed(self):
+        evidence = {
+            "ev-pass": {"locationStatus": "passed"},
+            "ev-fail": {"locationStatus": "failed"},
+        }
+        base = {"confidence": "exact", "supportStatus": "supported", "evidenceIds": ["ev-pass"]}
+        self.assertTrue(s2s.confirmed(base, evidence))
+        for mutator in (
+            lambda item: item.update(evidenceIds=[]),
+            lambda item: item.pop("evidenceIds"),
+            lambda item: item.update(contextOnly=True),
+            lambda item: item.update(confidence="inferred"),
+            lambda item: item.update(supportStatus="uncertain"),
+            lambda item: item.update(evidenceIds=["ev-pass", "ev-fail"]),
+        ):
+            candidate = deepcopy(base)
+            mutator(candidate)
+            self.assertFalse(s2s.confirmed(candidate, evidence))
+
+        for stage, builder in (("internal", graph), ("render", render_graph)):
+            for path_keys, clear in (
+                (["nodes", 0, "evidenceIds"], lambda d: d["nodes"][0].__setitem__("evidenceIds", [])),
+                (["edges", 0, "evidenceIds"], lambda d: d["edges"][0].__setitem__("evidenceIds", [])),
+                (["rules", 0, "evidenceIds"], lambda d: d["rules"][0].__setitem__("evidenceIds", [])),
+                (["regions", 0, "evidenceIds"], lambda d: d["regions"][0].__setitem__("evidenceIds", [])),
+                (["nodes", 0, "actions", 0, "evidenceIds"], lambda d: d["nodes"][0]["actions"][0].__setitem__("evidenceIds", [])),
+            ):
+                data = builder()
+                clear(data)
+                self.assert_invalid(data, path_keys, stage)
+
+        for field_update in (
+            {"confidence": "inferred"},
+            {"supportStatus": "uncertain"},
+        ):
+            data = render_graph()
+            data["nodes"][0].update(field_update)
+            data["nodes"][0]["displayStatus"] = "confirmed"
+            with self.assertRaisesRegex(s2s.InvalidGraph, "display status"):
+                s2s.validate(data, "render")
+
+        data = render_graph()
+        data["evidence"][0]["locationStatus"] = "failed"
+        data["nodes"][0]["displayStatus"] = "confirmed"
+        with self.assertRaisesRegex(s2s.InvalidGraph, "display status"):
+            s2s.validate(data, "render")
+
+    def test_trust_counts_and_page_issue_report_stay_accurate_and_source_free(self):
+        data = render_graph()
+        # Start from a clean 1-node, 0-edge/rule/region graph to verify exact bucket totals.
+        data["edges"] = []
+        data["scenarios"] = []
+        data["stateTransitions"] = []
+        data["rules"] = []
+        data["regions"] = []
+        data["subjects"] = []
+        data["nodes"][0]["actions"] = []
+        inferred = deepcopy(data["nodes"][0])
+        inferred.update({"id": "node-inferred", "confidence": "inferred", "displayStatus": "uncertain"})
+        uncertain = deepcopy(data["nodes"][0])
+        uncertain.update({"id": "node-uncertain", "supportStatus": "uncertain", "displayStatus": "uncertain"})
+        failed_ev = deepcopy(data["evidence"][0])
+        failed_ev.update({"id": "ev-failed", "locationStatus": "failed"})
+        data["evidence"].append(failed_ev)
+        unverified = deepcopy(data["nodes"][0])
+        unverified.update({"id": "node-unverified", "evidenceIds": ["ev-failed"], "displayStatus": "unverified"})
+        context = {
+            "id": "node-context", "kind": "actor", "label": "Caller", "roleLabel": "Context",
+            "summary": "External caller.", "importance": "core", "contextOnly": True,
+            "displayStatus": "context", "actions": [],
+        }
+        data["nodes"].extend([inferred, uncertain, unverified, context])
+        data["analysis"]["status"] = "partial"
+        data["analysis"]["unresolved"] = ["Open question A", "Open question A", "Open question B"]
+        s2s.validate(data, "render")
+
+        counts = s2s.trust_counts(data)
+        self.assertEqual(counts, {
+            "total": 4, "confirmed": 1, "inferred": 1, "uncertain": 2,
+            "unverified": 1, "unresolved": 2, "warnings": len(data["warnings"]),
+        })
+        self.assertEqual(counts["confirmed"] + counts["inferred"] + counts["uncertain"], counts["total"])
+
+        for lang, marker in (("ko", "대상 키"), ("en", "Subject key")):
+            localized = deepcopy(data)
+            localized["language"] = localized["regeneration"]["language"] = lang
+            report = s2s.page_issue_report(localized)
+            self.assertIn(marker, report)
+            self.assertIn(localized["subject"]["id"], report)
+            self.assertIn(localized["subject"]["title"], report)
+            self.assertIn(localized["snapshot"]["repository"], report)
+            self.assertIn("partial", report)
+            self.assertNotIn("anchorText", report)
+            self.assertNotIn("def check", report)
+
 
 class InstalledSkillTests(unittest.TestCase):
     def test_three_clis_without_site_packages(self):

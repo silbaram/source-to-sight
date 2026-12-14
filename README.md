@@ -60,7 +60,7 @@ Opens on a focused **Overview** screen showing the project's purpose, a symmetri
 ![01 Project map overview screen](assets/preview-01-project-map-en.png)
 
 ### 02 · Behavior & Collaboration (`code-flow`)
-Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** with an immediate **source location bar (`file · symbol · Lstart–Lend`, path & symbol copy)**, `Input → Process → Output` cards, and rules. Toggle `Hide links` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
+Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Each page opens with a top **Analysis trust summary** (confirmed/inferred/uncertain counts, unresolved questions, warnings, and offline issue-report copy) that stays uncollapsed on `partial`/`insufficient` pages. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** with a top **trust & evidence bundle**, immediate **source location bar (`file · symbol · Lstart–Lend`, path & symbol copy)**, `Input → Process → Output` cards, rules, and an offline issue-report composer. Toggle `Hide links` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
 
 ![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow-en.png)
 
@@ -88,7 +88,7 @@ skills/codebase-atlas/  Project maps and links to representative capabilities
 docs/                   Product guidance, quickstarts, and distribution policy
 assets/                 README previews/GIFs, GitHub Pages demo hub, and OAuth example
 visual-checks/          Hono & MCP SDK examples (EN/KO), maintainer map, and shape demos
-tests/                  Dev-only QA suite (91 Python tests, static checks, 8 Playwright suites)
+tests/                  Dev-only QA suite (93 Python tests, static checks, 8 Playwright suites)
 ```
 
 - [Documentation index](docs/README.md) · [Distribution file policy](docs/distribution.md)

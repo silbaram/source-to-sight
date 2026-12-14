@@ -386,12 +386,68 @@ def render_rules(data, layout, s2s, original=None):
             scope_seen.update(values)
             scope += '<div><h3>' + title + '</h3><ul>' + ''.join('<li>' + escaped(v) + '</li>' for v in values) + '</ul></div>'
     snapshot = data["snapshot"]
-    status = {"complete": t("지정 범위 확인", "Scoped analysis"), "partial": t("일부 미확인", "Partial analysis"), "insufficient": t("근거 부족", "Insufficient evidence")}[data["analysis"]["status"]]
+    analysis_status = data["analysis"]["status"]
+    status = {"complete": t("지정 범위 확인", "Scoped analysis"), "partial": t("일부 미확인", "Partial analysis"), "insufficient": t("근거 부족", "Insufficient evidence")}[analysis_status]
+    counts = s2s.trust_counts(data)
+    attention = analysis_status != "complete"
+    trust_metrics = [
+        ("confirmed", t("확정 ", "Confirmed ") + str(counts["confirmed"]), " is-confirmed" if counts["confirmed"] else ""),
+        ("inferred", t("추정 ", "Inferred ") + str(counts["inferred"]), " is-warn" if counts["inferred"] else ""),
+        ("uncertain", t("불확실 ", "Uncertain ") + str(counts["uncertain"]), " is-warn" if counts["uncertain"] else ""),
+        ("unresolved", t("미해소 질문 ", "Unresolved ") + str(counts["unresolved"]), " is-warn" if counts["unresolved"] else ""),
+        ("warnings", t("경고 ", "Warnings ") + str(counts["warnings"]), " is-warn" if counts["warnings"] else ""),
+    ]
+    trust_html = (
+        '<section class="trust-summary' + (' is-attention' if attention else '') + '" '
+        'data-analysis-status="' + escaped(analysis_status) + '" '
+        'aria-label="' + t("분석 신뢰도 요약", "Analysis trust summary") + '">'
+        '<div class="trust-summary-bar">'
+        '<span class="trust-summary-label">' + t("분석 신뢰도", "Analysis trust") + '</span>'
+        '<div class="trust-summary-metrics">'
+        + ''.join(f'<span class="trust-metric{cls}" data-metric="{key}">{label}</span>' for key, label, cls in trust_metrics)
+        + '</div><div class="trust-summary-actions">'
+        '<button type="button" class="trust-report-copy" data-report="' + escaped(s2s.page_issue_report(data)) + '">'
+        + t("신고 내용 복사", "Copy issue report") + '</button>'
+        '<a class="trust-report-template" href="' + escaped(s2s.ISSUE_TEMPLATE_URL) + '" target="_blank" rel="noopener noreferrer">'
+        + t("이슈 템플릿 ↗", "Issue template ↗") + '</a></div></div>'
+    )
+    if attention:
+        callout_note = (
+            t("부분 분석 안내 · 아래 미해소 항목과 경고를 함께 확인해 주세요.",
+              "Partial analysis · review these open questions and warnings alongside the explanation.")
+            if analysis_status == "partial" else
+            t("근거 부족 안내 · 확인된 근거가 부족해 설명을 완료하지 못했습니다.",
+              "Insufficient evidence · not enough verified evidence to complete this explanation.")
+        )
+        unresolved_items = list(dict.fromkeys(data["analysis"].get("unresolved") or []))
+        warning_items = [w["message"] for w in data.get("warnings") or []]
+        callout_lists = ""
+        if unresolved_items:
+            shown = unresolved_items[:3]
+            extra = f'<li>{t(f"외 {len(unresolved_items) - 3}건", f"+{len(unresolved_items) - 3} more")}</li>' if len(unresolved_items) > 3 else ""
+            callout_lists += (
+                '<div class="trust-callout-group"><strong>' + t("미해소 질문", "Unresolved questions") + '</strong><ul>'
+                + ''.join('<li>' + escaped(item) + '</li>' for item in shown) + extra + '</ul></div>'
+            )
+        if warning_items:
+            shown = warning_items[:3]
+            extra = f'<li>{t(f"외 {len(warning_items) - 3}건", f"+{len(warning_items) - 3} more")}</li>' if len(warning_items) > 3 else ""
+            callout_lists += (
+                '<div class="trust-callout-group"><strong>' + t("경고", "Warnings") + '</strong><ul>'
+                + ''.join('<li>' + escaped(item) + '</li>' for item in shown) + extra + '</ul></div>'
+            )
+        if not callout_lists:
+            callout_lists = '<p class="trust-callout-fallback">' + t(
+                "일부 항목이 추정이거나 근거 위치가 확인되지 않아 부분 분석 상태입니다.",
+                "Some recorded items are inferred or have unverified locations; review highlighted items carefully."
+            ) + '</p>'
+        trust_html += '<div class="trust-summary-callout"><p class="trust-callout-title">' + callout_note + '</p><div class="trust-callout-grid">' + callout_lists + '</div></div>'
+    trust_html += '</section>'
     provenance = data["provenance"]["description"] + ('' if data["provenance"]["humanReviewed"] else t(" · 사람 검토 전", " · Pending human review"))
-    main = '<section class="primer-intro"><p class="eyebrow">03 / ' + t("규칙과 이유", "RULES & REASONS") + ' <span class="pill">' + status + '</span></p>'
+    main = '<section class="primer-intro"><p class="eyebrow">03 / ' + t("규칙과 이유", "RULES & REASONS") + ' <span class="pill' + (' uncertain' if attention else '') + '">' + status + '</span></p>'
     stages = ([t("프로젝트", "Project"), t("기능", "Capability")] if data["links"].get("atlas", {}).get("generated") else []) + [t("처리 과정", "Process"), t("조건·결과 그림", "Condition & result pictures")]
     journey = '<ol class="reading-path" aria-label="' + t("설명 탐색 단계", "Explanation reading stages") + '">' + ''.join('<li' + (' aria-current="step"' if i == len(stages) - 1 else '') + '>' + label + '</li>' for i, label in enumerate(stages)) + '</ol>'
-    main += '<h1>' + escaped(data["summary"]["title"]) + '</h1><p class="primer-purpose">' + escaped(data["summary"]["purpose"]) + '</p>' + journey + '<details class="review-details"><summary>' + t("분석 기준과 확인 범위", "Analysis source and review scope") + '</summary><p class="provenance">' + escaped(provenance) + '</p></details><nav class="links" aria-label="' + t("관련 설명", "Related explanations") + '">' + ''.join(links) + '</nav></section>'
+    main += '<h1>' + escaped(data["summary"]["title"]) + '</h1><p class="primer-purpose">' + escaped(data["summary"]["purpose"]) + '</p>' + journey + trust_html + '<details class="review-details"><summary>' + t("분석 기준과 확인 범위", "Analysis source and review scope") + '</summary><p class="provenance">' + escaped(provenance) + '</p></details><nav class="links" aria-label="' + t("관련 설명", "Related explanations") + '">' + ''.join(links) + '</nav></section>'
     if not authored or len(layout["sections"]) > 1:
         main += '<nav class="primer-contents" aria-label="' + t("설명 목차", "Explanation contents") + '">' + ''.join(contents) + '</nav>'
     main += ''.join(figures)

@@ -78,21 +78,26 @@
     select(0);
   }
   let noticeTimer;
-  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',async()=>{
-    const command=button.dataset.command;
-    if(!command?.trim())return;
+  async function copyText(button, text, fallbackMessage) {
+    if(!text?.trim())return;
     let message=t('복사했습니다.','Copied.');
-    try{await navigator.clipboard.writeText(command);}
+    try{await navigator.clipboard.writeText(text);}
     catch{
-      const field=document.createElement('textarea');field.value=command;button.after(field);field.select();
+      const field=document.createElement('textarea');field.value=text;button.after(field);field.select();
       let copied=false;
-      try{copied=document.execCommand('copy');}catch{/* Keep the command available for manual copying. */}
+      try{copied=document.execCommand('copy');}catch{/* Keep text available for manual copying. */}
       if(copied)field.remove();
-      else message=t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.');
+      else message=fallbackMessage;
     }
     const notice=document.getElementById('announcement');notice.textContent=message;notice.classList.add('visible');
     clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3000);
-  });
+  }
+  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.command,t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.')
+  ));
+  for(const button of document.querySelectorAll('#explanation > .primer-intro .trust-report-copy[data-report]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.report,t('표시된 신고 내용을 선택해 복사해 주세요.','Select and copy the displayed issue report.')
+  ));
   document.getElementById('offline-note').textContent=t('오프라인 설명서 · 조건을 비교하고 근거를 확인할 수 있습니다.','Offline explanation · compare conditions and inspect their evidence.');
   document.documentElement.dataset.ready='true';
 })();

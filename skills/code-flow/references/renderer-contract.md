@@ -52,10 +52,12 @@ The contract supports Korean and English viewer controls. Labels and explanation
 
 The author must re-read the relevant code and supply an honest semantic review using `supportStatus` and `verificationNote`. The script checks locations, hashes, schemas, and references; it cannot decide whether arbitrary prose accurately describes a program.
 
-- `exact/resolved` plus a supported claim and verified locations receives `confirmed`.
+- `exact/resolved` plus a supported claim and verified locations receives `confirmed`. Non-context claims without evidence cannot be marked `confirmed` (`confirmed()` requires non-empty `evidenceIds` as well as schema `minItems: 1`).
 - Location failure receives `unverified`; it never becomes `resolved` merely by failing.
 - Inferred or semantically uncertain claims remain visibly uncertain.
 - Unsupported claims are omitted. A broken scenario is omitted as a whole rather than silently skipping a step.
+- Every rendered page exposes a top-level **Analysis trust summary** counting recorded non-context claims by trust tier (`Confirmed` / `Inferred` / `Uncertain`), deduplicated unresolved questions, and warnings. On `partial` and `insufficient` pages, open questions and warnings surface directly inside the non-collapsed trust callout rather than hiding solely in collapsed panels. Selecting a non-context item in the inspector shows its trust badge, evidence count, and location-check status together at the top of the panel (context-only nodes omit verification claims).
+- Offline issue reporting is provided via **Copy issue report** (both in the page trust summary and inside the inspector with an optional one-line note) plus a standard link to the repository's issue template. Copying builds safe Markdown from subject key, snapshot metadata, analysis status, selected item ID/label, and verified locations (withholding unverified symbols and never embedding source bodies or anchors), with no network transmission.
 - Numerical rules require confirmed evidence. A digit check covers `plainText`, `condition`, `outcome`, optional `rationale` and `exceptions`, and also catches an incorrectly unset `numeric` flag. The author must still identify written-out quantities, units, and configuration overrides. Reasons and exceptions share the rule's evidence and review status; they are not independent unchecked captions.
 - Automatic code-exposure checks are an additional guard, not a universal classifier of code versus prose. The author must inspect the full HTML and render JSON, including hidden data and all expandable UI states, for excerpts, raw implementation expressions and original source prompts.
 

@@ -167,6 +167,255 @@
     button.addEventListener('click', () => copy(link.command));
     return button;
   }
+  const ISSUE_TEMPLATE_URL = 'https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md';
+  function itemTrustKind(item) {
+    if (!item || item.contextOnly || item.displayStatus === 'context') return 'context';
+    if (item.displayStatus === 'confirmed') return 'confirmed';
+    if (item.displayStatus === 'uncertain' && item.confidence === 'inferred') return 'inferred';
+    return 'uncertain';
+  }
+  function collectPageClaims() {
+    const items = [];
+    for (const node of data.nodes) {
+      if (!node.contextOnly && node.displayStatus !== 'context') items.push(node);
+      for (const action of (node.actions || [])) items.push(action);
+    }
+    for (const edge of data.edges) items.push(edge);
+    for (const state of data.stateTransitions) items.push(state);
+    for (const rule of data.rules) items.push(rule);
+    for (const region of data.regions) items.push(region);
+    for (const scenario of data.scenarios) {
+      for (const step of scenario.steps) items.push(step);
+    }
+    for (const subject of data.subjects) {
+      if (subject.scope) items.push(subject);
+    }
+    for (const entry of (data.structureEntries || [])) items.push(entry);
+    return items;
+  }
+  function summarizePageTrust() {
+    let confirmed = 0, inferred = 0, uncertain = 0, unverified = 0;
+    for (const item of collectPageClaims()) {
+      const kind = itemTrustKind(item);
+      if (kind === 'confirmed') confirmed++;
+      else if (kind === 'inferred') inferred++;
+      else if (kind === 'uncertain') {
+        uncertain++;
+        if (item.displayStatus === 'unverified') unverified++;
+      }
+    }
+    const unresolved = [...new Set(data.analysis.unresolved || [])];
+    return {
+      total: confirmed + inferred + uncertain,
+      confirmed, inferred, uncertain, unverified,
+      unresolved: unresolved.length,
+      unresolvedItems: unresolved,
+      warnings: data.warnings.length
+    };
+  }
+  function itemKindLabel(item) {
+    if (!item) return '';
+    if (nodeMap.has(item.id)) return t('노드', 'Node');
+    if (edgeMap.has(item.id)) return t('관계', 'Edge');
+    if (regionMap.has(item.id)) return t('구역', 'Region');
+    if (subjectMap.has(item.id)) return t('기능', 'Capability');
+    if (data.rules.some(r => r.id === item.id)) return t('규칙', 'Rule');
+    if (data.stateTransitions.some(s => s.id === item.id)) return t('상태 변화', 'State transition');
+    return t('항목', 'Item');
+  }
+  function buildIssueReport(item, rawNote) {
+    const counts = summarizePageTrust();
+    const note = String(rawNote || '').replace(/\s+/g, ' ').trim();
+    const snap = data.snapshot;
+    const commit = snap.commit ? snap.commit.slice(0, 12) : t('알 수 없음', 'unknown');
+    const branch = snap.branch ? ' · ' + snap.branch : '';
+    const dirty = snap.workingTreeClean === false ? t(' (미커밋 변경 있음)', ' (uncommitted changes)') : '';
+    const lines = [
+      t('### Source to Sight 설명 오류 신고', '### Source to Sight explanation issue report'),
+      t('- **대상 키**: ', '- **Subject key**: ') + data.subject.id + ' (' + data.subject.title + ' · ' + data.layer + ')',
+      t('- **스냅샷**: ', '- **Snapshot**: ') + snap.repository + ' · ' + commit + branch + dirty + ' · ' + snap.generatedAt,
+      t('- **분석 상태**: ', '- **Analysis status**: ') + data.analysis.status +
+        ' (' + t('확정 ', 'confirmed ') + counts.confirmed + ', ' + t('추정 ', 'inferred ') + counts.inferred +
+        ', ' + t('불확실 ', 'uncertain ') + counts.uncertain + ', ' + t('미해소 ', 'unresolved ') + counts.unresolved +
+        ', ' + t('경고 ', 'warnings ') + counts.warnings + ')'
+    ];
+    if (item) {
+      const label = item.label || item.plainText || item.caption || item.id;
+      const trust = itemTrustKind(item);
+      lines.push(t('- **선택 항목**: ', '- **Selected item**: ') + '[' + itemKindLabel(item) + '] ' + item.id + ' · ' + label + ' (' + trust + ')');
+      const evs = (item.evidenceIds || []).map(id => evidenceMap.get(id)).filter(Boolean);
+      if (evs.length) {
+        lines.push(t('- **근거 위치**:', '- **Evidence locations**:'));
+        for (const e of evs) {
+          lines.push('  - ' + locationCopyText(e, evidenceSymbol(e)) + ' [' + e.kind + ' · ' + e.locationStatus + ']');
+        }
+      } else {
+        lines.push(t('- **근거 위치**: 없음 (문맥 전용)', '- **Evidence locations**: none (context only)'));
+      }
+    }
+    lines.push(t('- **한 줄 메모**: ', '- **One-line note**: ') +
+      (note || t('(발견한 오류나 수정 제안을 한 줄로 적어 주세요)', '(Add a one-line note describing what looks inaccurate)')));
+    return lines.join('\n');
+  }
+  function renderItemTrust(parent, item) {
+    const trust = itemTrustKind(item);
+    if (trust === 'context') return;
+    const evs = (item.evidenceIds || []).map(id => evidenceMap.get(id)).filter(Boolean);
+    const passed = evs.filter(e => e.locationStatus === 'passed').length;
+    const failed = evs.length - passed;
+    const locStatus = evs.length > 0 && failed === 0 ? 'passed' : 'failed';
+    const trustLabel = {
+      confirmed: t('확정', 'Confirmed'),
+      inferred: t('추정', 'Inferred'),
+      uncertain: t('불확실', 'Uncertain')
+    }[trust];
+    const bar = element('div', undefined, 'panel-trust');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', t('신뢰도와 근거 요약', 'Trust and evidence summary'));
+    bar.dataset.trust = trust;
+    bar.dataset.evidenceCount = String(evs.length);
+    bar.dataset.locationStatus = locStatus;
+    bar.append(
+      element('span', trustLabel, 'panel-trust-badge is-' + trust),
+      element('span', t('근거 ' + evs.length + '건', evs.length + ' evidence'), 'panel-trust-chip panel-trust-count'),
+      element('span',
+        !evs.length ? t('⚠ 근거 없음', '⚠ No evidence') :
+        failed === 0 ? t('✓ 위치 검증 ' + passed + '/' + evs.length + ' 통과', '✓ ' + passed + '/' + evs.length + ' locations verified') :
+          t('⚠ 위치 미확인 ' + failed + '건 (' + passed + '/' + evs.length + ' 통과)', '⚠ ' + failed + ' unverified (' + passed + '/' + evs.length + ' passed)'),
+        'panel-trust-chip panel-trust-location is-' + locStatus)
+    );
+    parent.append(bar);
+  }
+  function renderReportBox(parent, item) {
+    const box = element('details', undefined, 'panel-report');
+    const summary = element('summary', undefined, 'panel-report-summary');
+    summary.append(element('span', t('잘못된 설명 신고', 'Report explanation issue')));
+    const body = element('div', undefined, 'panel-report-body');
+    const label = element('label', undefined, 'panel-report-label');
+    label.append(element('span', t('한 줄 메모 (선택)', 'One-line note (optional)')));
+    const input = element('input', undefined, 'panel-report-note');
+    input.type = 'text';
+    input.maxLength = 200;
+    input.autocomplete = 'off';
+    input.placeholder = t('예: 실제 코드에서는 캐시를 먼저 확인합니다', 'e.g., The code checks cache before calling the service');
+    label.append(input);
+    const actions = element('div', undefined, 'panel-report-actions');
+    const copyBtn = element('button', t('신고 내용 복사', 'Copy report'), 'panel-report-copy');
+    copyBtn.type = 'button';
+    const triggerCopy = () => copy(buildIssueReport(item, input.value));
+    copyBtn.addEventListener('click', triggerCopy);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        triggerCopy();
+      }
+    });
+    const link = element('a', t('이슈 템플릿 열기 ↗', 'Open issue template ↗'), 'panel-report-link');
+    link.href = ISSUE_TEMPLATE_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    actions.append(copyBtn, link);
+    body.append(label, actions, element('p',
+      t('오프라인 문서이므로 자동 전송하지 않습니다. 복사한 내용을 저장소 이슈에 붙여 넣어 주세요.',
+        'Offline page — nothing is sent automatically. Copy and paste the report into an issue.'),
+      'panel-note'));
+    box.append(summary, body);
+    box.addEventListener('toggle', () => {
+      if (box.open) box.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
+    parent.append(box);
+  }
+  function renderTrustSummary() {
+    const box = $('trust-summary');
+    const counts = summarizePageTrust();
+    const attention = data.analysis.status !== 'complete';
+    box.replaceChildren();
+    box.hidden = false;
+    box.classList.toggle('is-attention', attention);
+    box.dataset.analysisStatus = data.analysis.status;
+    box.setAttribute('aria-label', t('분석 신뢰도 요약', 'Analysis trust summary'));
+    const bar = element('div', undefined, 'trust-summary-bar');
+    bar.append(element('span', t('분석 신뢰도', 'Analysis trust'), 'trust-summary-label'));
+    const metrics = element('div', undefined, 'trust-summary-metrics');
+    for (const [key, text, cls] of [
+      ['confirmed', t('확정 ', 'Confirmed ') + counts.confirmed, counts.confirmed ? ' is-confirmed' : ''],
+      ['inferred', t('추정 ', 'Inferred ') + counts.inferred, counts.inferred ? ' is-warn' : ''],
+      ['uncertain', t('불확실 ', 'Uncertain ') + counts.uncertain, counts.uncertain ? ' is-warn' : ''],
+      ['unresolved', t('미해소 질문 ', 'Unresolved ') + counts.unresolved, counts.unresolved ? ' is-warn' : ''],
+      ['warnings', t('경고 ', 'Warnings ') + counts.warnings, counts.warnings ? ' is-warn' : '']
+    ]) {
+      const chip = element('span', text, 'trust-metric' + cls);
+      chip.dataset.metric = key;
+      metrics.append(chip);
+    }
+    const actions = element('div', undefined, 'trust-summary-actions');
+    const reportBtn = element('button', t('신고 내용 복사', 'Copy issue report'), 'trust-report-copy');
+    reportBtn.type = 'button';
+    reportBtn.addEventListener('click', () => copy(buildIssueReport(selected ? itemMap.get(selected) : null, '')));
+    const templateLink = element('a', t('이슈 템플릿 ↗', 'Issue template ↗'), 'trust-report-template');
+    templateLink.href = ISSUE_TEMPLATE_URL;
+    templateLink.target = '_blank';
+    templateLink.rel = 'noopener noreferrer';
+    actions.append(reportBtn, templateLink);
+    bar.append(metrics, actions);
+    box.append(bar);
+    if (attention) {
+      const callout = element('div', undefined, 'trust-summary-callout');
+      callout.append(element('p',
+        data.analysis.status === 'partial'
+          ? t('부분 분석 안내 · 아래 미해소 항목과 경고를 함께 확인해 주세요.',
+              'Partial analysis · review these open questions and warnings alongside the diagram.')
+          : t('근거 부족 안내 · 확인된 근거가 부족해 설명을 완료하지 못했습니다.',
+              'Insufficient evidence · not enough verified evidence to complete this explanation.'),
+        'trust-callout-title'));
+      const grid = element('div', undefined, 'trust-callout-grid');
+      if (counts.unresolvedItems.length) {
+        const group = element('div', undefined, 'trust-callout-group');
+        group.append(element('strong', t('미해소 질문', 'Unresolved questions')));
+        const ul = element('ul');
+        for (const item of counts.unresolvedItems.slice(0, 3)) ul.append(element('li', item));
+        if (counts.unresolvedItems.length > 3) {
+          ul.append(element('li', t('외 ' + (counts.unresolvedItems.length - 3) + '건', '+' + (counts.unresolvedItems.length - 3) + ' more')));
+        }
+        group.append(ul);
+        grid.append(group);
+      }
+      if (data.warnings.length) {
+        const group = element('div', undefined, 'trust-callout-group');
+        group.append(element('strong', t('경고', 'Warnings')));
+        const ul = element('ul');
+        for (const w of data.warnings.slice(0, 3)) ul.append(element('li', w.message));
+        if (data.warnings.length > 3) {
+          ul.append(element('li', t('외 ' + (data.warnings.length - 3) + '건', '+' + (data.warnings.length - 3) + ' more')));
+        }
+        group.append(ul);
+        grid.append(group);
+      }
+      if (!grid.childElementCount) {
+        grid.append(element('p',
+          t('일부 항목이 추정이거나 근거 위치가 확인되지 않아 부분 분석 상태입니다.',
+            'Some recorded items are inferred or have unverified locations; review highlighted items carefully.'),
+          'trust-callout-fallback'));
+      }
+      callout.append(grid);
+      if (data.analysis.status !== 'insufficient' && (counts.unresolvedItems.length > 3 || data.warnings.length > 0)) {
+        const jump = element('button', t('전체 경고·범위 보기 ▸', 'View full warnings & scope ▸'), 'trust-summary-jump');
+        jump.type = 'button';
+        jump.addEventListener('click', () => {
+          if (isAtlas && view === 'overview' && !$('atlas-entry').hidden) {
+            if (pagedEntry()) openEntrySection('gaps');
+            else focusEntry($('entry-gaps-title'));
+            return;
+          }
+          const target = data.warnings.length ? $('warnings') : $('scope-title').parentElement;
+          target.open = true;
+          target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        });
+        callout.append(jump);
+      }
+      box.append(callout);
+    }
+  }
   function primaryNodeEvidence(node) {
     if (!node || node.contextOnly) return null;
     const evs = (node.evidenceIds || []).map(id => evidenceMap.get(id)).filter(Boolean);
@@ -279,6 +528,7 @@
     const title = element('h2', item.label || item.plainText || item.caption);
     title.id = 'panel-title';
     body.append(title);
+    renderItemTrust(body, item);
     if(edgeMap.has(item.id)) {
       const relation=edgePresentation(item);
       const fromNode=nodeMap.get(item.from),toNode=nodeMap.get(item.to);
@@ -421,6 +671,7 @@
     }
     evidenceSection(reference, item.evidenceIds || []);
     body.append(reference);
+    renderReportBox(body, item);
     for (const sourceId of item.sourceIds || []) {
       const source = data.sources.find(s => s.id === sourceId);
       const a = element('a', source.title + ' · ' + source.version, 'panel-source-link');
@@ -3264,6 +3515,7 @@
       warnings.append(li);
     }
     $('warning-list').append(warnings);
+    renderTrustSummary();
     $('diagram-title').textContent=t('데이터가 흐르고, 판단이 일어나는 곳','Where data moves and decisions happen');
     $('diagram-hint').hidden=!!data.scenarios.length;
     $('diagram-hint').textContent=data.scenarios.length?'':

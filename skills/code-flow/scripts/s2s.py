@@ -66,11 +66,66 @@ def relative_path(value):
             and not any(ord(c) < 32 for c in decoded))
 
 
+ISSUE_TEMPLATE_URL = "https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md"
+
+
 def confirmed(item, evidence):
+    ids = item.get("evidenceIds") or []
     return (not item.get("contextOnly")
+            and bool(ids)
             and item["confidence"] in ("exact", "resolved")
             and item["supportStatus"] == "supported"
-            and all(evidence[x]["locationStatus"] == "passed" for x in item["evidenceIds"]))
+            and all(evidence[x]["locationStatus"] == "passed" for x in ids))
+
+
+def trust_counts(data):
+    """Count recorded non-context claims by trust tier, plus unresolved items and warnings."""
+    confirmed_count = inferred_count = uncertain_count = unverified_count = 0
+    for item in claims(data):
+        if item.get("contextOnly") or item.get("displayStatus") == "context":
+            continue
+        status = item.get("displayStatus")
+        if status == "confirmed":
+            confirmed_count += 1
+        elif status == "uncertain" and item.get("confidence") == "inferred":
+            inferred_count += 1
+        else:
+            uncertain_count += 1
+            if status == "unverified":
+                unverified_count += 1
+    unresolved = list(dict.fromkeys(data["analysis"].get("unresolved") or []))
+    return {
+        "total": confirmed_count + inferred_count + uncertain_count,
+        "confirmed": confirmed_count,
+        "inferred": inferred_count,
+        "uncertain": uncertain_count,
+        "unverified": unverified_count,
+        "unresolved": len(unresolved),
+        "warnings": len(data.get("warnings") or []),
+    }
+
+
+def page_issue_report(data):
+    """Build a safe, source-free Markdown issue report template from render metadata."""
+    ko = data["language"].lower().startswith("ko")
+    t = lambda kr, en: kr if ko else en
+    counts = trust_counts(data)
+    snap = data["snapshot"]
+    commit = (snap.get("commit") or "")[:12] or t("알 수 없음", "unknown")
+    branch = f" · {snap['branch']}" if snap.get("branch") else ""
+    dirty = t(" (미커밋 변경 있음)", " (uncommitted changes)") if snap.get("workingTreeClean") is False else ""
+    return "\n".join([
+        t("### Source to Sight 설명 오류 신고", "### Source to Sight explanation issue report"),
+        t("- **대상 키**: ", "- **Subject key**: ") + f"{data['subject']['id']} ({data['subject']['title']} · {data['layer']})",
+        t("- **스냅샷**: ", "- **Snapshot**: ") + f"{snap['repository']} · {commit}{branch}{dirty} · {snap['generatedAt']}",
+        t("- **분석 상태**: ", "- **Analysis status**: ") + data["analysis"]["status"] + (
+            f" ({t('확정 ', 'confirmed ')}{counts['confirmed']}, {t('추정 ', 'inferred ')}{counts['inferred']}, "
+            f"{t('불확실 ', 'uncertain ')}{counts['uncertain']}, {t('미해소 ', 'unresolved ')}{counts['unresolved']}, "
+            f"{t('경고 ', 'warnings ')}{counts['warnings']})"
+        ),
+        t("- **한 줄 메모**: (발견한 오류나 수정 제안을 한 줄로 적어 주세요)",
+          "- **One-line note**: (Add a one-line note describing what looks inaccurate)"),
+    ])
 
 
 def numerical_rule(rule):

@@ -396,6 +396,70 @@ def main():
         assert ev_by_id["ev-code-passed"]["locationStatus"] == "passed"
         assert ev_by_id["ev-code-failed"]["locationStatus"] == "failed"
         (folder / "behavior-no-symbol.html").write_text(s2s.render(no_symbol_prepared), encoding="utf-8")
+
+        trust_behavior = deepcopy(behavior)
+        trust_behavior["analysis"].update({
+            "status": "partial",
+            "unresolved": [t("배송 연동 예외 조건을 아직 확인하지 않았습니다.", "Shipping integration edge cases are not checked yet.")],
+        })
+        trust_behavior["warnings"].append({
+            "id": "warn-partial-check", "kind": "coverage-limited", "severity": "high",
+            "message": t("외부 배송 호출 경로는 이번 범위에서 제외되었습니다.", "External shipping calls are outside this scope."),
+            "relatedIds": ["node-main"], "candidates": [],
+        })
+        failed_trust_ev = deepcopy(behavior["evidence"][0])
+        failed_trust_ev.update({"id": "ev-trust-failed", "symbolOrKey": "stale_check", "anchorText": "def stale_check():"})
+        trust_behavior["evidence"].append(failed_trust_ev)
+        inferred_node = deepcopy(behavior["nodes"][0])
+        inferred_node.update({
+            "id": "node-inferred", "label": t("추정 판단", "Inferred check"),
+            "roleLabel": t("추정 단계", "Inferred step"), "codeName": "CancellationService.inferred",
+            "summary": t("호출 문맥에서 추정한 처리입니다.", "Behavior inferred from call context."),
+            "confidence": "inferred", "supportStatus": "supported", "actions": [],
+        })
+        uncertain_node = deepcopy(behavior["nodes"][0])
+        uncertain_node.update({
+            "id": "node-uncertain", "label": t("불확실 판단", "Uncertain check"),
+            "roleLabel": t("추가 확인 필요", "Needs review"), "codeName": "CancellationService.uncertain",
+            "summary": t("분기 조건의 추가 확인이 필요합니다.", "Branch conditions need follow-up verification."),
+            "confidence": "resolved", "supportStatus": "uncertain", "actions": [],
+        })
+        failed_node = deepcopy(behavior["nodes"][0])
+        failed_node.update({
+            "id": "node-failed", "label": t("미확인 위치", "Unverified location"),
+            "roleLabel": t("위치 불일치", "Location mismatch"), "codeName": "CancellationService.stale",
+            "summary": t("원본 위치 재검증에 실패한 항목입니다.", "Item whose source location check failed."),
+            "actions": [], "evidenceIds": ["ev-trust-failed"],
+        })
+        trust_behavior["nodes"].extend([inferred_node, uncertain_node, failed_node])
+        trust_behavior["regions"][0]["nodeIds"].extend(["node-inferred", "node-uncertain", "node-failed"])
+        trust_prepared = s2s.prepare(trust_behavior, source)
+        assert trust_prepared["analysis"]["status"] == "partial"
+        (folder / "behavior-trust-states.html").write_text(s2s.render(trust_prepared), encoding="utf-8")
+
+        insufficient_behavior = deepcopy(behavior)
+        insufficient_behavior["analysis"].update({
+            "status": "insufficient",
+            "unresolved": [t("핵심 처리 진입점을 찾지 못했습니다.", "Could not locate the core entry handler.")],
+            "searched": ["example.py"],
+            "nextAttempts": [t("실제 서비스 핸들러 경로를 지정해 다시 분석하세요.", "Re-run with the concrete service handler path.")],
+        })
+        insufficient_behavior["nodes"] = []
+        insufficient_behavior["edges"] = []
+        insufficient_behavior["scenarios"] = []
+        insufficient_behavior["stateTransitions"] = []
+        insufficient_behavior["rules"] = []
+        insufficient_behavior["regions"] = []
+        insufficient_behavior["subjects"] = []
+        insufficient_behavior["evidence"] = []
+        insufficient_behavior["warnings"] = [{
+            "id": "warn-insufficient", "kind": "coverage-limited", "severity": "high",
+            "message": t("설명을 구성할 구현 근거가 아직 없습니다.", "No implementation evidence is available yet."),
+            "relatedIds": [], "candidates": [],
+        }]
+        insufficient_prepared = s2s.prepare(insufficient_behavior, source)
+        assert insufficient_prepared["analysis"]["status"] == "insufficient"
+        (folder / "behavior-insufficient.html").write_text(s2s.render(insufficient_prepared), encoding="utf-8")
         render_structure_fixtures(s2s, project, source, folder)
         render_runtime_fixtures(atlas, source, folder, language)
         if language == "en":
