@@ -60,7 +60,7 @@ Opens on a focused **Overview** screen showing the project's purpose, a symmetri
 ![01 Project map overview screen](assets/preview-01-project-map-en.png)
 
 ### 02 · Behavior & Collaboration (`code-flow`)
-Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** (`Input → Process → Output`, rules, and verified source locations). Toggle `Hide links` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
+Displays each capability's real processing steps with **standard SVG diagram shapes** (database cylinders, message queue pipes, external API octagons, decision hexagons, folded documents, stop capsules) and **curved Bezier connections** on by default. Selecting a node illuminates its connected edges with subtle directional wave motion and opens a **draggable floating inspector panel** with an immediate **source location bar (`file · symbol · Lstart–Lend`, path & symbol copy)**, `Input → Process → Output` cards, and rules. Toggle `Hide links` for an arrow-free 2-column card board, or step through scenarios with `Walkthrough`.
 
 ![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow-en.png)
 
@@ -74,7 +74,7 @@ Explains key business conditions and outcomes with amber→teal rule cards and t
 ## Core Design Principles
 
 - **Fully offline HTML**: Opens directly in a browser with no server or external network requests. Includes dark/light themes, keyboard navigation, and shareable deep-link copying.
-- **No source-body leakage & verified evidence**: The host agent reads the source and authors claims with evidence; the bundled builders verify file/line locations, hashes, and cross-page links while keeping raw source bodies, excerpts, and implementation expressions out of the UI and embedded display data.
+- **No source-body leakage & verified evidence**: The host agent reads the source and authors claims with evidence; the bundled builders verify file/symbol/line locations, hashes, and cross-page links while keeping raw source bodies, excerpts, and implementation expressions out of the UI and embedded display data.
 - **Retained regeneration inputs (`_internal/`)**: Atlas builds save reusable analysis, evidence, and layout JSON under `_internal/<map-name>/` next to the HTML (default: `docs/atlas/<project-key>.html` and `docs/atlas/_internal/<project-key>/`). Because `_internal/` may contain source excerpts, exclude it from shared bundles and static hosting. See the [quickstart retention guide](docs/quickstart.en.md#keep-share-and-regenerate-your-files).
 
 ---
@@ -88,7 +88,7 @@ skills/codebase-atlas/  Project maps and links to representative capabilities
 docs/                   Product guidance, quickstarts, and distribution policy
 assets/                 README previews/GIFs, GitHub Pages demo hub, and OAuth example
 visual-checks/          Hono & MCP SDK examples (EN/KO), maintainer map, and shape demos
-tests/                  Dev-only QA suite (90 Python tests, static checks, 8 Playwright suites)
+tests/                  Dev-only QA suite (91 Python tests, static checks, 8 Playwright suites)
 ```
 
 - [Documentation index](docs/README.md) · [Distribution file policy](docs/distribution.md)
