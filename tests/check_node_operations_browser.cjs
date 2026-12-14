@@ -21,10 +21,30 @@ const {chromium}=require(process.argv[3]||'playwright');
   assert.equal(await page.locator('#canvas.process-board').count(),0,'Default structure shows recorded connections');
   assert.equal(await page.locator('#connections').isVisible(),true,'Default structure displays evidence-backed arrows');
   assert.equal(await page.locator('#show-connections').getAttribute('aria-pressed'),'true');
+  const checkToolbarContrast=async stateLabel=>{
+    const toolbarMetrics=await page.locator('#show-connections,#view-switch button').evaluateAll(elements=>{
+      const rgba=value=>{const parts=value.match(/[\d.]+/g).map(Number);return [...parts.slice(0,3),parts[3]??1]};
+      const over=(foreground,background)=>foreground.slice(0,3).map((channel,index)=>channel*foreground[3]+background[index]*(1-foreground[3]));
+      const luminance=color=>color.map(channel=>{const value=channel/255;return value<=.04045?value/12.92:((value+.055)/1.055)**2.4}).reduce((value,channel,index)=>value+channel*[.2126,.7152,.0722][index],0);
+      return elements.filter(el=>el.offsetParent!==null).map(element=>{
+        const layers=[];
+        for(let node=element;node;node=node.parentElement)layers.push(rgba(getComputedStyle(node).backgroundColor));
+        const background=layers.reverse().reduce((color,layer)=>over(layer,color),[255,255,255]);
+        const foreground=over(rgba(getComputedStyle(element).color),background);
+        const a=luminance(foreground),b=luminance(background);
+        return {id:element.id,pressed:element.getAttribute('aria-pressed'),height:element.getBoundingClientRect().height,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+      });
+    });
+    assert(toolbarMetrics.every(item=>item.ratio>=4.5),`Toolbar buttons must meet 4.5:1 contrast (${stateLabel}): `+JSON.stringify(toolbarMetrics));
+    const heights=toolbarMetrics.map(item=>item.height);
+    assert(Math.max(...heights)-Math.min(...heights)<=2,`Toolbar buttons must share aligned height (${stateLabel}): `+JSON.stringify(toolbarMetrics));
+  };
+  await checkToolbarContrast('connections-on');
   const visibleEdges=await page.locator('#connections .edge').evaluateAll(edges=>edges.map(edge=>edge.dataset.id));
   assert.deepEqual(visibleEdges.sort(),data.edges.map(edge=>edge.id).sort(),'Default connections preserve every reviewed edge');
   await page.locator('#show-connections').click();
   assert.equal(await page.locator('#show-connections').getAttribute('aria-pressed'),'false');
+  await checkToolbarContrast('connections-off');
   assert.equal(await page.locator('#canvas.process-board').count(),1,'Toggling links off opens the arrow-free operation board');
   assert.equal(await page.locator('#connections').isVisible(),false,'Card board hides arrows on request');
   assert(await page.locator('#stage').evaluate(stage=>new DOMMatrix(getComputedStyle(stage).transform).a>=.8),'Tall operation boards retain readable card text');

@@ -334,9 +334,14 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 .behavior-page #flow-list{display:none}
 .behavior-page .diagram-toolbar{padding:10px 28px 6px}
 .behavior-page .diagram-view-controls{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
-.behavior-page .diagram-view-controls .view-switch{border:0;background:transparent;padding:0}
-.behavior-page .diagram-view-controls button{border:0;border-radius:7px;font-size:12px;padding:6px 11px;background:transparent;color:var(--muted)}
-.behavior-page .diagram-view-controls button[aria-pressed=true]{background:var(--control-bg);color:var(--control-ink);font-weight:600}
+.behavior-page .diagram-view-controls .view-switch{display:inline-flex;align-items:center;gap:3px;border:0;background:transparent;padding:0}
+.behavior-page .diagram-view-controls button{border:1px solid transparent;border-radius:7px;font-size:12px;line-height:1.4;padding:6px 11px;background:transparent;color:var(--muted)}
+.behavior-page .diagram-view-controls button:hover{background:var(--hover);border-color:transparent;color:var(--ink)}
+.behavior-page .diagram-view-controls .view-switch button[aria-pressed=true]{background:var(--control-bg);color:var(--control-ink);border-color:transparent;font-weight:600}
+.behavior-page .diagram-view-controls .view-switch button[aria-pressed=true]:hover{background:var(--control-bg);color:var(--control-ink);opacity:.92}
+.behavior-page .diagram-view-controls #show-connections{padding:6px 11px;font-size:12px;border:1px solid transparent;margin-right:2px}
+.behavior-page .diagram-view-controls #show-connections[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 34%,transparent);font-weight:600}
+.behavior-page .diagram-view-controls #show-connections[aria-pressed=true]:hover{background:color-mix(in srgb,var(--accent-soft) 84%,var(--accent) 16%);color:var(--accent)}
 .behavior-page .map-title{padding:2px 28px 8px}
 .behavior-page .map-title h2{font-size:18px}
 .behavior-page .map-title p{font-size:12px}
@@ -357,6 +362,7 @@ body.behavior-page{--ink:#202124;--muted:#60636a;--line:#dededb;--accent:#514cc5
 }
 .panel:has(.focus-related:not([hidden])) .panel-body{border-bottom:1px solid var(--line);padding-bottom:14px}
 .panel .focus-related{margin-top:12px}
+.panel .focus-related:hover,.capability-action button:hover{background:var(--control-bg);color:var(--control-ink);border-color:var(--control-bg);opacity:.92}
 
 /* Flat, low-noise project overview: remove nested card frames and duplicate visual weight. */
 .feature-project .intro{padding-top:18px;padding-bottom:10px}
@@ -617,8 +623,8 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
 
 /* Reviewed operations carry their meaning on the card, independently of lines. */
 .diagram-view-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
-#show-connections{font-size:12px;padding:8px 12px}
-#show-connections[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#show-connections{font-size:12px;padding:6px 11px}
+#show-connections[aria-pressed=true]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 34%,transparent);color:var(--accent)}
 .node.semantic-node{padding:18px 20px;gap:7px;justify-content:flex-start;min-height:196px;white-space:normal}
 .semantic-node .node-operation{display:flex;align-items:center;gap:9px;margin-bottom:4px;color:var(--ink)}
 .node-operation-icon{width:28px;height:28px;flex-shrink:0;display:block}
@@ -638,7 +644,7 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
 @media(max-width:640px){
   .diagram-view-controls{gap:8px;justify-content:flex-start}
   .behavior-page .diagram-toolbar{flex-direction:column}
-  #show-connections{padding:7px 9px;font-size:11px}
+  .behavior-page .diagram-view-controls button,.behavior-page .diagram-view-controls #show-connections,#show-connections{padding:6px 9px;font-size:11px;min-height:44px}
 }
 
 /* Overview relationships share the map palette and preserve their recorded type. */
