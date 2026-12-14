@@ -173,11 +173,13 @@
     const codeEvs = evs.filter(e => e.kind === 'code');
     if (!codeEvs.length) return null;
     const primary = codeEvs.find(e => e.locationStatus === 'passed') || codeEvs[0];
-    return { primary, total: evs.length };
+    const otherFailed = evs.filter(e => e !== primary && e.locationStatus === 'failed').length;
+    return { primary, total: evs.length, otherFailed };
   }
   function evidenceSymbol(evidence) {
     if (!evidence || evidence.locationStatus !== 'passed') return '';
-    return String(evidence.symbolOrKey || '').trim();
+    const sym = String(evidence.symbolOrKey || '').trim();
+    return sym && sym !== evidence.file ? sym : '';
   }
   function locationCopyText(evidence, symbol) {
     const base = evidence.file + ':' + evidence.startLine + '-' + evidence.endLine;
@@ -194,7 +196,11 @@
     head.append(element('span', verified ? t('✓ 위치 일치', '✓ Location matches') :
       t('⚠ 위치 미확인', '⚠ Location unverified'), 'evidence-status ' + e.locationStatus));
     if (info.total > 1) {
-      head.append(element('span', t('외 ' + (info.total - 1) + '건', '+' + (info.total - 1) + ' more'), 'node-location-more'));
+      const moreText = info.otherFailed > 0
+        ? t('외 ' + (info.total - 1) + '건 · 미확인 ' + info.otherFailed,
+            '+' + (info.total - 1) + ' more · ' + info.otherFailed + ' unverified')
+        : t('외 ' + (info.total - 1) + '건', '+' + (info.total - 1) + ' more');
+      head.append(element('span', moreText, 'node-location-more' + (info.otherFailed > 0 ? ' has-failed' : '')));
     }
     const line = element('div', undefined, 'node-location-line');
     line.append(element('span', e.file, 'node-location-file'));
@@ -205,7 +211,8 @@
     }
     const sep2 = element('span', ' · ', 'node-location-sep');
     sep2.setAttribute('aria-hidden', 'true');
-    line.append(sep2, element('span', 'L' + e.startLine + '–L' + e.endLine, 'node-location-lines'));
+    const lineLabel = e.startLine === e.endLine ? 'L' + e.startLine : 'L' + e.startLine + '–L' + e.endLine;
+    line.append(sep2, element('span', lineLabel, 'node-location-lines'));
     const actions = element('div', undefined, 'node-location-actions');
     const copyPath = element('button', t('경로 복사', 'Copy location'), 'node-location-copy-path');
     copyPath.type = 'button';

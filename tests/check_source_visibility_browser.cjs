@@ -19,7 +19,7 @@ async function checkPublicText(page) {
   assert(!data.includes('def check(shipped):'),'Private anchors cannot remain in the embedded payload');
 }
 
-async function checkInspector(page, language) {
+async function checkInspector(page, language, width) {
   await page.locator('.node[data-id="node-main"]').click();
   // AC 1: Primary source location bar is visible immediately (without expanding <details>)
   const locBar=page.locator('#panel .node-source-location');
@@ -34,6 +34,26 @@ async function checkInspector(page, language) {
   assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Primary path copy copies file:start-end');
   await locBar.locator('.node-location-copy-symbol').click();
   assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4 · check','Copy with symbol copies file:start-end · symbol');
+
+  // Keyboard activation parity on copy actions
+  await page.evaluate(()=>{window.copiedLocation='';});
+  await locBar.locator('.node-location-copy-path').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Keyboard Enter triggers path copy');
+  await locBar.locator('.node-location-copy-symbol').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4 · check','Keyboard Enter triggers copy with symbol');
+
+  // Mobile 44px touch-target contract check
+  if(width<=900) {
+    const buttons=locBar.locator('.node-location-actions button');
+    const count=await buttons.count();
+    assert(count>=2,'Mobile location bar renders both copy actions on verified nodes');
+    for(let i=0;i<count;i++) {
+      const box=await buttons.nth(i).boundingBox();
+      assert(box&&box.height>=44,`Mobile location action button height (${box?.height}) must be >= 44px`);
+    }
+  }
 
   // Collapsible evidence section remains functional and backward-compatible
   await page.locator('#panel .node-reference:has(> .evidence-item) > summary').click();
@@ -101,6 +121,24 @@ async function checkNoSymbolLocation(page, language) {
   assert.equal(await locBar.locator('.node-location-copy-symbol').count(),0,'Copy-with-symbol button hidden when evidence.symbolOrKey is blank');
   await locBar.locator('.node-location-copy-path').click();
   assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Path copy copies only file:start-end');
+
+  // Single-line formatting (L1 instead of L1–L1) + suppressing redundant symbol === file
+  await page.locator('.node[data-id="node-single-line"]').click();
+  const singleBar=page.locator('#panel .node-source-location');
+  assert.equal(await singleBar.count(),1,'Single-line node renders location bar');
+  assert.equal(await singleBar.locator('.node-location-lines').innerText(),'L1','Single-line range formats as L1 without duplicating end line');
+  assert.equal(await singleBar.locator('.node-location-symbol').count(),0,'Symbol identical to file path is not duplicated');
+  assert.equal(await singleBar.locator('.node-location-copy-symbol').count(),0,'Copy-with-symbol is omitted when symbol duplicates file path');
+
+  // Mixed passed + failed sibling code evidence exposes unverified sibling count
+  await page.locator('.node[data-id="node-mixed-code"]').click();
+  const mixedBar=page.locator('#panel .node-source-location');
+  assert.equal(await mixedBar.count(),1,'Mixed code node renders primary verified location bar');
+  assert.equal(await mixedBar.getAttribute('data-status'),'passed');
+  const more=mixedBar.locator('.node-location-more.has-failed');
+  assert.equal(await more.count(),1,'Sibling failed evidence applies warning modifier to extra-evidence indicator');
+  const moreText=await more.innerText();
+  assert.equal(moreText,language==='ko'?'외 1건 · 미확인 1':'+1 more · 1 unverified','Exposes localized unverified sibling count');
   await checkPublicText(page);
 }
 
@@ -128,9 +166,9 @@ async function checkNoSymbolLocation(page, language) {
       await checkPublicText(page);
       await page.locator('#entry-palette-results button').click();
       await page.waitForFunction(()=>!document.querySelector('.camera-moving'));
-      await checkInspector(page, language);
+      await checkInspector(page, language, width);
       await open('behavior');
-      await checkInspector(page, language);
+      await checkInspector(page, language, width);
       await open('behavior-failed-location');
       await checkFailedLocation(page, language);
       await open('behavior-no-symbol');
