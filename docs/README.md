@@ -1,6 +1,6 @@
 # Source to Sight 문서 안내
 
-처음 사용하는 분은 [한국어 퀵스타터](quickstart.md) 또는 [English quickstart](quickstart.en.md)부터 시작하세요. 설치 전에 결과물부터 보고 싶다면 [라이브 데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko)에서 실제 생성된 Hono·MCP Python SDK·도형 데모를 바로 열어볼 수 있습니다.
+처음 사용하는 분은 [한국어 퀵스타터](quickstart.md) 또는 [English quickstart](quickstart.en.md)부터 시작하세요. 설치 전에 결과물부터 보고 싶다면 [라이브 데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko)에서 실제 생성된 PocketBase·MCP Python SDK·도형 데모를 바로 열어볼 수 있습니다.
 
 ---
 
@@ -27,7 +27,7 @@ Source to Sight는 코딩 에이전트가 실제 소스를 읽고 작성한 설�
 | [README (한국어)](../README.ko.md) / [README (English)](../README.md) | 제품 소개, 움직이는 GIF 데모, 라이브 예시, 저장소 구성 |
 | [프로젝트 지도 사용 안내](project-maps.md) | 01→02→03 화면 탐색 동선, 미생성 상세 요청 복사, 원본 보관·재생성 |
 | [배포 파일 기준](distribution.md) | 제품 스킬·라이브 데모·개발 QA·`_internal/` 비공개 원본의 구분 |
-| [시각 검증 및 데모 안내](../visual-checks/README.md) | Hono·MCP Python SDK 한·영 예제, 자체 문서 스냅샷, 도형 데모와 QA 기준 |
+| [시각 검증 및 데모 안내](../visual-checks/README.md) | PocketBase·MCP Python SDK 한·영 예제, 자체 문서 스냅샷, 도형 데모와 QA 기준 |
 
 ### 스킬 계약 · 고급 참고 문서
 | 문서 | 설명 |

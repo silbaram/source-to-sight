@@ -109,7 +109,7 @@ $code-flow --explain 방금 연결한 기능의 조건·결과·이유·예외�
   $code-flow <대상 함수명 또는 파일 경로>의 입력, 처리 과정, 결과와 오류 처리를 한국어 HTML로 설명해줘.
   build/source-to-sight/에 저장하고 내부 데이터는 _internal/ 아래에 보관해줘.
   ```
-- **일반 개념 그림 (`$visual-primer`)** — [OAuth 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+- **일반 개념 그림 (`$visual-primer`)** — [OAuth 2.0 + PKCE 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=ko)
   ```text
   $visual-primer OAuth가 무엇인지 처음 배우는 사람에게 그림 중심의 한국어 HTML로 설명해줘.
   build/source-to-sight/oauth.html에 저장해줘.
