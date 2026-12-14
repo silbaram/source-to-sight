@@ -167,6 +167,68 @@
     button.addEventListener('click', () => copy(link.command));
     return button;
   }
+  function primaryNodeEvidence(node) {
+    if (!node || node.contextOnly) return null;
+    const evs = (node.evidenceIds || []).map(id => evidenceMap.get(id)).filter(Boolean);
+    if (!evs.length) return null;
+    const primary = evs.find(e => e.kind === 'code' && e.locationStatus === 'passed') ||
+      evs.find(e => e.locationStatus === 'passed') ||
+      evs.find(e => e.kind === 'code') ||
+      evs[0];
+    return { primary, total: evs.length };
+  }
+  function evidenceSymbol(evidence, node) {
+    if (!evidence || evidence.locationStatus !== 'passed') return '';
+    return String(evidence.symbolOrKey || node?.codeName || '').trim();
+  }
+  function locationCopyText(evidence, symbol) {
+    const base = evidence.file + ':' + evidence.startLine + '-' + evidence.endLine;
+    return symbol ? base + ' · ' + symbol : base;
+  }
+  function renderPrimaryLocation(parent, node) {
+    const info = primaryNodeEvidence(node);
+    if (!info) return;
+    const e = info.primary, verified = e.locationStatus === 'passed', symbol = evidenceSymbol(e, node);
+    const box = element('section', undefined, 'node-source-location' + (verified ? '' : ' is-failed'));
+    box.dataset.status = e.locationStatus;
+    box.setAttribute('aria-label', t('원본 구현 위치', 'Source implementation location'));
+    const head = element('div', undefined, 'node-location-head');
+    head.append(element('span', verified ? t('✓ 위치 일치', '✓ Location matches') :
+      t('⚠ 위치 미확인', '⚠ Location unverified'), 'evidence-status ' + e.locationStatus));
+    if (info.total > 1) {
+      head.append(element('span', t('외 ' + (info.total - 1) + '건', '+' + (info.total - 1) + ' more'), 'node-location-more'));
+    }
+    const line = element('div', undefined, 'node-location-line');
+    line.append(element('span', e.file, 'node-location-file'));
+    if (verified && symbol) {
+      const sep1 = element('span', ' · ', 'node-location-sep');
+      sep1.setAttribute('aria-hidden', 'true');
+      line.append(sep1, element('span', symbol, 'node-location-symbol'));
+    }
+    const sep2 = element('span', ' · ', 'node-location-sep');
+    sep2.setAttribute('aria-hidden', 'true');
+    line.append(sep2, element('span', 'L' + e.startLine + '–L' + e.endLine, 'node-location-lines'));
+    const actions = element('div', undefined, 'node-location-actions');
+    const copyPath = element('button', t('경로 복사', 'Copy location'), 'node-location-copy-path');
+    copyPath.type = 'button';
+    copyPath.addEventListener('click', () => copy(locationCopyText(e, '')));
+    actions.append(copyPath);
+    if (verified && symbol) {
+      const copySym = element('button', t('심볼 포함 복사', 'Copy with symbol'), 'node-location-copy-symbol');
+      copySym.type = 'button';
+      copySym.addEventListener('click', () => copy(locationCopyText(e, symbol)));
+      actions.append(copySym);
+    }
+    box.append(head, line);
+    if (!verified) {
+      box.append(element('p',
+        t('위치 검증에 실패해 심볼을 확정 표시하지 않습니다. 원본 파일과 줄 범위를 확인해 주세요.',
+          'Location check failed; symbol is withheld until verified against the original file.'),
+        'node-location-note'));
+    }
+    box.append(actions);
+    parent.append(box);
+  }
   function evidenceSection(parent, ids) {
     if (!ids.length) return;
     parent.append(element('h3', t('확인한 위치', 'Evidence locations')));
@@ -184,9 +246,17 @@
       );
       const button = element('button', t('경로 복사', 'Copy location'));
       button.type = 'button';
-      button.addEventListener('click', () => copy(e.file + ':' + e.startLine + '-' + e.endLine));
+      button.addEventListener('click', () => copy(locationCopyText(e, '')));
       head.append(meta, button);
-      block.append(head, element('div', e.file, 'location'));
+      const sym = evidenceSymbol(e, null);
+      const loc = element('div', undefined, 'location');
+      loc.append(element('span', e.file, 'location-file'));
+      if (sym) {
+        const sep = element('span', ' · ', 'location-sep');
+        sep.setAttribute('aria-hidden', 'true');
+        loc.append(sep, element('span', sym, 'location-symbol'));
+      }
+      block.append(head, loc);
       if (e.locationStatus === 'failed') block.append(element('p',
         t('파일·줄 범위·내용 변경 여부를 원본에서 확인해 주세요.', 'Check the original file, line range, and source revision.'), 'evidence-note'));
       parent.append(block);
@@ -231,6 +301,7 @@
       if(info.target)operation.append(element('span',info.target));
       body.append(operation);
     }
+    if(nodeMap.has(item.id))renderPrimaryLocation(body,item);
     const description = edgeMap.has(item.id) ? nodeMap.get(item.from).label + ' → ' + nodeMap.get(item.to).label : item.summary;
     if (description && !edgeMap.has(item.id)) body.append(element('p', description, 'description'));
     if(nodeMap.has(item.id))renderNodeGuide(body,item);

@@ -6,12 +6,12 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.argv[3]||'playwright');
 
 async function checkPublicText(page) {
-  assert.equal(await page.locator('.node-code, .code-name').count(),0,'Implementation names have no dedicated display surface');
+  assert.equal(await page.locator('.node-code, .code-name').count(),0,'Legacy standalone code-name display stays removed');
   const surface=await page.evaluate(()=>[
     document.body.innerText,
     ...[...document.querySelectorAll('[title], [aria-label]')].map(node=>[node.title,node.getAttribute('aria-label')].join(' '))
   ].join('\n'));
-  for(const privateText of ['CancellationService.check','def check(shipped):','return "manual_review"','return "cancelled"']) {
+  for(const privateText of ['def check(shipped):','return "manual_review"','return "cancelled"']) {
     assert(!surface.includes(privateText),'Source text must not appear in visible text, tooltips or accessible labels: '+privateText);
   }
   const data=await page.locator('#s2s-data').textContent();
@@ -19,14 +19,58 @@ async function checkPublicText(page) {
   assert(!data.includes('def check(shipped):'),'Private anchors cannot remain in the embedded payload');
 }
 
-async function checkInspector(page) {
+async function checkInspector(page, language) {
   await page.locator('.node[data-id="node-main"]').click();
+  // AC 1: Primary source location bar is visible immediately (without expanding <details>)
+  const locBar=page.locator('#panel .node-source-location');
+  assert.equal(await locBar.count(),1,'Implementation node exposes one primary source location bar outside collapsed details');
+  assert.equal(await locBar.getAttribute('data-status'),'passed');
+  const locText=await locBar.innerText();
+  assert(locText.includes('example.py'),'Primary location bar displays file path');
+  assert(locText.includes('check'),'Primary location bar displays verified symbol');
+  assert(locText.includes('L1–L4'),'Primary location bar displays line range');
+  assert(locText.includes(language==='ko'?'위치 일치':'Location matches'),'Primary location bar preserves localized status');
+  await locBar.locator('.node-location-copy-path').click();
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Primary path copy copies file:start-end');
+  await locBar.locator('.node-location-copy-symbol').click();
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4 · check','Copy with symbol copies file:start-end · symbol');
+
+  // Collapsible evidence section remains functional and backward-compatible
   await page.locator('#panel .node-reference:has(> .evidence-item) > summary').click();
   const evidence=page.locator('#panel .evidence-item').first();
   assert((await evidence.innerText()).includes('example.py'));
   assert((await evidence.innerText()).includes('1–4'),'Evidence retains the reviewed line range');
   await evidence.locator('button').click();
   assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Copy action only copies the source location');
+
+  // Mobile/desktop horizontal overflow guard with location bar open
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
+  assert.equal(overflow,false,'Inspector location bar causes no horizontal overflow');
+
+  // AC 3: Context-only node must never display a source location bar
+  const caller=page.locator('.node[data-id="node-caller"]');
+  if(await caller.count()) {
+    await caller.click();
+    assert.equal(await page.locator('#panel .node-source-location').count(),0,'Context-only node omits source location bar');
+  }
+  await checkPublicText(page);
+}
+
+async function checkFailedLocation(page, language) {
+  await page.locator('.node[data-id="node-main"]').click();
+  const locBar=page.locator('#panel .node-source-location');
+  assert.equal(await locBar.count(),1,'Failed evidence still renders a location bar with failure status');
+  assert.equal(await locBar.getAttribute('data-status'),'failed');
+  assert(await locBar.evaluate(el=>el.classList.contains('is-failed')));
+  const locText=await locBar.innerText();
+  assert(locText.includes('example.py'),'Failed location bar retains file path');
+  assert(locText.includes('L1–L4'),'Failed location bar retains line range');
+  assert(locText.includes(language==='ko'?'위치 미확인':'Location unverified'),'Failed location bar surfaces failure badge');
+  // AC 2: Symbol must NOT be displayed as confirmed and Copy with symbol must be withheld
+  assert.equal(await locBar.locator('.node-location-symbol').count(),0,'Failed verification withholds confirmed symbol display');
+  assert.equal(await locBar.locator('.node-location-copy-symbol').count(),0,'Failed verification withholds copy-with-symbol button');
+  await locBar.locator('.node-location-copy-path').click();
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Path copy still works for manual inspection');
   await checkPublicText(page);
 }
 
@@ -54,9 +98,11 @@ async function checkInspector(page) {
       await checkPublicText(page);
       await page.locator('#entry-palette-results button').click();
       await page.waitForFunction(()=>!document.querySelector('.camera-moving'));
-      await checkInspector(page);
+      await checkInspector(page, language);
       await open('behavior');
-      await checkInspector(page);
+      await checkInspector(page, language);
+      await open('behavior-failed-location');
+      await checkFailedLocation(page, language);
       await open('logic');
       await page.locator('.authored-evidence > summary').click();
       await page.locator('.rule-evidence > summary').first().click();

@@ -345,6 +345,11 @@ def main():
         prepared = s2s.prepare(documented, source)
         assert [rule["id"] for rule in prepared["rules"]] == ["rule-documentation"]
         (folder / "entry-narrative-documentation.html").write_text(s2s.render(prepared), encoding="utf-8")
+        failed_behavior = deepcopy(behavior)
+        failed_behavior["evidence"][0]["anchorText"] = "def drifted_symbol():"
+        failed_prepared = s2s.prepare(failed_behavior, source)
+        assert failed_prepared["evidence"][0]["locationStatus"] == "failed"
+        (folder / "behavior-failed-location.html").write_text(s2s.render(failed_prepared), encoding="utf-8")
         render_structure_fixtures(s2s, project, source, folder)
         render_runtime_fixtures(atlas, source, folder, language)
         if language == "en":
