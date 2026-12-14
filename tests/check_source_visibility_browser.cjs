@@ -59,18 +59,48 @@ async function checkInspector(page, language) {
 async function checkFailedLocation(page, language) {
   await page.locator('.node[data-id="node-main"]').click();
   const locBar=page.locator('#panel .node-source-location');
-  assert.equal(await locBar.count(),1,'Failed evidence still renders a location bar with failure status');
+  assert.equal(await locBar.count(),1,'Failed code evidence still renders a location bar with failure status even when documentation evidence passed');
   assert.equal(await locBar.getAttribute('data-status'),'failed');
   assert(await locBar.evaluate(el=>el.classList.contains('is-failed')));
   const locText=await locBar.innerText();
-  assert(locText.includes('example.py'),'Failed location bar retains file path');
-  assert(locText.includes('L1–L4'),'Failed location bar retains line range');
+  assert(locText.includes('example.py'),'Failed location bar retains code file path');
+  assert(locText.includes('L1–L4'),'Failed location bar retains code line range');
   assert(locText.includes(language==='ko'?'위치 미확인':'Location unverified'),'Failed location bar surfaces failure badge');
+  assert(!locText.includes('CONTRIBUTING.md'),'Passed documentation evidence must never mask failed code evidence');
+  assert(!locText.includes('Cancellation convention'),'Passed documentation symbol must not appear as source implementation location');
   // AC 2: Symbol must NOT be displayed as confirmed and Copy with symbol must be withheld
   assert.equal(await locBar.locator('.node-location-symbol').count(),0,'Failed verification withholds confirmed symbol display');
   assert.equal(await locBar.locator('.node-location-copy-symbol').count(),0,'Failed verification withholds copy-with-symbol button');
   await locBar.locator('.node-location-copy-path').click();
   assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Path copy still works for manual inspection');
+  // Documentation evidence remains accessible inside collapsible details
+  await page.locator('#panel .node-reference:has(> .evidence-item) > summary').click();
+  assert((await page.locator('#panel .node-reference:has(> .evidence-item)').innerText()).includes('CONTRIBUTING.md'),
+    'Documentation evidence remains available in detailed evidence list');
+
+  // Documentation-only node must NOT render a source implementation location card
+  await page.locator('.node[data-id="node-doc-only"]').click();
+  assert.equal(await page.locator('#panel .node-source-location').count(),0,'Documentation-only node omits source implementation location card');
+  await page.locator('#panel .node-reference:has(> .evidence-item) > summary').click();
+  assert((await page.locator('#panel .node-reference:has(> .evidence-item)').innerText()).includes('CONTRIBUTING.md'),
+    'Documentation-only node still exposes its documentation evidence inside collapsed details');
+  await checkPublicText(page);
+}
+
+async function checkNoSymbolLocation(page, language) {
+  await page.locator('.node[data-id="node-main"]').click();
+  const locBar=page.locator('#panel .node-source-location');
+  assert.equal(await locBar.count(),1,'Passed code evidence without symbolOrKey still displays file and line range');
+  assert.equal(await locBar.getAttribute('data-status'),'passed');
+  const locText=await locBar.innerText();
+  assert(locText.includes('example.py'),'Shows file path');
+  assert(locText.includes('L1–L4'),'Shows line range');
+  assert(locText.includes(language==='ko'?'위치 일치':'Location matches'),'Shows verified status');
+  assert(!locText.includes('CancellationService.check'),'Must never borrow node.codeName when evidence.symbolOrKey is absent');
+  assert.equal(await locBar.locator('.node-location-symbol').count(),0,'No symbol span rendered when evidence.symbolOrKey is blank');
+  assert.equal(await locBar.locator('.node-location-copy-symbol').count(),0,'Copy-with-symbol button hidden when evidence.symbolOrKey is blank');
+  await locBar.locator('.node-location-copy-path').click();
+  assert.equal(await page.evaluate(()=>window.copiedLocation),'example.py:1-4','Path copy copies only file:start-end');
   await checkPublicText(page);
 }
 
@@ -103,6 +133,8 @@ async function checkFailedLocation(page, language) {
       await checkInspector(page, language);
       await open('behavior-failed-location');
       await checkFailedLocation(page, language);
+      await open('behavior-no-symbol');
+      await checkNoSymbolLocation(page, language);
       await open('logic');
       await page.locator('.authored-evidence > summary').click();
       await page.locator('.rule-evidence > summary').first().click();

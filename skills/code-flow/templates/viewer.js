@@ -170,16 +170,14 @@
   function primaryNodeEvidence(node) {
     if (!node || node.contextOnly) return null;
     const evs = (node.evidenceIds || []).map(id => evidenceMap.get(id)).filter(Boolean);
-    if (!evs.length) return null;
-    const primary = evs.find(e => e.kind === 'code' && e.locationStatus === 'passed') ||
-      evs.find(e => e.locationStatus === 'passed') ||
-      evs.find(e => e.kind === 'code') ||
-      evs[0];
+    const codeEvs = evs.filter(e => e.kind === 'code');
+    if (!codeEvs.length) return null;
+    const primary = codeEvs.find(e => e.locationStatus === 'passed') || codeEvs[0];
     return { primary, total: evs.length };
   }
-  function evidenceSymbol(evidence, node) {
+  function evidenceSymbol(evidence) {
     if (!evidence || evidence.locationStatus !== 'passed') return '';
-    return String(evidence.symbolOrKey || node?.codeName || '').trim();
+    return String(evidence.symbolOrKey || '').trim();
   }
   function locationCopyText(evidence, symbol) {
     const base = evidence.file + ':' + evidence.startLine + '-' + evidence.endLine;
@@ -188,7 +186,7 @@
   function renderPrimaryLocation(parent, node) {
     const info = primaryNodeEvidence(node);
     if (!info) return;
-    const e = info.primary, verified = e.locationStatus === 'passed', symbol = evidenceSymbol(e, node);
+    const e = info.primary, verified = e.locationStatus === 'passed', symbol = evidenceSymbol(e);
     const box = element('section', undefined, 'node-source-location' + (verified ? '' : ' is-failed'));
     box.dataset.status = e.locationStatus;
     box.setAttribute('aria-label', t('원본 구현 위치', 'Source implementation location'));
@@ -248,7 +246,7 @@
       button.type = 'button';
       button.addEventListener('click', () => copy(locationCopyText(e, '')));
       head.append(meta, button);
-      const sym = evidenceSymbol(e, null);
+      const sym = evidenceSymbol(e);
       const loc = element('div', undefined, 'location');
       loc.append(element('span', e.file, 'location-file'));
       if (sym) {

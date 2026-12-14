@@ -347,9 +347,28 @@ def main():
         (folder / "entry-narrative-documentation.html").write_text(s2s.render(prepared), encoding="utf-8")
         failed_behavior = deepcopy(behavior)
         failed_behavior["evidence"][0]["anchorText"] = "def drifted_symbol():"
+        doc_ev = deepcopy(evidence)
+        failed_behavior["evidence"].append(doc_ev)
+        failed_behavior["nodes"][0]["evidenceIds"].append("ev-documentation")
+        doc_only_node = deepcopy(failed_behavior["nodes"][0])
+        doc_only_node.update({
+            "id": "node-doc-only", "kind": "artifact", "label": t("규약 문서", "Convention guide"),
+            "roleLabel": t("문서 근거", "Documentation only"), "codeName": "GuideDoc.convention",
+            "summary": t("문서 근거만 연결된 항목입니다.", "Item backed only by documentation evidence."),
+            "actions": [], "evidenceIds": ["ev-documentation"],
+        })
+        failed_behavior["nodes"].append(doc_only_node)
+        failed_behavior["regions"][0]["nodeIds"].append("node-doc-only")
         failed_prepared = s2s.prepare(failed_behavior, source)
         assert failed_prepared["evidence"][0]["locationStatus"] == "failed"
+        assert failed_prepared["evidence"][1]["locationStatus"] == "passed"
         (folder / "behavior-failed-location.html").write_text(s2s.render(failed_prepared), encoding="utf-8")
+
+        no_symbol_behavior = deepcopy(behavior)
+        no_symbol_behavior["evidence"][0]["symbolOrKey"] = "   "
+        no_symbol_prepared = s2s.prepare(no_symbol_behavior, source)
+        assert no_symbol_prepared["evidence"][0]["locationStatus"] == "passed"
+        (folder / "behavior-no-symbol.html").write_text(s2s.render(no_symbol_prepared), encoding="utf-8")
         render_structure_fixtures(s2s, project, source, folder)
         render_runtime_fixtures(atlas, source, folder, language)
         if language == "en":
