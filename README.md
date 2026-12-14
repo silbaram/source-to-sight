@@ -7,7 +7,7 @@
 
 > **Try Live Interactive Demos (no install required):**
 >
-> [Demo Hub (EN/KO)](https://silbaram.github.io/source-to-sight/?lang=en) · **Real-World Open-Source Maps:** [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) / [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [02 Shapes & Connections Demo (EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [01 Maintainer Map (KO)](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [OAuth Visual Primer (KO)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [Demo Hub (EN/KO)](https://silbaram.github.io/source-to-sight/?lang=en) · **Real-World Open-Source Maps:** [PocketBase (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) / [PocketBase (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [02 Shapes & Connections Demo (EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [01 Maintainer Map (KO)](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [OAuth 2.0 + PKCE Visual Primer (EN/KO)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=en)
 
 ![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo-en.gif)
 
@@ -47,7 +47,7 @@ Source-verified offline HTML bundles generated from real open-source repositorie
 
 | Target Repository | Traced Capabilities (`01 → 02 → 03`) | Verified Evidence | Live Demo |
 | --- | --- | --- | --- |
-| **Hono** (`honojs/hono`) | Request dispatch & onion middleware chain, SmartRouter selection & fallback, context validation & response building | 39 / 39 passed | [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) |
+| **PocketBase** (`pocketbase/pocketbase`, Go) | Password auth & 2-step MFA timing-guard, SQL CTE-checked record CRUD & file upload rollback, chunked SSE realtime subscriptions | 49 / 49 passed | [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) · [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) |
 | **MCP Python SDK v2** (`modelcontextprotocol/python-sdk`) | MCPServer tool registration & execution, session initialization handshake gate, stdio / Streamable HTTP / SSE stream bridges | 58 / 58 passed | [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) |
 
 ---
@@ -65,7 +65,7 @@ Displays each capability's real processing steps with **standard SVG diagram sha
 ![02 Behavior flow canvas and floating inspector](assets/preview-02-behavior-flow-en.png)
 
 ### 03 · Rules & Concept Pictures (`visual-primer`)
-Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth visual primer live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)—use tailored diagrams and interactions rather than forcing one fixed layout.
+Explains key business conditions and outcomes with amber→teal rule cards and topic-specific interactive visuals. Concept primers—illustrated by the [OAuth 2.0 + PKCE visual primer live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=en)—use tailored diagrams and interactions rather than forcing one fixed layout.
 
 ![03 Interactive rules and rationale diagram](assets/preview-03-rules-picture-en.png)
 
@@ -87,7 +87,7 @@ skills/visual-primer/   Concept and source-backed rules explanations
 skills/codebase-atlas/  Project maps and links to representative capabilities
 docs/                   Product guidance, quickstarts, and distribution policy
 assets/                 README previews/GIFs, GitHub Pages demo hub, and OAuth example
-visual-checks/          Hono & MCP SDK examples (EN/KO), maintainer map, and shape demos
+visual-checks/          PocketBase & MCP SDK examples (EN/KO), maintainer map, and shape demos
 tests/                  Dev-only QA suite (91 Python tests, static checks, 8 Playwright suites)
 ```
 

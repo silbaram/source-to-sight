@@ -108,7 +108,7 @@ and refresh the map, behavior, and rules pages together so links work both ways.
   $code-flow Explain <function name or file path>'s inputs, processing, results, and error handling in English HTML.
   Save under build/source-to-sight/ with internal data under _internal/.
   ```
-- **Standalone concept explainer (`$visual-primer`)** — see [OAuth live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+- **Standalone concept explainer (`$visual-primer`)** — see [OAuth 2.0 + PKCE live example](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=en)
   ```text
   $visual-primer Explain OAuth to a complete beginner using a picture-first English HTML page at build/source-to-sight/oauth.html.
   ```

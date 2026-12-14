@@ -7,7 +7,7 @@
 
 > **라이브 데모 바로 체험하기 (설치 없이 브라우저에서 열기):**
 >
-> [데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko) · **실제 오픈소스 분석:** [Hono (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) / [Hono (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모 (KO)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) / [(EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [OAuth 그림 설명서](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)
+> [데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko) · **실제 오픈소스 분석:** [PocketBase (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) / [PocketBase (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모 (KO)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) / [(EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [OAuth 2.0 + PKCE 그림 설명서 (KO/EN)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=ko)
 
 ![Source to Sight 3단계 탐색 및 인터랙션 데모](assets/source-to-sight-demo.gif)
 
@@ -47,7 +47,7 @@ Source to Sight 스킬로 유명 오픈소스 저장소의 실제 코드를 읽�
 
 | 대상 저장소 | 다룬 핵심 동작 (`01 → 02 → 03`) | 근거 검증 | 라이브 데모 |
 | --- | --- | --- | --- |
-| **Hono** (`honojs/hono`) | 요청 분배·양파 미들웨어 체인, SmartRouter 고속 라우팅·폴백, 컨텍스트 검증·응답 조립 | 39 / 39 통과 | [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/ko/project.html) · [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/hono/en/project.html) |
+| **PocketBase** (`pocketbase/pocketbase`, Go) | 비밀번호 인증·2단계 MFA·타이밍 가드, SQL CTE 규칙 선검증 레코드 CRUD·파일 롤백, SSE 실시간 구독 청크 브로드캐스트 | 49 / 49 통과 | [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) · [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) |
 | **MCP Python SDK v2** (`modelcontextprotocol/python-sdk`) | MCPServer 도구 등록·인자 검증·실행, 세션 초기화 핸드셰이크 게이트, stdio·HTTP·SSE 스트림 브리지 | 58 / 58 통과 | [한국어](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · [English](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) |
 
 ---
@@ -65,7 +65,7 @@ Source to Sight 스킬로 유명 오픈소스 저장소의 실제 코드를 읽�
 ![02 동작과 협력 흐름도 및 인스펙터 화면](assets/preview-02-behavior-flow.png)
 
 ### 03 · 조건·결과 그림과 개념 설명 (`visual-primer`)
-중요한 비즈니스 규칙과 판단 기준을 앰버(조건)→청록(결과) 카드와 맞춤형 인터랙션 그림으로 풀어냅니다. 개념 설명 역시 [OAuth 그림 설명서 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)처럼 주제에 맞는 큰 그림과 인터랙션으로 구성합니다.
+중요한 비즈니스 규칙과 판단 기준을 앰버(조건)→청록(결과) 카드와 맞춤형 인터랙션 그림으로 풀어냅니다. 개념 설명 역시 [OAuth 2.0 + PKCE 그림 설명서 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=ko)처럼 주제에 맞는 큰 그림과 인터랙션으로 구성합니다.
 
 ![03 조건과 결과 규칙 그림 화면](assets/preview-03-rules-picture.png)
 
@@ -87,7 +87,7 @@ skills/visual-primer/   개념·소스 기반 규칙 설명과 맞춤형 그림 
 skills/codebase-atlas/  프로젝트 지도와 대표 기능 연결
 docs/                   제품 안내, 퀵스타터, 배포 파일 기준
 assets/                 README 미리보기·GIF, GitHub Pages 데모 허브, OAuth 예시
-visual-checks/          Hono·MCP SDK 한·영 예제(28개), 자체 스냅샷(11개), 도형 데모(KO/EN)
+visual-checks/          PocketBase·MCP SDK 한·영 예제(28개), 자체 스냅샷(11개), 도형 데모(KO/EN)
 tests/                  개발용 회귀 테스트 (Python 91개 + 정적 검사 + Playwright 8개 스위트)
 ```
 

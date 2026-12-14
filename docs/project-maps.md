@@ -2,7 +2,7 @@
 
 `codebase-atlas`는 프로젝트를 처음 접하는 개발자와 비개발자 모두 **프로젝트의 목적·입출력·주요 기능·기술 구성**을 한곳에서 이해하고, 필요한 기능의 세부 흐름과 규칙 그림까지 자연스럽게 이어서 읽도록 설계된 진입 화면입니다.
 
-> 처음 설치부터 시작한다면 [퀵스타터](quickstart.md)를 먼저 보세요. 실제 화면은 [라이브 데모 허브](https://silbaram.github.io/source-to-sight/?lang=ko)의 **Hono · MCP Python SDK · Source to Sight 자체 지도**에서 바로 체험할 수 있습니다.
+> 처음 설치부터 시작한다면 [퀵스타터](quickstart.md)를 먼저 보세요. 실제 화면은 [라이브 데모 허브](https://silbaram.github.io/source-to-sight/?lang=ko)의 **PocketBase · MCP Python SDK · Source to Sight 자체 지도**에서 바로 체험할 수 있습니다.
 
 ---
 
@@ -29,7 +29,7 @@
 
 ### 03 · 조건·결과 그림 (`details/*-rules.html`)
 - 상세 노드의 `조건·결과 그림 열기`로 진입합니다.
-- 핵심 비즈니스 규칙을 앰버(조건)→청록(결과) 카드와 버전 2 맞춤형 인터랙션 그림([OAuth 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html)과 같은 그림 중심 방식)으로 설명합니다.
+- 핵심 비즈니스 규칙을 앰버(조건)→청록(결과) 카드와 버전 2 맞춤형 인터랙션 그림([OAuth 2.0 + PKCE 라이브 예시](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=ko)과 같은 그림 중심 방식)으로 설명합니다.
 - 상단 돌아가기 링크를 누르면 직전에 읽던 기능과 선택 노드를 그대로 복원합니다.
 
 ---

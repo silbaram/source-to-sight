@@ -13,7 +13,7 @@
 | `skills/codebase-atlas/` | **제품 본체** | O | O | 프로젝트 지도 생성 스킬과 페이지 연결 빌더 |
 | `README.md`, `README.ko.md`, `LICENSE`, `docs/` | **제품 안내** | — | O | MIT 라이선스, 설치·퀵스타터, 탐색 안내, 배포 기준 |
 | `assets/` | **데모 · 미디어** | — | O | GitHub Pages 데모 허브(`demo-index.html`), README 미리보기/GIF, OAuth 예시 |
-| `visual-checks/` | **시각 검증 · 라이브 데모** | — | O (`_internal/` 제외) | Hono·MCP Python SDK 한·영 예제(28개), 자체 유지보수 스냅샷(11개), 도형 데모(KO/EN) |
+| `visual-checks/` | **시각 검증 · 라이브 데모** | — | O (`_internal/` 제외) | PocketBase·MCP Python SDK 한·영 예제(28개), 자체 유지보수 스냅샷(11개), 도형 데모(KO/EN) |
 | `.github/workflows/pages.yml` | **배포 자동화** | — | O | `main` 푸시 시 `assets/` + `visual-checks/`를 GitHub Pages로 자동 배포 (`_internal/` 자동 제거) |
 | `tests/` | **개발 전용 QA** | X | O | Python 91개 + 정적 DOM 검사 + Playwright 8개 스위트 (런타임 의존성 없음) |
 | `build/`, `**/_internal/` | **로컬 작업 · 비공개 원본** | X | **절대 제외** | 재생성용 분석 JSON·소스 발췌 보관. Git 제외 범위는 아래 기준 참조 |
