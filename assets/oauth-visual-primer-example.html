@@ -220,8 +220,13 @@
     .svg-kicker { fill: var(--muted); font-size: 9.5px; font-weight: 750; letter-spacing: .06em; }
     .svg-name { fill: var(--ink); font-size: 14px; font-weight: 800; }
     .svg-desc { fill: var(--muted); font-size: 10.5px; }
-    .svg-edge { fill: none; stroke-width: 2.2; stroke-linecap: round; opacity: .5; transition: opacity .2s, stroke-width .2s; }
-    .svg-edge.is-active { opacity: 1; stroke-width: 3.3; }
+    .svg-edge { fill: none; stroke-width: 2.1; stroke-linecap: round; opacity: .45; transition: opacity .2s, stroke-width .2s; }
+    .svg-edge.is-active { opacity: 1; stroke-width: 2.9; }
+    #sim-svg .svg-edge { opacity: .22; stroke-width: 2; }
+    #sim-svg .svg-edge.is-active,
+    #sim-svg .sim-edge-group.is-active .svg-edge { opacity: 1; stroke-width: 2.8; }
+    #sim-svg.is-attack-view .svg-edge:not(.edge-attack) { opacity: .08; }
+    .sim-attacker-box { fill: color-mix(in srgb, var(--rose) 14%, var(--surface)); stroke: var(--rose); stroke-width: 1.8; }
     .edge-redirect { stroke: var(--amber); stroke-dasharray: 7 5; }
     .edge-code { stroke: var(--blue); stroke-dasharray: 2 5; }
     .edge-pkce { stroke: var(--violet); }
@@ -247,7 +252,7 @@
     }
 
     /* Sections */
-    section.block { padding: 54px 0; border-bottom: 1px solid var(--line); }
+    section.block { padding: 54px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 72px; }
     .sec-kicker {
       font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
       color: var(--accent); margin: 0 0 8px;
@@ -466,10 +471,10 @@
           </div>
           <svg id="hero-svg" class="stage-svg" viewBox="0 0 680 356" role="img" aria-label="OAuth 2.0 Authorization Code and PKCE overview diagram">
             <defs>
-              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--amber)"/></marker>
-              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--blue)"/></marker>
-              <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--violet)"/></marker>
-              <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--emerald)"/></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--amber)"/></marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--blue)"/></marker>
+              <marker id="arr-violet" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--violet)"/></marker>
+              <marker id="arr-emerald" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--emerald)"/></marker>
             </defs>
 
             <!-- Trust boundary -->
@@ -600,50 +605,56 @@
           </div>
 
           <div class="sim-stage">
-            <svg id="sim-svg" class="stage-svg" viewBox="0 0 880 258" role="img" aria-label="Authorization Code and PKCE step diagram">
+            <svg id="sim-svg" class="stage-svg" viewBox="0 0 880 284" role="img" aria-label="Authorization Code and PKCE step diagram">
               <defs>
-                <marker id="sa-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--amber)"/></marker>
-                <marker id="sa-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--blue)"/></marker>
-                <marker id="sa-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--violet)"/></marker>
-                <marker id="sa-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--emerald)"/></marker>
-                <marker id="sa-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--rose)"/></marker>
+                <marker id="sa-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--amber)"/></marker>
+                <marker id="sa-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--blue)"/></marker>
+                <marker id="sa-violet" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--violet)"/></marker>
+                <marker id="sa-emerald" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--emerald)"/></marker>
+                <marker id="sa-rose" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--rose)"/></marker>
               </defs>
 
               <!-- 4 columns -->
-              <rect x="16" y="42" width="166" height="92" rx="14" class="svg-node" id="sn-client"/>
-              <text x="99" y="70" text-anchor="middle" class="svg-kicker">CLIENT APP</text>
-              <text x="99" y="94" text-anchor="middle" class="svg-name" data-i18n="snClient">인쇄 앱</text>
-              <text x="99" y="116" text-anchor="middle" class="svg-desc" data-i18n="snClientD">verifier 비밀 보관</text>
+              <rect x="16" y="54" width="166" height="92" rx="14" class="svg-node" id="sn-client"/>
+              <text x="99" y="82" text-anchor="middle" class="svg-kicker">CLIENT APP</text>
+              <text x="99" y="106" text-anchor="middle" class="svg-name" data-i18n="snClient">인쇄 앱</text>
+              <text x="99" y="128" text-anchor="middle" class="svg-desc" data-i18n="snClientD">verifier 비밀 보관</text>
 
-              <rect x="236" y="42" width="166" height="92" rx="14" class="svg-node is-owner" id="sn-browser"/>
-              <text x="319" y="70" text-anchor="middle" class="svg-kicker">BROWSER · OWNER</text>
-              <text x="319" y="94" text-anchor="middle" class="svg-name" data-i18n="snBrowser">브라우저 (나)</text>
-              <text x="319" y="116" text-anchor="middle" class="svg-desc" data-i18n="snBrowserD">리다이렉트 이동 통로</text>
+              <rect x="236" y="54" width="166" height="92" rx="14" class="svg-node is-owner" id="sn-browser"/>
+              <text x="319" y="82" text-anchor="middle" class="svg-kicker">BROWSER · OWNER</text>
+              <text x="319" y="106" text-anchor="middle" class="svg-name" data-i18n="snBrowser">브라우저 (나)</text>
+              <text x="319" y="128" text-anchor="middle" class="svg-desc" data-i18n="snBrowserD">리다이렉트 이동 통로</text>
 
-              <rect x="456" y="42" width="180" height="92" rx="14" class="svg-node is-auth" id="sn-auth"/>
-              <text x="546" y="70" text-anchor="middle" class="svg-kicker">AUTH SERVER</text>
-              <text x="546" y="94" text-anchor="middle" class="svg-name" data-i18n="snAuth">권한 서버</text>
-              <text x="546" y="116" text-anchor="middle" class="svg-desc" data-i18n="snAuthD">challenge 저장 · 검증</text>
+              <rect x="456" y="54" width="180" height="92" rx="14" class="svg-node is-auth" id="sn-auth"/>
+              <text x="546" y="82" text-anchor="middle" class="svg-kicker">AUTH SERVER</text>
+              <text x="546" y="106" text-anchor="middle" class="svg-name" data-i18n="snAuth">권한 서버</text>
+              <text x="546" y="128" text-anchor="middle" class="svg-desc" data-i18n="snAuthD">challenge 저장 · 검증</text>
 
-              <rect x="690" y="42" width="174" height="92" rx="14" class="svg-node is-api" id="sn-api"/>
-              <text x="777" y="70" text-anchor="middle" class="svg-kicker">RESOURCE SERVER</text>
-              <text x="777" y="94" text-anchor="middle" class="svg-name" data-i18n="snApi">사진 API</text>
-              <text x="777" y="116" text-anchor="middle" class="svg-desc" data-i18n="snApiD">Scope 검사 후 반환</text>
+              <rect x="690" y="54" width="174" height="92" rx="14" class="svg-node is-api" id="sn-api"/>
+              <text x="777" y="82" text-anchor="middle" class="svg-kicker">RESOURCE SERVER</text>
+              <text x="777" y="106" text-anchor="middle" class="svg-name" data-i18n="snApi">사진 API</text>
+              <text x="777" y="128" text-anchor="middle" class="svg-desc" data-i18n="snApiD">Scope 검사 후 반환</text>
 
-              <!-- Step connectors -->
-              <path id="se-0" class="svg-edge edge-pkce" d="M 46 40 C 46 12, 152 12, 152 38" marker-end="url(#sa-violet)"/>
-              <path id="se-1" class="svg-edge edge-redirect" d="M 182 72 L 452 72" marker-end="url(#sa-amber)"/>
-              <path id="se-2" class="svg-edge edge-code" d="M 454 106 L 186 106" marker-end="url(#sa-blue)"/>
-              <path id="se-3" class="svg-edge edge-pkce" d="M 150 134 C 240 176, 440 176, 520 138" marker-end="url(#sa-violet)"/>
-              <path id="se-4" class="svg-edge edge-token" d="M 556 134 C 460 194, 220 194, 122 138" marker-end="url(#sa-emerald)"/>
-              <path id="se-5" class="svg-edge edge-token" d="M 99 134 C 250 248, 620 248, 765 138" marker-end="url(#sa-emerald)"/>
+              <!-- Step connectors (never crossing actor cards) -->
+              <path id="se-0" class="svg-edge edge-pkce" d="M 68 50 C 68 16, 130 16, 130 46" marker-end="url(#sa-violet)"/>
+              <g id="se-1" class="sim-edge-group">
+                <path class="svg-edge edge-redirect" d="M 186 84 L 230 84" marker-end="url(#sa-amber)"/>
+                <path class="svg-edge edge-redirect" d="M 406 84 L 450 84" marker-end="url(#sa-amber)"/>
+              </g>
+              <g id="se-2" class="sim-edge-group">
+                <path class="svg-edge edge-code" d="M 452 116 L 408 116" marker-end="url(#sa-blue)"/>
+                <path class="svg-edge edge-code" d="M 232 116 L 188 116" marker-end="url(#sa-blue)"/>
+              </g>
+              <path id="se-3" class="svg-edge edge-pkce" d="M 152 150 C 152 194, 506 194, 506 154" marker-end="url(#sa-violet)"/>
+              <path id="se-4" class="svg-edge edge-token" d="M 556 150 C 556 234, 102 234, 102 154" marker-end="url(#sa-emerald)"/>
+              <path id="se-5" class="svg-edge edge-token" d="M 52 150 C 52 276, 777 276, 777 154" marker-end="url(#sa-emerald)"/>
 
               <!-- Attacker overlay -->
               <g id="sim-attacker-g" opacity="0">
-                <rect x="246" y="184" width="174" height="58" rx="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.8"/>
-                <text x="333" y="208" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rose)" data-i18n="atkBox">공격자 (code 탈취)</text>
-                <text x="333" y="227" text-anchor="middle" font-size="10.5" fill="var(--rose)" data-i18n="atkSub">verifier 없음 → 차단!</text>
-                <path class="svg-edge edge-attack is-active" d="M 420 212 C 472 212, 502 184, 528 140" marker-end="url(#sa-rose)"/>
+                <rect x="230" y="196" width="178" height="60" rx="12" class="sim-attacker-box"/>
+                <text x="319" y="221" text-anchor="middle" font-size="12" font-weight="800" fill="var(--rose)" data-i18n="atkBox">공격자 (code 탈취)</text>
+                <text x="319" y="241" text-anchor="middle" font-size="10.5" fill="var(--rose)" data-i18n="atkSub">verifier 없음 → 차단!</text>
+                <path class="svg-edge edge-attack is-active" d="M 408 226 C 478 226, 524 202, 532 154" marker-end="url(#sa-rose)"/>
               </g>
             </svg>
           </div>
@@ -1162,14 +1173,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const active = i === simStep && !(showAttack && (i === 3 || i === 4 || i === 5));
         edge.classList.toggle('is-active', active);
       }
+      document.getElementById('sim-svg').classList.toggle('is-attack-view', showAttack);
       document.getElementById('sim-attacker-g').setAttribute('opacity', showAttack ? '1' : '0');
       const nodeMap = [
         ['sn-client'],
         ['sn-client', 'sn-browser', 'sn-auth'],
         ['sn-auth', 'sn-browser', 'sn-client'],
-        ['sn-client', 'sn-auth'],
-        ['sn-auth', 'sn-client'],
-        ['sn-client', 'sn-api']
+        showAttack ? ['sn-auth'] : ['sn-client', 'sn-auth'],
+        showAttack ? ['sn-auth'] : ['sn-auth', 'sn-client'],
+        showAttack ? ['sn-api'] : ['sn-client', 'sn-api']
       ];
       ['sn-client', 'sn-browser', 'sn-auth', 'sn-api'].forEach(id => {
         document.getElementById(id).classList.toggle('is-active', nodeMap[simStep].includes(id));
