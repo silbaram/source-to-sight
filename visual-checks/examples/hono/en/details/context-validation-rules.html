@@ -1044,6 +1044,359 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   color:var(--ink);
   overflow-wrap:anywhere;
 }
+.evidence-item .location-sep{color:var(--muted)}
+.evidence-item .location-symbol{color:var(--accent);font-weight:650}
+
+.node-source-location{
+  margin:10px 0 14px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.node-source-location.is-failed{
+  border-color:var(--warning-line);
+  background:var(--warning);
+}
+.node-location-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.node-source-location .evidence-status{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.node-source-location .evidence-status.failed{
+  color:var(--amber);
+  background:var(--badge);
+}
+.node-location-more{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.node-location-more.has-failed{
+  color:var(--amber);
+}
+.node-location-line{
+  font:11.5px/1.6 ui-monospace,S2S,monospace;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.node-location-sep{color:var(--muted)}
+.node-location-symbol{
+  color:var(--accent);
+  font-weight:700;
+}
+.node-location-lines{
+  color:var(--muted);
+  font-weight:600;
+}
+.node-location-note{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--amber);
+}
+.node-location-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.node-location-actions button{
+  margin:0;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.node-location-actions button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.panel-trust{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.panel-trust-badge,
+.panel-trust-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.panel-trust-badge.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.panel-trust-badge.is-inferred,
+.panel-trust-badge.is-uncertain{
+  color:var(--amber);
+  background:var(--badge);
+  border:1px solid var(--warning-line);
+}
+.panel-trust-count{
+  color:var(--muted);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-passed{
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-failed{
+  color:var(--amber);
+  background:var(--warning);
+  border:1px solid var(--warning-line);
+}
+
+.panel .panel-report{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel .panel-report>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.45;
+  padding:2px 0;
+}
+.panel .panel-report>summary::-webkit-details-marker{display:none}
+.panel .panel-report>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .16s ease;
+}
+.panel .panel-report[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.panel .panel-report[open]>summary{
+  color:var(--ink);
+  margin-bottom:8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.panel-report-body{display:flex;flex-direction:column;gap:8px}
+.panel-report-label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+.panel-report-note{
+  width:100%;
+  padding:7px 10px;
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+}
+.panel-report-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.panel-report-copy,
+.panel-report-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  text-decoration:none;
+}
+.panel-report-copy{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.panel-report-copy:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.panel-report-link{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.panel-report-link:hover{
+  border-color:var(--accent);
+  background:var(--hover);
+}
+
+.trust-summary{
+  margin-top:12px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper);
+}
+.trust-summary.is-attention{
+  border-color:var(--warning-line);
+  border-left:3px solid var(--amber);
+  background:var(--warning);
+}
+.trust-summary-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.trust-summary-label{
+  font-size:11px;
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.trust-summary-metrics{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trust-metric{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.trust-metric.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.trust-metric.is-warn{
+  color:var(--amber);
+  background:var(--badge);
+  border-color:var(--warning-line);
+}
+.trust-summary-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-left:auto;
+}
+.trust-report-copy,
+.trust-report-template{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-decoration:none;
+}
+.trust-report-copy{color:var(--ink)}
+.trust-report-copy:hover{border-color:var(--accent);color:var(--accent)}
+.trust-report-template{color:var(--accent)}
+.trust-report-template:hover{border-color:var(--accent);background:var(--hover)}
+.trust-summary-callout{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--warning-line);
+}
+.trust-callout-title{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--amber);
+  line-height:1.5;
+}
+.trust-callout-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin-top:8px;
+}
+.trust-callout-group strong{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.trust-callout-group ul{
+  margin:0;
+  padding-left:16px;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-callout-group li+li{margin-top:3px}
+.trust-callout-fallback{
+  margin:0;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-summary-jump{
+  margin-top:9px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--warning-line);
+}
+.trust-summary-jump:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){
+  .node-location-actions button,
+  .panel-report-copy,
+  .panel-report-link,
+  .trust-report-copy,
+  .trust-report-template,
+  .trust-summary-jump{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .trust-summary-actions{margin-left:0}
+}
 
 .panel .capability-button,
 .panel .region-process{
@@ -1698,7 +2051,11 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
     <a class="brand" href="#explanation" aria-label="Source to Sight"><span class="brand-mark" aria-hidden="true">◎</span> source to sight<span class="brand-dot">.</span></a>
     <div class="header-actions"><span class="snapshot">honojs/hono · 78e7667f · 2026-12-07T22:46:02Z</span><button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label"></span></button></div>
   </header>
-  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / RULES & REASONS <span class="pill">Scoped analysis</span></p><h1>Context Helpers &amp; Request/Response Validation · Rules Primer</h1><p class="primer-purpose">Compare core branching rules interactively and expand the verified source locations below each scene.</p><ol class="reading-path" aria-label="Explanation reading stages"><li>Project</li><li>Capability</li><li>Process</li><li aria-current="step">Condition & result pictures</li></ol><details class="review-details"><summary>Analysis source and review scope</summary><p class="provenance">Authored directly from Hono core sources (hono, hono-base, compose, routers, request, validator, and context). · Pending human review</p></details><nav class="links" aria-label="Related explanations"><a data-layer="atlas" href="../project.html">← Back to the project map</a><a data-layer="behavior" href="context-validation.html">← Back to the capability process</a></nav></section><nav class="primer-contents" aria-label="Explanation contents"><a href="#figure-validation-gate">Validation Gate: Pass vs Early Rejection vs 400 Parse Error</a><a href="#figure-response-merge">Body Cache Reuse &amp; Context Response Merging</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-validation-gate" aria-labelledby="figure-validation-gate-title"><h2 id="figure-validation-gate-title">Validation Gate: Pass vs Early Rejection vs 400 Parse Error</h2><div class="authored-picture"><div class="scene-card"><div class="scene-controls" role="group" aria-label="Select validation outcome"><button type="button" data-mode="valid" aria-pressed="true">Valid Payload</button><button type="button" data-mode="reject" aria-pressed="false">Invalid (Custom Response)</button><button type="button" data-mode="malformed" aria-pressed="false">Malformed Body (400 Error)</button></div><div class="scene-stage"><div class="scene-box" data-box="parse" data-state="active"><span class="scene-badge">Parsed</span><strong>Target Extraction</strong><span>JSON, form, query, headers</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="check" data-state="active"><span class="scene-badge">Passed</span><strong>Validator Callback</strong><span>Validates or rejects</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="store" data-state="active"><span class="scene-badge">Stored</span><strong>Store Valid Data</strong><span>Saved on HonoRequest</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="handler" data-state="active"><span class="scene-badge">Executed</span><strong>Route Handler</strong><span>Builds Response safely</span></div></div><p class="scene-result" role="status">Valid data is stored on HonoRequest and control passes to the route handler.</p><p class="scene-limit">If the request&#x27;s Content-Type does not match JSON or form media types, validator skips parsing and passes an empty object to the callback.</p></div></div><details class="authored-evidence"><summary>Conditions, reasons, exceptions and code evidence</summary><article class="rule-case" id="figure-validation-gate-case-0" data-rule-id="rule-ctx-val-branch"><span class="pill confirmed">Location & claim checked</span><div class="condition-result"><div class="rule-condition"><h3>When</h3><p>When validator middleware parses JSON or FormData or invokes the validation callback</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>Then</h3><p>Raises a 400 HTTP exception before validation on malformed JSON or FormData; if the callback returns a Response, returns it immediately without continuing to the route handler.</p></div></div><div class="rule-reason"><h3>Why does this happen?</h3><p>Ensures invalid payloads never reach route handlers.</p></div><div class="rule-exceptions"><h3>Exceptions and scope</h3><ul><li>If the request&#x27;s Content-Type does not match JSON or form media types, validator passes an empty object to the callback instead of parsing.</li></ul></div><details class="rule-evidence"><summary>Evidence and full explanation</summary><p>Malformed bodies throw a 400 error, and returning a Response from validation short-circuits immediately.</p><p>Verified inputs, conditions, branches, and outputs directly from the Hono source.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Extracted target payload</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Malformed JSON/Form -&gt; 400 error</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Valid value -&gt; store &amp; call next</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/request.ts</strong><span>Lines 344–359</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Returned Response -&gt; skip handler</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Runs the user validation callback with the extracted payload. If it returns a Response, short-circuits immediately before the route handler; otherwise accepts the validated value.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Halts the pipeline before the route handler either by raising a 400 HTTP exception on malformed bodies or by returning the validator&#x27;s custom Response.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Stores validated output per target on HonoRequest for downstream handlers, alongside per-request Context variables, staged status codes, and prepared headers.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/request.ts</strong><span>Lines 344–359</span></li><li><span>Location matches</span><strong>src/context.ts</strong><span>Lines 519–561</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Extracts the requested input slice in validation middleware. Checks media type for JSON and form targets and raises a 400 HTTP exception immediately if the body is malformed.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div></details><style>#figure-validation-gate .scene-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / RULES & REASONS <span class="pill">Scoped analysis</span></p><h1>Context Helpers &amp; Request/Response Validation · Rules Primer</h1><p class="primer-purpose">Compare core branching rules interactively and expand the verified source locations below each scene.</p><ol class="reading-path" aria-label="Explanation reading stages"><li>Project</li><li>Capability</li><li>Process</li><li aria-current="step">Condition & result pictures</li></ol><section class="trust-summary" data-analysis-status="complete" aria-label="Analysis trust summary"><div class="trust-summary-bar"><span class="trust-summary-label">Analysis trust</span><div class="trust-summary-metrics"><span class="trust-metric is-confirmed" data-metric="confirmed">Confirmed 30</span><span class="trust-metric" data-metric="inferred">Inferred 0</span><span class="trust-metric" data-metric="uncertain">Uncertain 0</span><span class="trust-metric" data-metric="unresolved">Unresolved 0</span><span class="trust-metric" data-metric="warnings">Warnings 0</span></div><div class="trust-summary-actions"><button type="button" class="trust-report-copy" data-report="### Source to Sight explanation issue report
+- **Subject key**: cap-context-validation (Context Helpers &amp; Request/Response Validation · logic)
+- **Snapshot**: honojs/hono · 78e7667fc4d1 · main · 2026-12-07T22:46:02Z
+- **Analysis status**: complete (confirmed 30, inferred 0, uncertain 0, unresolved 0, warnings 0)
+- **One-line note**: (Add a one-line note describing what looks inaccurate)">Copy issue report</button><a class="trust-report-template" href="https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md" target="_blank" rel="noopener noreferrer">Issue template ↗</a></div></div></section><details class="review-details"><summary>Analysis source and review scope</summary><p class="provenance">Authored directly from Hono core sources (hono, hono-base, compose, routers, request, validator, and context). · Pending human review</p></details><nav class="links" aria-label="Related explanations"><a data-layer="atlas" href="../project.html">← Back to the project map</a><a data-layer="behavior" href="context-validation.html">← Back to the capability process</a></nav></section><nav class="primer-contents" aria-label="Explanation contents"><a href="#figure-validation-gate">Validation Gate: Pass vs Early Rejection vs 400 Parse Error</a><a href="#figure-response-merge">Body Cache Reuse &amp; Context Response Merging</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-validation-gate" aria-labelledby="figure-validation-gate-title"><h2 id="figure-validation-gate-title">Validation Gate: Pass vs Early Rejection vs 400 Parse Error</h2><div class="authored-picture"><div class="scene-card"><div class="scene-controls" role="group" aria-label="Select validation outcome"><button type="button" data-mode="valid" aria-pressed="true">Valid Payload</button><button type="button" data-mode="reject" aria-pressed="false">Invalid (Custom Response)</button><button type="button" data-mode="malformed" aria-pressed="false">Malformed Body (400 Error)</button></div><div class="scene-stage"><div class="scene-box" data-box="parse" data-state="active"><span class="scene-badge">Parsed</span><strong>Target Extraction</strong><span>JSON, form, query, headers</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="check" data-state="active"><span class="scene-badge">Passed</span><strong>Validator Callback</strong><span>Validates or rejects</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="store" data-state="active"><span class="scene-badge">Stored</span><strong>Store Valid Data</strong><span>Saved on HonoRequest</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="handler" data-state="active"><span class="scene-badge">Executed</span><strong>Route Handler</strong><span>Builds Response safely</span></div></div><p class="scene-result" role="status">Valid data is stored on HonoRequest and control passes to the route handler.</p><p class="scene-limit">If the request&#x27;s Content-Type does not match JSON or form media types, validator skips parsing and passes an empty object to the callback.</p></div></div><details class="authored-evidence"><summary>Conditions, reasons, exceptions and code evidence</summary><article class="rule-case" id="figure-validation-gate-case-0" data-rule-id="rule-ctx-val-branch"><span class="pill confirmed">Location & claim checked</span><div class="condition-result"><div class="rule-condition"><h3>When</h3><p>When validator middleware parses JSON or FormData or invokes the validation callback</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>Then</h3><p>Raises a 400 HTTP exception before validation on malformed JSON or FormData; if the callback returns a Response, returns it immediately without continuing to the route handler.</p></div></div><div class="rule-reason"><h3>Why does this happen?</h3><p>Ensures invalid payloads never reach route handlers.</p></div><div class="rule-exceptions"><h3>Exceptions and scope</h3><ul><li>If the request&#x27;s Content-Type does not match JSON or form media types, validator passes an empty object to the callback instead of parsing.</li></ul></div><details class="rule-evidence"><summary>Evidence and full explanation</summary><p>Malformed bodies throw a 400 error, and returning a Response from validation short-circuits immediately.</p><p>Verified inputs, conditions, branches, and outputs directly from the Hono source.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Extracted target payload</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Malformed JSON/Form -&gt; 400 error</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Valid value -&gt; store &amp; call next</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/request.ts</strong><span>Lines 344–359</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Returned Response -&gt; skip handler</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Runs the user validation callback with the extracted payload. If it returns a Response, short-circuits immediately before the route handler; otherwise accepts the validated value.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Halts the pipeline before the route handler either by raising a 400 HTTP exception on malformed bodies or by returning the validator&#x27;s custom Response.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Stores validated output per target on HonoRequest for downstream handlers, alongside per-request Context variables, staged status codes, and prepared headers.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 163–172</span></li><li><span>Location matches</span><strong>src/request.ts</strong><span>Lines 344–359</span></li><li><span>Location matches</span><strong>src/context.ts</strong><span>Lines 519–561</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">Location & claim checked</span><p>Extracts the requested input slice in validation middleware. Checks media type for JSON and form targets and raises a 400 HTTP exception immediately if the body is malformed.</p><ul class="rule-locations"><li><span>Location matches</span><strong>src/validator/validator.ts</strong><span>Lines 89–162</span></li><li><span>Location matches</span><strong>src/http-exception.ts</strong><span>Lines 46–78</span></li></ul></div></details><style>#figure-validation-gate .scene-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 #figure-validation-gate .scene-card p{font-size:14px;line-height:1.75;margin:0}
 #figure-validation-gate .scene-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 #figure-validation-gate .scene-controls button{min-height:42px;font-size:13px;font-weight:600;padding:9px 15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -1954,21 +2311,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     select(0);
   }
   let noticeTimer;
-  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',async()=>{
-    const command=button.dataset.command;
-    if(!command?.trim())return;
+  async function copyText(button, text, fallbackMessage) {
+    if(!text?.trim())return;
     let message=t('복사했습니다.','Copied.');
-    try{await navigator.clipboard.writeText(command);}
+    try{await navigator.clipboard.writeText(text);}
     catch{
-      const field=document.createElement('textarea');field.value=command;button.after(field);field.select();
+      const field=document.createElement('textarea');field.value=text;button.after(field);field.select();
       let copied=false;
-      try{copied=document.execCommand('copy');}catch{/* Keep the command available for manual copying. */}
+      try{copied=document.execCommand('copy');}catch{/* Keep text available for manual copying. */}
       if(copied)field.remove();
-      else message=t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.');
+      else message=fallbackMessage;
     }
     const notice=document.getElementById('announcement');notice.textContent=message;notice.classList.add('visible');
     clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3000);
-  });
+  }
+  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.command,t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.')
+  ));
+  for(const button of document.querySelectorAll('#explanation > .primer-intro .trust-report-copy[data-report]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.report,t('표시된 신고 내용을 선택해 복사해 주세요.','Select and copy the displayed issue report.')
+  ));
   document.getElementById('offline-note').textContent=t('오프라인 설명서 · 조건을 비교하고 근거를 확인할 수 있습니다.','Offline explanation · compare conditions and inspect their evidence.');
   document.documentElement.dataset.ready='true';
 })();

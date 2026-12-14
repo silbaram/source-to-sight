@@ -1044,6 +1044,359 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   color:var(--ink);
   overflow-wrap:anywhere;
 }
+.evidence-item .location-sep{color:var(--muted)}
+.evidence-item .location-symbol{color:var(--accent);font-weight:650}
+
+.node-source-location{
+  margin:10px 0 14px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.node-source-location.is-failed{
+  border-color:var(--warning-line);
+  background:var(--warning);
+}
+.node-location-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.node-source-location .evidence-status{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.node-source-location .evidence-status.failed{
+  color:var(--amber);
+  background:var(--badge);
+}
+.node-location-more{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.node-location-more.has-failed{
+  color:var(--amber);
+}
+.node-location-line{
+  font:11.5px/1.6 ui-monospace,S2S,monospace;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.node-location-sep{color:var(--muted)}
+.node-location-symbol{
+  color:var(--accent);
+  font-weight:700;
+}
+.node-location-lines{
+  color:var(--muted);
+  font-weight:600;
+}
+.node-location-note{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--amber);
+}
+.node-location-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.node-location-actions button{
+  margin:0;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.node-location-actions button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.panel-trust{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.panel-trust-badge,
+.panel-trust-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.panel-trust-badge.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.panel-trust-badge.is-inferred,
+.panel-trust-badge.is-uncertain{
+  color:var(--amber);
+  background:var(--badge);
+  border:1px solid var(--warning-line);
+}
+.panel-trust-count{
+  color:var(--muted);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-passed{
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-failed{
+  color:var(--amber);
+  background:var(--warning);
+  border:1px solid var(--warning-line);
+}
+
+.panel .panel-report{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel .panel-report>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.45;
+  padding:2px 0;
+}
+.panel .panel-report>summary::-webkit-details-marker{display:none}
+.panel .panel-report>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .16s ease;
+}
+.panel .panel-report[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.panel .panel-report[open]>summary{
+  color:var(--ink);
+  margin-bottom:8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.panel-report-body{display:flex;flex-direction:column;gap:8px}
+.panel-report-label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+.panel-report-note{
+  width:100%;
+  padding:7px 10px;
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+}
+.panel-report-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.panel-report-copy,
+.panel-report-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  text-decoration:none;
+}
+.panel-report-copy{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.panel-report-copy:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.panel-report-link{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.panel-report-link:hover{
+  border-color:var(--accent);
+  background:var(--hover);
+}
+
+.trust-summary{
+  margin-top:12px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper);
+}
+.trust-summary.is-attention{
+  border-color:var(--warning-line);
+  border-left:3px solid var(--amber);
+  background:var(--warning);
+}
+.trust-summary-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.trust-summary-label{
+  font-size:11px;
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.trust-summary-metrics{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trust-metric{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.trust-metric.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.trust-metric.is-warn{
+  color:var(--amber);
+  background:var(--badge);
+  border-color:var(--warning-line);
+}
+.trust-summary-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-left:auto;
+}
+.trust-report-copy,
+.trust-report-template{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-decoration:none;
+}
+.trust-report-copy{color:var(--ink)}
+.trust-report-copy:hover{border-color:var(--accent);color:var(--accent)}
+.trust-report-template{color:var(--accent)}
+.trust-report-template:hover{border-color:var(--accent);background:var(--hover)}
+.trust-summary-callout{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--warning-line);
+}
+.trust-callout-title{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--amber);
+  line-height:1.5;
+}
+.trust-callout-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin-top:8px;
+}
+.trust-callout-group strong{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.trust-callout-group ul{
+  margin:0;
+  padding-left:16px;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-callout-group li+li{margin-top:3px}
+.trust-callout-fallback{
+  margin:0;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-summary-jump{
+  margin-top:9px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--warning-line);
+}
+.trust-summary-jump:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){
+  .node-location-actions button,
+  .panel-report-copy,
+  .panel-report-link,
+  .trust-report-copy,
+  .trust-report-template,
+  .trust-summary-jump{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .trust-summary-actions{margin-left:0}
+}
 
 .panel .capability-button,
 .panel .region-process{
@@ -1698,7 +2051,11 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
     <a class="brand" href="#explanation" aria-label="Source to Sight"><span class="brand-mark" aria-hidden="true">◎</span> source to sight<span class="brand-dot">.</span></a>
     <div class="header-actions"><span class="snapshot">modelcontextprotocol/python-sdk · 77001c96 · 2026-12-07T22:44:29Z</span><button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label"></span></button></div>
   </header>
-  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>MCPServer 도구 등록과 실행 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 실제 구현 근거를 확인하세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">MCP Python SDK v2 실제 소스와 서버 테스트를 읽고 정리한 구조·동작 설명 (실행 로그 아님) · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="tool-call-execution.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-tool-call-outcomes">도구 호출 조건에 따라 응답이 어떻게 달라질까?</a><a href="#figure-tool-output-shaping">반환값이 구조화 출력과 콘텐츠 블록으로 조립되는 규칙</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-tool-call-outcomes" aria-labelledby="figure-tool-call-outcomes-title"><h2 id="figure-tool-call-outcomes-title">도구 호출 조건에 따라 응답이 어떻게 달라질까?</h2><div class="authored-picture"><div class="picture"><div class="picture-main"><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>들어온 도구 호출</strong><span>도구 이름: 레지스트리 조회 대상</span><span>인자: 스키마 검증 대상</span><span>실행 상태: 정상 또는 예외</span></div><div class="picture-seal"><b aria-hidden="true">⇄</b><strong>조건을 선택해 비교하세요</strong></div><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>클라이언트에 전달되는 결과</strong><span>정상 결과 또는 오류 경계</span><span>진단 문구 공개 범위 결정</span><span>서버 로그 기록 여부 결정</span></div></div><div class="picture-controls" role="group" aria-label="도구 호출 시나리오 비교"><button type="button" data-case="valid" aria-pressed="false">정상 도구 호출</button><button type="button" data-case="invalid-args" aria-pressed="false">인자 스키마 불일치</button><button type="button" data-case="unknown-tool" aria-pressed="false">미등록 도구 호출</button><button type="button" data-case="crash" aria-pressed="false">예기치 않은 서버 크래시</button><button type="button" data-case="reset">전체 비교</button></div><p class="picture-result" role="status">버튼을 눌러 정상 호출, 인자 불일치, 미등록 도구, 예기치 않은 크래시 각각의 응답 경계를 비교해 보세요.</p><p class="picture-limit">도구가 프로토콜 오류를 직접 발생시키면 도구 오류 결과로 감싸지 않고 최상위 JSON-RPC 오류로 올립니다.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-tool-call-outcomes-case-0" data-rule-id="rule-tool-lookup"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>요청한 도구 이름이 도구 레지스트리에 없을 때, 또는 이미 등록된 이름으로 다시 추가할 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>미등록 이름 호출은 즉시 도구 오류로 중단합니다. 중복 등록은 기존 도구를 덮어쓰지 않고 그대로 반환합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>호출 시점에 없는 함수가 실행되는 것을 막고, 중복 등록으로 기존 도구 계약이 조용히 바뀌지 않게 보호합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>초기 생성자 목록으로 여러 도구를 넘길 때는 경고를 남기며 마지막 항목이 사전에 저장됩니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>등록되지 않은 도구는 실행하지 않고, 중복 등록 시 기존 도구를 유지합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 39–67</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 31–33</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li></ul></details></article><article class="rule-case" id="figure-tool-call-outcomes-case-1" data-rule-id="rule-tool-validation"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>호출 인자가 도구 입력 스키마와 맞지 않을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>도구 함수를 호출하지 않고, 호출자나 모델이 인자를 고칠 수 있도록 검증 실패 도구 오류로 돌려줍니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>문자열로 감싸진 JSON 컬렉션을 유연하게 수용하면서도 잘못된 타입이나 누락된 필수 인자가 도구 내부로 들어가지 않게 차단합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>사용자 정의 검증기에서 예기치 않은 예외가 나면 일반 검증 오류가 아니라 서버 크래시로 분류합니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>도구 본문 실행 전에 JSON 사전 파싱과 스키마 검증을 먼저 통과해야 합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 151–159</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 240–280</span></li><li><span>위치 일치</span><strong>tests/server/mcpserver/test_func_metadata.py</strong><span>줄 139–164</span></li></ul></details></article><article class="rule-case" id="figure-tool-call-outcomes-case-2" data-rule-id="rule-tool-error-boundary"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>도구 실행 중 도구 오류, 프로토콜 오류, 또는 예기치 않은 예외가 발생할 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>프로토콜 오류는 JSON-RPC 오류로 올리고, 도구·검증 오류는 사유와 함께 오류 결과로 반환하며, 크래시는 일반 오류 문구만 노출합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>모델이 스스로 고칠 수 있는 오류는 알려 주되, 서버 내부 스택이나 민감한 예외 메시지가 클라이언트로 새지 않게 격리합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>예기치 않은 크래시의 전체 트레이스백은 서버 로거에 기록됩니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>의도적 오류는 상세 안내를 전하고, 예기치 않은 크래시는 내부 내용을 숨깁니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 437–456</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>미등록 도구, 인자 스키마 불일치, 의도적 도구 오류는 호출자가 수정할 수 있는 오류 결과로 반환합니다. 프로토콜 오류는 그대로 올리고, 예기치 않은 크래시는 내부 예외 문구를 서버 로그에만 남깁니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 437–456</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>함수 데코레이터로 스키마와 함께 등록해 둔 도구 사전에서 이름으로 도구를 찾습니다. 등록되지 않은 이름이면 즉시 오류 분기로 보냅니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 669–737</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 39–67</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 31–33</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 65–132</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>문자열로 직렬화되어 들어온 배열·객체 인자를 먼저 JSON으로 복원한 뒤, 생성된 Pydantic 인자 모델로 타입과 필수 값을 검증합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 151–159</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 240–280</span></li><li><span>위치 일치</span><strong>tests/server/mcpserver/test_func_metadata.py</strong><span>줄 139–164</span></li></ul></div></details><style>
+  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>MCPServer 도구 등록과 실행 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 실제 구현 근거를 확인하세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><section class="trust-summary" data-analysis-status="complete" aria-label="분석 신뢰도 요약"><div class="trust-summary-bar"><span class="trust-summary-label">분석 신뢰도</span><div class="trust-summary-metrics"><span class="trust-metric is-confirmed" data-metric="confirmed">확정 37</span><span class="trust-metric" data-metric="inferred">추정 0</span><span class="trust-metric" data-metric="uncertain">불확실 0</span><span class="trust-metric" data-metric="unresolved">미해소 질문 0</span><span class="trust-metric" data-metric="warnings">경고 0</span></div><div class="trust-summary-actions"><button type="button" class="trust-report-copy" data-report="### Source to Sight 설명 오류 신고
+- **대상 키**: tool-call-execution (MCPServer 도구 등록과 실행 흐름 · logic)
+- **스냅샷**: modelcontextprotocol/python-sdk · 77001c96f950 · main · 2026-12-07T22:44:29Z
+- **분석 상태**: complete (확정 37, 추정 0, 불확실 0, 미해소 0, 경고 0)
+- **한 줄 메모**: (발견한 오류나 수정 제안을 한 줄로 적어 주세요)">신고 내용 복사</button><a class="trust-report-template" href="https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md" target="_blank" rel="noopener noreferrer">이슈 템플릿 ↗</a></div></div></section><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">MCP Python SDK v2 실제 소스와 서버 테스트를 읽고 정리한 구조·동작 설명 (실행 로그 아님) · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="tool-call-execution.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-tool-call-outcomes">도구 호출 조건에 따라 응답이 어떻게 달라질까?</a><a href="#figure-tool-output-shaping">반환값이 구조화 출력과 콘텐츠 블록으로 조립되는 규칙</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-tool-call-outcomes" aria-labelledby="figure-tool-call-outcomes-title"><h2 id="figure-tool-call-outcomes-title">도구 호출 조건에 따라 응답이 어떻게 달라질까?</h2><div class="authored-picture"><div class="picture"><div class="picture-main"><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>들어온 도구 호출</strong><span>도구 이름: 레지스트리 조회 대상</span><span>인자: 스키마 검증 대상</span><span>실행 상태: 정상 또는 예외</span></div><div class="picture-seal"><b aria-hidden="true">⇄</b><strong>조건을 선택해 비교하세요</strong></div><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>클라이언트에 전달되는 결과</strong><span>정상 결과 또는 오류 경계</span><span>진단 문구 공개 범위 결정</span><span>서버 로그 기록 여부 결정</span></div></div><div class="picture-controls" role="group" aria-label="도구 호출 시나리오 비교"><button type="button" data-case="valid" aria-pressed="false">정상 도구 호출</button><button type="button" data-case="invalid-args" aria-pressed="false">인자 스키마 불일치</button><button type="button" data-case="unknown-tool" aria-pressed="false">미등록 도구 호출</button><button type="button" data-case="crash" aria-pressed="false">예기치 않은 서버 크래시</button><button type="button" data-case="reset">전체 비교</button></div><p class="picture-result" role="status">버튼을 눌러 정상 호출, 인자 불일치, 미등록 도구, 예기치 않은 크래시 각각의 응답 경계를 비교해 보세요.</p><p class="picture-limit">도구가 프로토콜 오류를 직접 발생시키면 도구 오류 결과로 감싸지 않고 최상위 JSON-RPC 오류로 올립니다.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-tool-call-outcomes-case-0" data-rule-id="rule-tool-lookup"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>요청한 도구 이름이 도구 레지스트리에 없을 때, 또는 이미 등록된 이름으로 다시 추가할 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>미등록 이름 호출은 즉시 도구 오류로 중단합니다. 중복 등록은 기존 도구를 덮어쓰지 않고 그대로 반환합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>호출 시점에 없는 함수가 실행되는 것을 막고, 중복 등록으로 기존 도구 계약이 조용히 바뀌지 않게 보호합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>초기 생성자 목록으로 여러 도구를 넘길 때는 경고를 남기며 마지막 항목이 사전에 저장됩니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>등록되지 않은 도구는 실행하지 않고, 중복 등록 시 기존 도구를 유지합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 39–67</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 31–33</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li></ul></details></article><article class="rule-case" id="figure-tool-call-outcomes-case-1" data-rule-id="rule-tool-validation"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>호출 인자가 도구 입력 스키마와 맞지 않을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>도구 함수를 호출하지 않고, 호출자나 모델이 인자를 고칠 수 있도록 검증 실패 도구 오류로 돌려줍니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>문자열로 감싸진 JSON 컬렉션을 유연하게 수용하면서도 잘못된 타입이나 누락된 필수 인자가 도구 내부로 들어가지 않게 차단합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>사용자 정의 검증기에서 예기치 않은 예외가 나면 일반 검증 오류가 아니라 서버 크래시로 분류합니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>도구 본문 실행 전에 JSON 사전 파싱과 스키마 검증을 먼저 통과해야 합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 151–159</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 240–280</span></li><li><span>위치 일치</span><strong>tests/server/mcpserver/test_func_metadata.py</strong><span>줄 139–164</span></li></ul></details></article><article class="rule-case" id="figure-tool-call-outcomes-case-2" data-rule-id="rule-tool-error-boundary"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>도구 실행 중 도구 오류, 프로토콜 오류, 또는 예기치 않은 예외가 발생할 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>프로토콜 오류는 JSON-RPC 오류로 올리고, 도구·검증 오류는 사유와 함께 오류 결과로 반환하며, 크래시는 일반 오류 문구만 노출합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>모델이 스스로 고칠 수 있는 오류는 알려 주되, 서버 내부 스택이나 민감한 예외 메시지가 클라이언트로 새지 않게 격리합니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>예기치 않은 크래시의 전체 트레이스백은 서버 로거에 기록됩니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>의도적 오류는 상세 안내를 전하고, 예기치 않은 크래시는 내부 내용을 숨깁니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 437–456</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>미등록 도구, 인자 스키마 불일치, 의도적 도구 오류는 호출자가 수정할 수 있는 오류 결과로 반환합니다. 프로토콜 오류는 그대로 올리고, 예기치 않은 크래시는 내부 예외 문구를 서버 로그에만 남깁니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 437–456</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>함수 데코레이터로 스키마와 함께 등록해 둔 도구 사전에서 이름으로 도구를 찾습니다. 등록되지 않은 이름이면 즉시 오류 분기로 보냅니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/server.py</strong><span>줄 669–737</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 39–67</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 31–33</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/tool_manager.py</strong><span>줄 75–87</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 65–132</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>문자열로 직렬화되어 들어온 배열·객체 인자를 먼저 JSON으로 복원한 뒤, 생성된 Pydantic 인자 모델로 타입과 필수 값을 검증합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/tools/base.py</strong><span>줄 134–215</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 151–159</span></li><li><span>위치 일치</span><strong>src/mcp/server/mcpserver/utilities/func_metadata.py</strong><span>줄 240–280</span></li><li><span>위치 일치</span><strong>tests/server/mcpserver/test_func_metadata.py</strong><span>줄 139–164</span></li></ul></div></details><style>
 #figure-tool-call-outcomes .picture{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 #figure-tool-call-outcomes .picture p{font-size:14px;line-height:1.8;margin:0}
 #figure-tool-call-outcomes .picture-main{display:flex;align-items:center;justify-content:center;gap:24px;min-height:260px;padding:10px 0 22px;flex-wrap:wrap}
@@ -1944,21 +2301,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     select(0);
   }
   let noticeTimer;
-  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',async()=>{
-    const command=button.dataset.command;
-    if(!command?.trim())return;
+  async function copyText(button, text, fallbackMessage) {
+    if(!text?.trim())return;
     let message=t('복사했습니다.','Copied.');
-    try{await navigator.clipboard.writeText(command);}
+    try{await navigator.clipboard.writeText(text);}
     catch{
-      const field=document.createElement('textarea');field.value=command;button.after(field);field.select();
+      const field=document.createElement('textarea');field.value=text;button.after(field);field.select();
       let copied=false;
-      try{copied=document.execCommand('copy');}catch{/* Keep the command available for manual copying. */}
+      try{copied=document.execCommand('copy');}catch{/* Keep text available for manual copying. */}
       if(copied)field.remove();
-      else message=t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.');
+      else message=fallbackMessage;
     }
     const notice=document.getElementById('announcement');notice.textContent=message;notice.classList.add('visible');
     clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3000);
-  });
+  }
+  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.command,t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.')
+  ));
+  for(const button of document.querySelectorAll('#explanation > .primer-intro .trust-report-copy[data-report]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.report,t('표시된 신고 내용을 선택해 복사해 주세요.','Select and copy the displayed issue report.')
+  ));
   document.getElementById('offline-note').textContent=t('오프라인 설명서 · 조건을 비교하고 근거를 확인할 수 있습니다.','Offline explanation · compare conditions and inspect their evidence.');
   document.documentElement.dataset.ready='true';
 })();

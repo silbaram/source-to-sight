@@ -1044,6 +1044,359 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   color:var(--ink);
   overflow-wrap:anywhere;
 }
+.evidence-item .location-sep{color:var(--muted)}
+.evidence-item .location-symbol{color:var(--accent);font-weight:650}
+
+.node-source-location{
+  margin:10px 0 14px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.node-source-location.is-failed{
+  border-color:var(--warning-line);
+  background:var(--warning);
+}
+.node-location-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.node-source-location .evidence-status{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.node-source-location .evidence-status.failed{
+  color:var(--amber);
+  background:var(--badge);
+}
+.node-location-more{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.node-location-more.has-failed{
+  color:var(--amber);
+}
+.node-location-line{
+  font:11.5px/1.6 ui-monospace,S2S,monospace;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.node-location-sep{color:var(--muted)}
+.node-location-symbol{
+  color:var(--accent);
+  font-weight:700;
+}
+.node-location-lines{
+  color:var(--muted);
+  font-weight:600;
+}
+.node-location-note{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--amber);
+}
+.node-location-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.node-location-actions button{
+  margin:0;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.node-location-actions button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.panel-trust{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.panel-trust-badge,
+.panel-trust-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.panel-trust-badge.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.panel-trust-badge.is-inferred,
+.panel-trust-badge.is-uncertain{
+  color:var(--amber);
+  background:var(--badge);
+  border:1px solid var(--warning-line);
+}
+.panel-trust-count{
+  color:var(--muted);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-passed{
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-failed{
+  color:var(--amber);
+  background:var(--warning);
+  border:1px solid var(--warning-line);
+}
+
+.panel .panel-report{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel .panel-report>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.45;
+  padding:2px 0;
+}
+.panel .panel-report>summary::-webkit-details-marker{display:none}
+.panel .panel-report>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .16s ease;
+}
+.panel .panel-report[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.panel .panel-report[open]>summary{
+  color:var(--ink);
+  margin-bottom:8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.panel-report-body{display:flex;flex-direction:column;gap:8px}
+.panel-report-label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+.panel-report-note{
+  width:100%;
+  padding:7px 10px;
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+}
+.panel-report-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.panel-report-copy,
+.panel-report-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  text-decoration:none;
+}
+.panel-report-copy{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.panel-report-copy:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.panel-report-link{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.panel-report-link:hover{
+  border-color:var(--accent);
+  background:var(--hover);
+}
+
+.trust-summary{
+  margin-top:12px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper);
+}
+.trust-summary.is-attention{
+  border-color:var(--warning-line);
+  border-left:3px solid var(--amber);
+  background:var(--warning);
+}
+.trust-summary-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.trust-summary-label{
+  font-size:11px;
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.trust-summary-metrics{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trust-metric{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.trust-metric.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.trust-metric.is-warn{
+  color:var(--amber);
+  background:var(--badge);
+  border-color:var(--warning-line);
+}
+.trust-summary-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-left:auto;
+}
+.trust-report-copy,
+.trust-report-template{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-decoration:none;
+}
+.trust-report-copy{color:var(--ink)}
+.trust-report-copy:hover{border-color:var(--accent);color:var(--accent)}
+.trust-report-template{color:var(--accent)}
+.trust-report-template:hover{border-color:var(--accent);background:var(--hover)}
+.trust-summary-callout{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--warning-line);
+}
+.trust-callout-title{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--amber);
+  line-height:1.5;
+}
+.trust-callout-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin-top:8px;
+}
+.trust-callout-group strong{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.trust-callout-group ul{
+  margin:0;
+  padding-left:16px;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-callout-group li+li{margin-top:3px}
+.trust-callout-fallback{
+  margin:0;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-summary-jump{
+  margin-top:9px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--warning-line);
+}
+.trust-summary-jump:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){
+  .node-location-actions button,
+  .panel-report-copy,
+  .panel-report-link,
+  .trust-report-copy,
+  .trust-report-template,
+  .trust-summary-jump{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .trust-summary-actions{margin-left:0}
+}
 
 .panel .capability-button,
 .panel .region-process{
@@ -1698,7 +2051,11 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
     <a class="brand" href="#explanation" aria-label="Source to Sight"><span class="brand-mark" aria-hidden="true">◎</span> source to sight<span class="brand-dot">.</span></a>
     <div class="header-actions"><span class="snapshot">honojs/hono · 78e7667f · 2026-12-07T22:46:01Z</span><button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label"></span></button></div>
   </header>
-  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>스마트 라우터 선택과 라우트 매칭 · 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 확인된 구현 근거를 펼쳐 보세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">Hono 핵심 소스(hono, hono-base, compose, smart-router, reg-exp-router, trie-router, linear-router, request, validator, context)를 직접 읽고 작성한 설명 · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="smart-routing.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-router-fallback">첫 요청에서 라우터 선택: 고속 경로 vs 미지원 패턴 폴백</a><a href="#figure-router-freeze">첫 매칭 전후의 라우트 등록 가능 여부와 캐시 상태</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-router-fallback" aria-labelledby="figure-router-fallback-title"><h2 id="figure-router-fallback-title">첫 요청에서 라우터 선택: 고속 경로 vs 미지원 패턴 폴백</h2><div class="authored-picture"><div class="scene-card"><div class="scene-controls" role="group" aria-label="라우터 선택 시나리오 비교"><button type="button" data-mode="regexp-ok" aria-pressed="true">기본: RegExpRouter 성공</button><button type="button" data-mode="regexp-fb" aria-pressed="false">기본: 미지원 패턴 → Trie 폴백</button><button type="button" data-mode="quick-fb" aria-pressed="false">quick 프리셋: Linear → Trie 폴백</button></div><div class="scene-stage"><div class="scene-box" data-box="buf" data-state="active"><span class="scene-badge">주입</span><strong>등록 라우트 목록</strong><span>첫 요청 전 모아 둔 경로</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="primary" data-state="active"><span class="scene-badge">컴파일 성공</span><strong>고속 라우터 시험</strong><span>RegExpRouter 또는 LinearRouter</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="trie" data-state="skipped"><span class="scene-badge">미사용</span><strong>TrieRouter 폴백</strong><span>일반 트리 탐색 엔진</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="bound" data-state="active"><span class="scene-badge">RegExp 고정</span><strong>활성 라우터 고정</strong><span>이후 요청 즉시 실행</span></div></div><p class="scene-result" role="status">모든 라우트가 호환되면 RegExpRouter가 정적 맵과 단일 정규표현식을 빌드하고 활성 라우터로 고정됩니다.</p><p class="scene-limit">미지원 경로 오류가 아닌 예외가 발생하면 다음 후보로 넘어가지 않고 즉시 오류를 전파합니다.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-router-fallback-case-0" data-rule-id="rule-rt-priority"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>후보 라우터에 라우트를 등록하거나 첫 매칭을 실행하는 중 예외가 발생했을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>미지원 경로 오류이면 해당 후보를 건너뛰고 다음 후보(TrieRouter)를 시험합니다. 그 외의 오류는 즉시 다시 던집니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>패턴 호환성 문제와 실제 버그·치명적 오류를 구분해 안전하게 폴백하기 위함입니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>후보 목록의 모든 라우터가 실패하면 치명적 오류를 발생시킵니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>미지원 경로 오류가 날 때만 다음 후보 라우터로 넘어갑니다.</p><p>Hono 원본 소스에서 입력·조건·분기·결과를 직접 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router.ts</strong><span>줄 98–103</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></details></article><article class="rule-case" id="figure-router-fallback-case-1" data-rule-id="rule-rt-quick-linear"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>앱을 기본 Hono 또는 hono/quick 프리셋으로 생성했을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>기본 Hono는 RegExpRouter로 정적 맵·단일 정규표현식 매칭을 시도하고, quick 프리셋은 컴파일 없는 LinearRouter를 시도하며 둘 다 미지원 패턴이면 TrieRouter로 폴백합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>오래 살아 있는 서버에서는 정규표현식 컴파일 이득이 크고, 콜드 스타트가 잦은 일회성 환경에서는 선형 탐색이 유리하기 때문입니다.</p></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>기본 Hono는 RegExpRouter를, quick 프리셋은 LinearRouter를 1순위로 사용합니다.</p><p>Hono 원본 소스에서 입력·조건·분기·결과를 직접 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/router.ts</strong><span>줄 35–97</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 11–45</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>성공한 후보의 매칭 처리를 SmartRouter 자신에 직접 바인딩하고, 후보 배열을 1개로 줄이며, 라우트 버퍼를 해제해 다음 요청부터 선택 과정을 완전히 건너뜁니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 63–69</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>1순위 고속 라우터 시도</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>매칭 성공 → 고속 라우터 확정</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/matcher.ts</strong><span>줄 10–33</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>미지원 경로 오류 → 폴백</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>트리 라우터 성공 → 활성 확정</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/trie-router/router.ts</strong><span>줄 5–18</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>우선 라우터가 미지원 경로 오류를 던지면 이를 포착해 다음 후보인 TrieRouter에 모든 라우트를 넣고 트리 탐색으로 매칭합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/trie-router/router.ts</strong><span>줄 5–18</span></li><li><span>위치 일치</span><strong>src/router/trie-router/node.ts</strong><span>줄 28–62</span></li><li><span>위치 일치</span><strong>src/router.ts</strong><span>줄 98–103</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>첫 요청이 들어오면 후보 라우터 목록을 순서대로 시도합니다. 기본 Hono는 RegExpRouter 다음 TrieRouter를, quick 프리셋은 LinearRouter 다음 TrieRouter를 시험합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>버퍼의 모든 라우트를 우선 라우터에 주입하고 매칭을 시도합니다. 정적 맵과 단일 정규표현식으로 컴파일하거나(기본) 컴파일 없이 선형 탐색합니다(quick).</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/reg-exp-router/router.ts</strong><span>줄 35–97</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/matcher.ts</strong><span>줄 10–33</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 11–45</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></div></details><style>#figure-router-fallback .scene-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>스마트 라우터 선택과 라우트 매칭 · 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 확인된 구현 근거를 펼쳐 보세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><section class="trust-summary" data-analysis-status="complete" aria-label="분석 신뢰도 요약"><div class="trust-summary-bar"><span class="trust-summary-label">분석 신뢰도</span><div class="trust-summary-metrics"><span class="trust-metric is-confirmed" data-metric="confirmed">확정 34</span><span class="trust-metric" data-metric="inferred">추정 0</span><span class="trust-metric" data-metric="uncertain">불확실 0</span><span class="trust-metric" data-metric="unresolved">미해소 질문 0</span><span class="trust-metric" data-metric="warnings">경고 0</span></div><div class="trust-summary-actions"><button type="button" class="trust-report-copy" data-report="### Source to Sight 설명 오류 신고
+- **대상 키**: cap-smart-routing (스마트 라우터 선택과 라우트 매칭 · logic)
+- **스냅샷**: honojs/hono · 78e7667fc4d1 · main · 2026-12-07T22:46:01Z
+- **분석 상태**: complete (확정 34, 추정 0, 불확실 0, 미해소 0, 경고 0)
+- **한 줄 메모**: (발견한 오류나 수정 제안을 한 줄로 적어 주세요)">신고 내용 복사</button><a class="trust-report-template" href="https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md" target="_blank" rel="noopener noreferrer">이슈 템플릿 ↗</a></div></div></section><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">Hono 핵심 소스(hono, hono-base, compose, smart-router, reg-exp-router, trie-router, linear-router, request, validator, context)를 직접 읽고 작성한 설명 · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="smart-routing.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-router-fallback">첫 요청에서 라우터 선택: 고속 경로 vs 미지원 패턴 폴백</a><a href="#figure-router-freeze">첫 매칭 전후의 라우트 등록 가능 여부와 캐시 상태</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-router-fallback" aria-labelledby="figure-router-fallback-title"><h2 id="figure-router-fallback-title">첫 요청에서 라우터 선택: 고속 경로 vs 미지원 패턴 폴백</h2><div class="authored-picture"><div class="scene-card"><div class="scene-controls" role="group" aria-label="라우터 선택 시나리오 비교"><button type="button" data-mode="regexp-ok" aria-pressed="true">기본: RegExpRouter 성공</button><button type="button" data-mode="regexp-fb" aria-pressed="false">기본: 미지원 패턴 → Trie 폴백</button><button type="button" data-mode="quick-fb" aria-pressed="false">quick 프리셋: Linear → Trie 폴백</button></div><div class="scene-stage"><div class="scene-box" data-box="buf" data-state="active"><span class="scene-badge">주입</span><strong>등록 라우트 목록</strong><span>첫 요청 전 모아 둔 경로</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="primary" data-state="active"><span class="scene-badge">컴파일 성공</span><strong>고속 라우터 시험</strong><span>RegExpRouter 또는 LinearRouter</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="trie" data-state="skipped"><span class="scene-badge">미사용</span><strong>TrieRouter 폴백</strong><span>일반 트리 탐색 엔진</span></div><div class="scene-arrow" aria-hidden="true">→</div><div class="scene-box" data-box="bound" data-state="active"><span class="scene-badge">RegExp 고정</span><strong>활성 라우터 고정</strong><span>이후 요청 즉시 실행</span></div></div><p class="scene-result" role="status">모든 라우트가 호환되면 RegExpRouter가 정적 맵과 단일 정규표현식을 빌드하고 활성 라우터로 고정됩니다.</p><p class="scene-limit">미지원 경로 오류가 아닌 예외가 발생하면 다음 후보로 넘어가지 않고 즉시 오류를 전파합니다.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-router-fallback-case-0" data-rule-id="rule-rt-priority"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>후보 라우터에 라우트를 등록하거나 첫 매칭을 실행하는 중 예외가 발생했을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>미지원 경로 오류이면 해당 후보를 건너뛰고 다음 후보(TrieRouter)를 시험합니다. 그 외의 오류는 즉시 다시 던집니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>패턴 호환성 문제와 실제 버그·치명적 오류를 구분해 안전하게 폴백하기 위함입니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>후보 목록의 모든 라우터가 실패하면 치명적 오류를 발생시킵니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>미지원 경로 오류가 날 때만 다음 후보 라우터로 넘어갑니다.</p><p>Hono 원본 소스에서 입력·조건·분기·결과를 직접 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router.ts</strong><span>줄 98–103</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></details></article><article class="rule-case" id="figure-router-fallback-case-1" data-rule-id="rule-rt-quick-linear"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>앱을 기본 Hono 또는 hono/quick 프리셋으로 생성했을 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>기본 Hono는 RegExpRouter로 정적 맵·단일 정규표현식 매칭을 시도하고, quick 프리셋은 컴파일 없는 LinearRouter를 시도하며 둘 다 미지원 패턴이면 TrieRouter로 폴백합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>오래 살아 있는 서버에서는 정규표현식 컴파일 이득이 크고, 콜드 스타트가 잦은 일회성 환경에서는 선형 탐색이 유리하기 때문입니다.</p></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>기본 Hono는 RegExpRouter를, quick 프리셋은 LinearRouter를 1순위로 사용합니다.</p><p>Hono 원본 소스에서 입력·조건·분기·결과를 직접 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/router.ts</strong><span>줄 35–97</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 11–45</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>성공한 후보의 매칭 처리를 SmartRouter 자신에 직접 바인딩하고, 후보 배열을 1개로 줄이며, 라우트 버퍼를 해제해 다음 요청부터 선택 과정을 완전히 건너뜁니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 63–69</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>1순위 고속 라우터 시도</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>매칭 성공 → 고속 라우터 확정</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/matcher.ts</strong><span>줄 10–33</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>미지원 경로 오류 → 폴백</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>트리 라우터 성공 → 활성 확정</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/trie-router/router.ts</strong><span>줄 5–18</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>우선 라우터가 미지원 경로 오류를 던지면 이를 포착해 다음 후보인 TrieRouter에 모든 라우트를 넣고 트리 탐색으로 매칭합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/router/trie-router/router.ts</strong><span>줄 5–18</span></li><li><span>위치 일치</span><strong>src/router/trie-router/node.ts</strong><span>줄 28–62</span></li><li><span>위치 일치</span><strong>src/router.ts</strong><span>줄 98–103</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>첫 요청이 들어오면 후보 라우터 목록을 순서대로 시도합니다. 기본 Hono는 RegExpRouter 다음 TrieRouter를, quick 프리셋은 LinearRouter 다음 TrieRouter를 시험합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/smart-router/router.ts</strong><span>줄 21–61</span></li><li><span>위치 일치</span><strong>src/hono.ts</strong><span>줄 16–34</span></li><li><span>위치 일치</span><strong>src/preset/quick.ts</strong><span>줄 13–24</span></li></ul></div><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>버퍼의 모든 라우트를 우선 라우터에 주입하고 매칭을 시도합니다. 정적 맵과 단일 정규표현식으로 컴파일하거나(기본) 컴파일 없이 선형 탐색합니다(quick).</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/router/reg-exp-router/router.ts</strong><span>줄 35–97</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/node.ts</strong><span>줄 77–110</span></li><li><span>위치 일치</span><strong>src/router/reg-exp-router/matcher.ts</strong><span>줄 10–33</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 11–45</span></li><li><span>위치 일치</span><strong>src/router/linear-router/router.ts</strong><span>줄 140–151</span></li></ul></div></details><style>#figure-router-fallback .scene-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 #figure-router-fallback .scene-card p{font-size:14px;line-height:1.75;margin:0}
 #figure-router-fallback .scene-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 #figure-router-fallback .scene-controls button{min-height:42px;font-size:13px;font-weight:600;padding:9px 15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -1954,21 +2311,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     select(0);
   }
   let noticeTimer;
-  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',async()=>{
-    const command=button.dataset.command;
-    if(!command?.trim())return;
+  async function copyText(button, text, fallbackMessage) {
+    if(!text?.trim())return;
     let message=t('복사했습니다.','Copied.');
-    try{await navigator.clipboard.writeText(command);}
+    try{await navigator.clipboard.writeText(text);}
     catch{
-      const field=document.createElement('textarea');field.value=command;button.after(field);field.select();
+      const field=document.createElement('textarea');field.value=text;button.after(field);field.select();
       let copied=false;
-      try{copied=document.execCommand('copy');}catch{/* Keep the command available for manual copying. */}
+      try{copied=document.execCommand('copy');}catch{/* Keep text available for manual copying. */}
       if(copied)field.remove();
-      else message=t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.');
+      else message=fallbackMessage;
     }
     const notice=document.getElementById('announcement');notice.textContent=message;notice.classList.add('visible');
     clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3000);
-  });
+  }
+  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.command,t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.')
+  ));
+  for(const button of document.querySelectorAll('#explanation > .primer-intro .trust-report-copy[data-report]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.report,t('표시된 신고 내용을 선택해 복사해 주세요.','Select and copy the displayed issue report.')
+  ));
   document.getElementById('offline-note').textContent=t('오프라인 설명서 · 조건을 비교하고 근거를 확인할 수 있습니다.','Offline explanation · compare conditions and inspect their evidence.');
   document.documentElement.dataset.ready='true';
 })();

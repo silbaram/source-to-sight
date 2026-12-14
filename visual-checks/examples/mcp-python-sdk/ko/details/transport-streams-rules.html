@@ -1044,6 +1044,359 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   color:var(--ink);
   overflow-wrap:anywhere;
 }
+.evidence-item .location-sep{color:var(--muted)}
+.evidence-item .location-symbol{color:var(--accent);font-weight:650}
+
+.node-source-location{
+  margin:10px 0 14px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.node-source-location.is-failed{
+  border-color:var(--warning-line);
+  background:var(--warning);
+}
+.node-location-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.node-source-location .evidence-status{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.node-source-location .evidence-status.failed{
+  color:var(--amber);
+  background:var(--badge);
+}
+.node-location-more{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.node-location-more.has-failed{
+  color:var(--amber);
+}
+.node-location-line{
+  font:11.5px/1.6 ui-monospace,S2S,monospace;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.node-location-sep{color:var(--muted)}
+.node-location-symbol{
+  color:var(--accent);
+  font-weight:700;
+}
+.node-location-lines{
+  color:var(--muted);
+  font-weight:600;
+}
+.node-location-note{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--amber);
+}
+.node-location-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.node-location-actions button{
+  margin:0;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.node-location-actions button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.panel-trust{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.panel-trust-badge,
+.panel-trust-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.panel-trust-badge.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.panel-trust-badge.is-inferred,
+.panel-trust-badge.is-uncertain{
+  color:var(--amber);
+  background:var(--badge);
+  border:1px solid var(--warning-line);
+}
+.panel-trust-count{
+  color:var(--muted);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-passed{
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--line);
+}
+.panel-trust-location.is-failed{
+  color:var(--amber);
+  background:var(--warning);
+  border:1px solid var(--warning-line);
+}
+
+.panel .panel-report{
+  margin-top:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper);
+}
+.panel .panel-report>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.45;
+  padding:2px 0;
+}
+.panel .panel-report>summary::-webkit-details-marker{display:none}
+.panel .panel-report>summary::before{
+  content:"▸";
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .16s ease;
+}
+.panel .panel-report[open]>summary::before{transform:rotate(90deg);color:var(--accent)}
+.panel .panel-report[open]>summary{
+  color:var(--ink);
+  margin-bottom:8px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.panel-report-body{display:flex;flex-direction:column;gap:8px}
+.panel-report-label{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+.panel-report-note{
+  width:100%;
+  padding:7px 10px;
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+}
+.panel-report-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.panel-report-copy,
+.panel-report-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  text-decoration:none;
+}
+.panel-report-copy{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.panel-report-copy:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.panel-report-link{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--line);
+}
+.panel-report-link:hover{
+  border-color:var(--accent);
+  background:var(--hover);
+}
+
+.trust-summary{
+  margin-top:12px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--paper);
+}
+.trust-summary.is-attention{
+  border-color:var(--warning-line);
+  border-left:3px solid var(--amber);
+  background:var(--warning);
+}
+.trust-summary-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+}
+.trust-summary-label{
+  font-size:11px;
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:.02em;
+}
+.trust-summary-metrics{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.trust-metric{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:650;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.trust-metric.is-confirmed{
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.trust-metric.is-warn{
+  color:var(--amber);
+  background:var(--badge);
+  border-color:var(--warning-line);
+}
+.trust-summary-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-left:auto;
+}
+.trust-report-copy,
+.trust-report-template{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  text-decoration:none;
+}
+.trust-report-copy{color:var(--ink)}
+.trust-report-copy:hover{border-color:var(--accent);color:var(--accent)}
+.trust-report-template{color:var(--accent)}
+.trust-report-template:hover{border-color:var(--accent);background:var(--hover)}
+.trust-summary-callout{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1px solid var(--warning-line);
+}
+.trust-callout-title{
+  font-size:11.5px;
+  font-weight:650;
+  color:var(--amber);
+  line-height:1.5;
+}
+.trust-callout-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px 18px;
+  margin-top:8px;
+}
+.trust-callout-group strong{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.trust-callout-group ul{
+  margin:0;
+  padding-left:16px;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-callout-group li+li{margin-top:3px}
+.trust-callout-fallback{
+  margin:0;
+  font-size:11.5px;
+  color:var(--ink);
+  line-height:1.55;
+}
+.trust-summary-jump{
+  margin-top:9px;
+  padding:5px 10px;
+  font-size:11px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--warning-line);
+}
+.trust-summary-jump:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){
+  .node-location-actions button,
+  .panel-report-copy,
+  .panel-report-link,
+  .trust-report-copy,
+  .trust-report-template,
+  .trust-summary-jump{min-height:44px;padding:8px 12px;font-size:11.5px}
+  .trust-summary-actions{margin-left:0}
+}
 
 .panel .capability-button,
 .panel .region-process{
@@ -1698,7 +2051,11 @@ body.atlas-page:not(.atlas-overview) #entry-home:hover{
     <a class="brand" href="#explanation" aria-label="Source to Sight"><span class="brand-mark" aria-hidden="true">◎</span> source to sight<span class="brand-dot">.</span></a>
     <div class="header-actions"><span class="snapshot">modelcontextprotocol/python-sdk · 77001c96 · 2026-12-07T22:44:30Z</span><button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="theme-label"></span></button></div>
   </header>
-  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>전송 계층 메시지 교환 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 실제 구현 근거를 확인하세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">MCP Python SDK v2 실제 소스와 서버 테스트를 읽고 정리한 구조·동작 설명 (실행 로그 아님) · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="transport-streams.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-http-session-guard">HTTP · SSE 전송은 어떤 요청만 세션 루프로 들여보낼까?</a><a href="#figure-outbound-mode-routing">Streamable HTTP 응답 모드에 따른 출력 라우팅 차이</a><a href="#figure-stdio-wire-isolation">stdio 디스크립터 격리와 컨텍스트 보존 스트림</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-http-session-guard" aria-labelledby="figure-http-session-guard-title"><h2 id="figure-http-session-guard-title">HTTP · SSE 전송은 어떤 요청만 세션 루프로 들여보낼까?</h2><div class="authored-picture"><div class="picture"><div class="picture-main"><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>들어온 HTTP 요청</strong><span>보안 헤더 · 요청 본문 크기</span><span>세션 ID · 요청자 자격 증명</span><span>Content-Type · Accept · JSON</span></div><div class="picture-seal"><b aria-hidden="true">⇄</b><strong>요청 조건을 골라 비교하세요</strong></div><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>전송 경계의 처리</strong><span>메모리 스트림 진입 여부</span><span>클라이언트 HTTP 상태 응답</span><span>세션 루프 보호 상태</span></div></div><div class="picture-controls" role="group" aria-label="HTTP 전송 경계 검사 비교"><button type="button" data-case="valid-session" aria-pressed="false">세션·자격 증명 일치</button><button type="button" data-case="wrong-owner" aria-pressed="false">자격 증명 불일치 · 만료 세션</button><button type="button" data-case="bad-payload" aria-pressed="false">본문 초과 · 잘못된 헤더/JSON</button><button type="button" data-case="reset">전체 비교</button></div><p class="picture-result" role="status">HTTP·SSE 요청이 어떤 검사를 통과해야 메모리 스트림에 들어갈 수 있는지 조건별로 비교해 보세요.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-http-session-guard-case-0" data-rule-id="rule-tr-http-session"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>클라이언트가 Streamable HTTP 또는 SSE 엔드포인트로 요청을 보낼 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>크기 초과, DNS 리바인딩 위반, 없는 세션 ID, 또는 세션을 만든 주체와 다른 토큰이면 세션 루프로 넘기지 않고 HTTP 오류로 차단합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>타인의 세션 탈취나 비정상 대용량 본문 공격이 프로토콜 처리기로 도달하기 전에 전송 경계에서 막습니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>소유자 불일치 응답은 세션 존재 여부를 노출하지 않도록 세션 없음과 같은 404 상태로 응답합니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>HTTP·SSE 전송은 보안 헤더, 본문 크기, 세션 존재와 소유자 자격 증명을 먼저 확인합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/streamable_http_manager.py</strong><span>줄 261–306</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http.py</strong><span>줄 558–726</span></li><li><span>위치 일치</span><strong>src/mcp/server/sse.py</strong><span>줄 230–287</span></li><li><span>위치 일치</span><strong>tests/server/test_streamable_http_manager.py</strong><span>줄 129–150</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>허용되지 않은 Accept·Content-Type 헤더, 본문 크기 초과, 잘못된 JSON, 만료·미존재 세션 ID, 인증 주체 불일치, 중복 stdio 점유를 세션 루프에 넣기 전에 즉시 차단합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/stdio.py</strong><span>줄 106–158</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http_manager.py</strong><span>줄 261–306</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http.py</strong><span>줄 558–726</span></li><li><span>위치 일치</span><strong>src/mcp/server/sse.py</strong><span>줄 230–287</span></li><li><span>위치 일치</span><strong>tests/server/test_streamable_http_manager.py</strong><span>줄 129–150</span></li></ul></div></details><style>
+  <main id="explanation" class="primer-main"><section class="primer-intro"><p class="eyebrow">03 / 규칙과 이유 <span class="pill">지정 범위 확인</span></p><h1>전송 계층 메시지 교환 규칙 그림</h1><p class="primer-purpose">핵심 판단 조건과 분기 결과를 인터랙티브 그림으로 비교하고, 아래에서 실제 구현 근거를 확인하세요.</p><ol class="reading-path" aria-label="설명 탐색 단계"><li>프로젝트</li><li>기능</li><li>처리 과정</li><li aria-current="step">조건·결과 그림</li></ol><section class="trust-summary" data-analysis-status="complete" aria-label="분석 신뢰도 요약"><div class="trust-summary-bar"><span class="trust-summary-label">분석 신뢰도</span><div class="trust-summary-metrics"><span class="trust-metric is-confirmed" data-metric="confirmed">확정 32</span><span class="trust-metric" data-metric="inferred">추정 0</span><span class="trust-metric" data-metric="uncertain">불확실 0</span><span class="trust-metric" data-metric="unresolved">미해소 질문 0</span><span class="trust-metric" data-metric="warnings">경고 0</span></div><div class="trust-summary-actions"><button type="button" class="trust-report-copy" data-report="### Source to Sight 설명 오류 신고
+- **대상 키**: transport-streams (전송 계층 메시지 교환 흐름 · logic)
+- **스냅샷**: modelcontextprotocol/python-sdk · 77001c96f950 · main · 2026-12-07T22:44:30Z
+- **분석 상태**: complete (확정 32, 추정 0, 불확실 0, 미해소 0, 경고 0)
+- **한 줄 메모**: (발견한 오류나 수정 제안을 한 줄로 적어 주세요)">신고 내용 복사</button><a class="trust-report-template" href="https://github.com/silbaram/source-to-sight/issues/new?template=explanation-issue.md" target="_blank" rel="noopener noreferrer">이슈 템플릿 ↗</a></div></div></section><details class="review-details"><summary>분석 기준과 확인 범위</summary><p class="provenance">MCP Python SDK v2 실제 소스와 서버 테스트를 읽고 정리한 구조·동작 설명 (실행 로그 아님) · 사람 검토 전</p></details><nav class="links" aria-label="관련 설명"><a data-layer="atlas" href="../project.html">← 프로젝트 지도로 돌아가기</a><a data-layer="behavior" href="transport-streams.html">← 기능의 처리 과정으로 돌아가기</a></nav></section><nav class="primer-contents" aria-label="설명 목차"><a href="#figure-http-session-guard">HTTP · SSE 전송은 어떤 요청만 세션 루프로 들여보낼까?</a><a href="#figure-outbound-mode-routing">Streamable HTTP 응답 모드에 따른 출력 라우팅 차이</a><a href="#figure-stdio-wire-isolation">stdio 디스크립터 격리와 컨텍스트 보존 스트림</a></nav><section class="rule-figure authored-figure" data-kind="authored" id="figure-http-session-guard" aria-labelledby="figure-http-session-guard-title"><h2 id="figure-http-session-guard-title">HTTP · SSE 전송은 어떤 요청만 세션 루프로 들여보낼까?</h2><div class="authored-picture"><div class="picture"><div class="picture-main"><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>들어온 HTTP 요청</strong><span>보안 헤더 · 요청 본문 크기</span><span>세션 ID · 요청자 자격 증명</span><span>Content-Type · Accept · JSON</span></div><div class="picture-seal"><b aria-hidden="true">⇄</b><strong>요청 조건을 골라 비교하세요</strong></div><div class="picture-card"><svg viewBox="0 0 72 84" aria-hidden="true"><path d="M14 4H45L62 21V78H14Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><path d="M45 4V22H62M25 37H49M25 48H49M25 59H41" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>전송 경계의 처리</strong><span>메모리 스트림 진입 여부</span><span>클라이언트 HTTP 상태 응답</span><span>세션 루프 보호 상태</span></div></div><div class="picture-controls" role="group" aria-label="HTTP 전송 경계 검사 비교"><button type="button" data-case="valid-session" aria-pressed="false">세션·자격 증명 일치</button><button type="button" data-case="wrong-owner" aria-pressed="false">자격 증명 불일치 · 만료 세션</button><button type="button" data-case="bad-payload" aria-pressed="false">본문 초과 · 잘못된 헤더/JSON</button><button type="button" data-case="reset">전체 비교</button></div><p class="picture-result" role="status">HTTP·SSE 요청이 어떤 검사를 통과해야 메모리 스트림에 들어갈 수 있는지 조건별로 비교해 보세요.</p></div></div><details class="authored-evidence"><summary>조건·이유·예외와 코드 근거</summary><article class="rule-case" id="figure-http-session-guard-case-0" data-rule-id="rule-tr-http-session"><span class="pill confirmed">위치·내용 확인</span><div class="condition-result"><div class="rule-condition"><h3>이 조건이면</h3><p>클라이언트가 Streamable HTTP 또는 SSE 엔드포인트로 요청을 보낼 때</p></div><span class="figure-arrow" aria-hidden="true">→</span><div class="rule-outcome"><h3>이렇게 처리합니다</h3><p>크기 초과, DNS 리바인딩 위반, 없는 세션 ID, 또는 세션을 만든 주체와 다른 토큰이면 세션 루프로 넘기지 않고 HTTP 오류로 차단합니다.</p></div></div><div class="rule-reason"><h3>왜 이렇게 되나요?</h3><p>타인의 세션 탈취나 비정상 대용량 본문 공격이 프로토콜 처리기로 도달하기 전에 전송 경계에서 막습니다.</p></div><div class="rule-exceptions"><h3>예외와 적용 범위</h3><ul><li>소유자 불일치 응답은 세션 존재 여부를 노출하지 않도록 세션 없음과 같은 404 상태로 응답합니다.</li></ul></div><details class="rule-evidence"><summary>근거와 전체 설명</summary><p>HTTP·SSE 전송은 보안 헤더, 본문 크기, 세션 존재와 소유자 자격 증명을 먼저 확인합니다.</p><p>실제 MCP Python SDK 소스 구현과 테스트에서 입력·조건·결과를 확인했습니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/streamable_http_manager.py</strong><span>줄 261–306</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http.py</strong><span>줄 558–726</span></li><li><span>위치 일치</span><strong>src/mcp/server/sse.py</strong><span>줄 230–287</span></li><li><span>위치 일치</span><strong>tests/server/test_streamable_http_manager.py</strong><span>줄 129–150</span></li></ul></details></article><div class="scene-claim"><span class="pill confirmed">위치·내용 확인</span><p>허용되지 않은 Accept·Content-Type 헤더, 본문 크기 초과, 잘못된 JSON, 만료·미존재 세션 ID, 인증 주체 불일치, 중복 stdio 점유를 세션 루프에 넣기 전에 즉시 차단합니다.</p><ul class="rule-locations"><li><span>위치 일치</span><strong>src/mcp/server/stdio.py</strong><span>줄 106–158</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http_manager.py</strong><span>줄 261–306</span></li><li><span>위치 일치</span><strong>src/mcp/server/streamable_http.py</strong><span>줄 558–726</span></li><li><span>위치 일치</span><strong>src/mcp/server/sse.py</strong><span>줄 230–287</span></li><li><span>위치 일치</span><strong>tests/server/test_streamable_http_manager.py</strong><span>줄 129–150</span></li></ul></div></details><style>
 #figure-http-session-guard .picture{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 #figure-http-session-guard .picture p{font-size:14px;line-height:1.8;margin:0}
 #figure-http-session-guard .picture-main{display:flex;align-items:center;justify-content:center;gap:24px;min-height:260px;padding:10px 0 22px;flex-wrap:wrap}
@@ -1974,21 +2331,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     select(0);
   }
   let noticeTimer;
-  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',async()=>{
-    const command=button.dataset.command;
-    if(!command?.trim())return;
+  async function copyText(button, text, fallbackMessage) {
+    if(!text?.trim())return;
     let message=t('복사했습니다.','Copied.');
-    try{await navigator.clipboard.writeText(command);}
+    try{await navigator.clipboard.writeText(text);}
     catch{
-      const field=document.createElement('textarea');field.value=command;button.after(field);field.select();
+      const field=document.createElement('textarea');field.value=text;button.after(field);field.select();
       let copied=false;
-      try{copied=document.execCommand('copy');}catch{/* Keep the command available for manual copying. */}
+      try{copied=document.execCommand('copy');}catch{/* Keep text available for manual copying. */}
       if(copied)field.remove();
-      else message=t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.');
+      else message=fallbackMessage;
     }
     const notice=document.getElementById('announcement');notice.textContent=message;notice.classList.add('visible');
     clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('visible'),3000);
-  });
+  }
+  for(const button of document.querySelectorAll(navigationSelector+' > button.copy-command[data-command]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.command,t('표시된 명령을 선택해 복사해 주세요.','Select and copy the displayed command.')
+  ));
+  for(const button of document.querySelectorAll('#explanation > .primer-intro .trust-report-copy[data-report]'))button.addEventListener('click',()=>copyText(
+    button,button.dataset.report,t('표시된 신고 내용을 선택해 복사해 주세요.','Select and copy the displayed issue report.')
+  ));
   document.getElementById('offline-note').textContent=t('오프라인 설명서 · 조건을 비교하고 근거를 확인할 수 있습니다.','Offline explanation · compare conditions and inspect their evidence.');
   document.documentElement.dataset.ready='true';
 })();
