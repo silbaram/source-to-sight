@@ -1035,6 +1035,95 @@ body.atlas-page:not(.atlas-overview) .legend-note{margin-top:6px;line-height:1.5
   color:var(--ink);
   overflow-wrap:anywhere;
 }
+.evidence-item .location-sep{color:var(--muted)}
+.evidence-item .location-symbol{color:var(--accent);font-weight:650}
+
+.node-source-location{
+  margin:10px 0 14px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+}
+.node-source-location.is-failed{
+  border-color:var(--warning-line);
+  background:var(--warning);
+}
+.node-location-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.node-source-location .evidence-status{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--accent-soft);
+}
+.node-source-location .evidence-status.failed{
+  color:var(--amber);
+  background:var(--badge);
+}
+.node-location-more{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.node-location-more.has-failed{
+  color:var(--amber);
+}
+.node-location-line{
+  font:11.5px/1.6 ui-monospace,S2S,monospace;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.node-location-sep{color:var(--muted)}
+.node-location-symbol{
+  color:var(--accent);
+  font-weight:700;
+}
+.node-location-lines{
+  color:var(--muted);
+  font-weight:600;
+}
+.node-location-note{
+  margin:6px 0 0;
+  font-size:11px;
+  line-height:1.5;
+  color:var(--amber);
+}
+.node-location-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:8px;
+}
+.node-location-actions button{
+  margin:0;
+  padding:4px 9px;
+  font-size:10.5px;
+  font-weight:600;
+  border-radius:7px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.node-location-actions button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+@media(max-width:900px){
+  .node-location-actions button{min-height:44px;padding:8px 12px;font-size:11.5px}
+}
 
 .panel .capability-button,
 .panel .region-process{

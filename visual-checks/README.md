@@ -45,10 +45,10 @@
 
 ## 3. 검증 원칙 및 자동 QA 범위
 
-- **소스 코드 비노출**: 지도·상세·규칙 화면과 HTML 내부 표시 데이터 모두에서 원본 코드 본문, 인라인 발췌, 원시 구현 식, 별도 함수명 노출을 차단하고 파일·줄 위치와 근거 검증 상태만 제공합니다.
+- **소스 코드 비노출**: 지도·상세·규칙 화면과 HTML 내부 표시 데이터 모두에서 원본 코드 본문, 인라인 발췌, 원시 구현 식 노출을 차단합니다. 실제 구현 노드의 인스펙터에서는 검증된 파일 경로·심볼명·줄 범위를 위치 라벨로 바로 제공하고, 검증 실패 시 실패 상태만 표시하며 문맥 노드에는 위치 라벨을 붙이지 않습니다.
 - **시각 대비 및 표현 참고**: [C4 표기](https://c4model.com/diagrams/notation), [BPMN 작업 표식](https://docs.camunda.io/docs/components/modeler/bpmn/business-rule-tasks/), [Carbon 중립색 계층](https://carbondesignsystem.com/elements/color/overview/), [WCAG 2.1 색 사용](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color)·[2.2 비텍스트 대비](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)를 참고해 카드 경계·선택 테두리 대비 `3:1` 이상과 본문 대비 `4.5:1` 이상을 검사합니다.
 - **자동 검증 스위트 (`cd tests && npm run qa:all`)**:
-  - Python 회귀 테스트 **90개** (스키마, 근거 검증, 경로/저장 안전성, 소스 비노출)
+  - Python 회귀 테스트 **91개** (스키마, 근거 검증, 경로/저장 안전성, 소스 비노출)
   - JavaScript 문법 및 Acorn 정적 검사 (**163개** 리터럴 DOM 참조, IIFE 스코프)
   - Playwright 브라우저 QA **8개 스위트** (한·영, 데스크톱 `1440px`·모바일 `390px`, 라이트·다크 테마, 오프라인/무네트워크, 가로 넘침, 연결선·도형·규칙 탐색)
 

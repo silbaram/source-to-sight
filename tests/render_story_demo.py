@@ -345,6 +345,57 @@ def main():
         prepared = s2s.prepare(documented, source)
         assert [rule["id"] for rule in prepared["rules"]] == ["rule-documentation"]
         (folder / "entry-narrative-documentation.html").write_text(s2s.render(prepared), encoding="utf-8")
+        failed_behavior = deepcopy(behavior)
+        failed_behavior["evidence"][0]["anchorText"] = "def drifted_symbol():"
+        doc_ev = deepcopy(evidence)
+        failed_behavior["evidence"].append(doc_ev)
+        failed_behavior["nodes"][0]["evidenceIds"].append("ev-documentation")
+        doc_only_node = deepcopy(failed_behavior["nodes"][0])
+        doc_only_node.update({
+            "id": "node-doc-only", "kind": "artifact", "label": t("규약 문서", "Convention guide"),
+            "roleLabel": t("문서 근거", "Documentation only"), "codeName": "GuideDoc.convention",
+            "summary": t("문서 근거만 연결된 항목입니다.", "Item backed only by documentation evidence."),
+            "actions": [], "evidenceIds": ["ev-documentation"],
+        })
+        failed_behavior["nodes"].append(doc_only_node)
+        failed_behavior["regions"][0]["nodeIds"].append("node-doc-only")
+        failed_prepared = s2s.prepare(failed_behavior, source)
+        assert failed_prepared["evidence"][0]["locationStatus"] == "failed"
+        assert failed_prepared["evidence"][1]["locationStatus"] == "passed"
+        (folder / "behavior-failed-location.html").write_text(s2s.render(failed_prepared), encoding="utf-8")
+
+        no_symbol_behavior = deepcopy(behavior)
+        no_symbol_behavior["evidence"][0]["symbolOrKey"] = "   "
+        single_line_ev = deepcopy(behavior["evidence"][0])
+        single_line_ev.update({"id": "ev-single-line", "startLine": 1, "endLine": 1, "symbolOrKey": "example.py"})
+        passed_code_ev = deepcopy(behavior["evidence"][0])
+        passed_code_ev.update({"id": "ev-code-passed", "symbolOrKey": "check"})
+        failed_code_ev = deepcopy(behavior["evidence"][0])
+        failed_code_ev.update({"id": "ev-code-failed", "symbolOrKey": "drifted", "anchorText": "def drifted_sibling():"})
+        no_symbol_behavior["evidence"].extend([single_line_ev, passed_code_ev, failed_code_ev])
+        single_line_node = deepcopy(behavior["nodes"][0])
+        single_line_node.update({
+            "id": "node-single-line", "label": t("단일 줄 항목", "Single-line item"),
+            "roleLabel": t("단일 줄 확인", "Single-line check"), "codeName": "SingleLine.entry",
+            "summary": t("단일 줄 근거와 파일명 동일 심볼 확인용입니다.", "Verifies single-line display and file-equal symbol suppression."),
+            "actions": [], "evidenceIds": ["ev-single-line"],
+        })
+        mixed_code_node = deepcopy(behavior["nodes"][0])
+        mixed_code_node.update({
+            "id": "node-mixed-code", "label": t("혼합 코드 근거", "Mixed code evidence"),
+            "roleLabel": t("부분 미확인", "Partially unverified"), "codeName": "Mixed.check",
+            "summary": t("일치한 코드 근거와 미확인 코드 근거를 함께 가집니다.", "Combines one passed code location with a sibling unverified code location."),
+            "actions": [], "evidenceIds": ["ev-code-passed", "ev-code-failed"],
+        })
+        no_symbol_behavior["nodes"].extend([single_line_node, mixed_code_node])
+        no_symbol_behavior["regions"][0]["nodeIds"].extend(["node-single-line", "node-mixed-code"])
+        no_symbol_prepared = s2s.prepare(no_symbol_behavior, source)
+        ev_by_id = {ev["id"]: ev for ev in no_symbol_prepared["evidence"]}
+        assert ev_by_id[no_symbol_behavior["evidence"][0]["id"]]["locationStatus"] == "passed"
+        assert ev_by_id["ev-single-line"]["locationStatus"] == "passed"
+        assert ev_by_id["ev-code-passed"]["locationStatus"] == "passed"
+        assert ev_by_id["ev-code-failed"]["locationStatus"] == "failed"
+        (folder / "behavior-no-symbol.html").write_text(s2s.render(no_symbol_prepared), encoding="utf-8")
         render_structure_fixtures(s2s, project, source, folder)
         render_runtime_fixtures(atlas, source, folder, language)
         if language == "en":

@@ -85,10 +85,13 @@ const {chromium}=require(process.argv[3]||'playwright');
   assert.equal(await page.locator('#connections').isVisible(),false);
   await page.locator('.node[data-id="node-read"]').click();
   assert.equal(await page.locator('#panel.open').count(),1);
+  const locBar=await page.locator('#panel .node-source-location').innerText();
+  assert(locBar.includes('operations.py'),'Primary location bar shows source file path immediately');
+  assert(locBar.includes('read_order'),'Primary location bar pairs verified symbol with file path and lines');
+  assert(!(await page.locator('#panel .description').innerText()).includes('read_order'),'Plain-language description stays free of raw implementation identifiers');
   await page.locator('#panel .node-reference:has(> .evidence-item) > summary').click();
   const panel=await page.locator('#panel').innerText();
   assert(panel.includes('operations.py'),'Source locations remain available');
-  assert(!panel.includes('read_order'),'Inspector does not expose implementation identifiers');
   const contrasts=await page.locator('.node-description,.node-operation-target').evaluateAll(elements=>{
     const rgba=value=>{const parts=value.match(/[\d.]+/g).map(Number);return [...parts.slice(0,3),parts[3]??1]};
     const over=(foreground,background)=>foreground.slice(0,3).map((channel,index)=>channel*foreground[3]+background[index]*(1-foreground[3]));

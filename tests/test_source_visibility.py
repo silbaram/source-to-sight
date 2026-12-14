@@ -198,6 +198,25 @@ class SourceVisibilityTests(unittest.TestCase):
         self.assertEqual(prepared["links"]["logic"]["url"], "details.html?s2s-node=choose")
         self.assertIn("details.html?s2s-node=choose", s2s.render(prepared))
 
+    def test_location_symbol_metadata_tracks_verification_status_without_source_leakage(self):
+        passed = s2s.prepare(deepcopy(self.behavior), self.source)
+        self.assertEqual(passed["evidence"][0]["locationStatus"], "passed")
+        self.assertEqual(passed["evidence"][0]["symbolOrKey"], "check")
+        self.assertFalse(passed["nodes"][0]["contextOnly"])
+        self.assertTrue(passed["nodes"][1]["contextOnly"])
+        passed_html = s2s.render(passed)
+        self.assertNotIn("anchorText", passed_html)
+        self.assertNotIn("def check(shipped):", passed_html)
+
+        drifted = deepcopy(self.behavior)
+        drifted["evidence"][0]["anchorText"] = "def drifted_symbol():"
+        failed = s2s.prepare(drifted, self.source)
+        self.assertEqual(failed["evidence"][0]["locationStatus"], "failed")
+        failed_html = s2s.render(failed)
+        self.assertNotIn("anchorText", failed_html)
+        self.assertNotIn("def drifted_symbol():", failed_html)
+        self.assertNotIn("def check(shipped):", failed_html)
+
 
 if __name__ == "__main__":
     unittest.main()
