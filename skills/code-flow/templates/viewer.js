@@ -1286,7 +1286,10 @@
       const target=[...$('node-layer').children].find(node=>node.dataset.id===first?.id);
       if(target&&!processBoard()) {
         if(canvas.clientWidth<600)canvas.scrollTop=$('stage').offsetTop+target.offsetTop*zoom-36;
-        else canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-40;
+        else {
+          canvas.scrollLeft=$('stage').offsetLeft+target.offsetLeft*zoom-40;
+          if(isAtlas&&!regionId&&graphHeight*zoom>canvas.clientHeight)canvas.scrollTop=Math.max(0,$('stage').offsetTop-14);
+        }
       }
     }
     if ($('panel').classList.contains('open') && selectedNodeId()) revealNode(selectedNodeId());
