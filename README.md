@@ -3,28 +3,26 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/?lang=en)
 
-**Source to Sight** is an Agent Skills package that turns source code into **offline, interactive visual explanations** you can open directly in any browser. It applies one consistent 3-stage reading journey—**01 Project Map (`codebase-atlas`) → 02 Behavior & Collaboration (`code-flow`) → 03 Rules & Rationale (`visual-primer`)**—across utilities, libraries, frameworks, AI agents, event systems, and web apps.
-
-> **Try Live Interactive Demos (no install required):**
->
-> [Demo Hub (EN/KO)](https://silbaram.github.io/source-to-sight/?lang=en) · **Real-World Open-Source Maps:** [PocketBase (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) / [PocketBase (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) · [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) / [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) · **Core Showcases:** [02 Shapes & Connections Demo (EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [01 Maintainer Map (KO)](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [OAuth 2.0 + PKCE Visual Primer (EN/KO)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=en)
+**Stop skimming walls of AI text—understand an unfamiliar codebase in minutes with an offline, interactive HTML map verified down to the file, symbol, and line.**
 
 ![Source to Sight 3-stage interactive walkthrough demo](assets/source-to-sight-demo-en.gif)
+
+> **Try Live Demos (no install required):** [Demo Hub (EN/KO)](https://silbaram.github.io/source-to-sight/?lang=en) · [PocketBase (Go)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) · [MCP Python SDK](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html)
+
+**Source to Sight** is an Agent Skills package that turns source code into a consistent 3-stage browser guide—**01 Project Map (`codebase-atlas`) → 02 Behavior & Collaboration (`code-flow`) → 03 Rules & Rationale (`visual-primer`)**—across utilities, libraries, frameworks, AI agents, event systems, and web apps.
 
 ---
 
 ## Install
-
-New here? Follow the [step-by-step quickstart](docs/quickstart.en.md) for tool checks, installation, copyable agent prompts, opening your first HTML, and troubleshooting. ([한국어 안내](docs/quickstart.md))
-
-- **Install requirements**: Git and Node.js **22.20.0+** with `npm`/`npx` ([Skills CLI requirements](https://github.com/vercel-labs/skills/blob/main/package.json))
-- **Generation requirements**: Python **3.10+** (the validator is vendored, so no extra `pip` packages or virtual environment are needed)
 
 ```sh
 npx skills add silbaram/source-to-sight --global --skill '*'
 ```
 
 This installs all three skills (`codebase-atlas`, `code-flow`, `visual-primer`) globally across projects. To install a single skill, replace `--skill '*'` with e.g. `--skill code-flow`. Each skill directory must be kept intact with its references, templates, vendored assets, and licenses.
+
+- **Requirements**: Git + Node.js **22.20.0+** (`npm`/`npx`, [Skills CLI requirements](https://github.com/vercel-labs/skills/blob/main/package.json)) for install; Python **3.10+** for HTML generation (the validator is vendored, so no extra `pip` packages or virtual environment are needed).
+- New here? Follow the [step-by-step quickstart](docs/quickstart.en.md) for tool checks, copyable agent prompts, opening your first HTML, and troubleshooting. ([한국어 안내](docs/quickstart.md))
 
 ---
 

@@ -3,28 +3,26 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488.svg)](https://silbaram.github.io/source-to-sight/?lang=ko)
 
-**Source to Sight**는 소스 코드를 브라우저에서 바로 열어 볼 수 있는 **오프라인 시각적 설명서**로 바꾸는 Agent Skills 패키지입니다. 유틸리티·라이브러리·프레임워크·AI 에이전트·이벤트 시스템·웹 프로젝트에 **01 프로젝트 지도(`codebase-atlas`) → 02 기능별 처리 과정(`code-flow`) → 03 조건·규칙 그림(`visual-primer`)** 의 3단계 탐색 구조를 공통으로 적용합니다.
-
-> **라이브 데모 바로 체험하기 (설치 없이 브라우저에서 열기):**
->
-> [데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko) · **실제 오픈소스 분석:** [PocketBase (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) / [PocketBase (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/en/project.html) · [MCP Python SDK (KO)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html) / [MCP Python SDK (EN)](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/en/project.html) · **자체 쇼케이스:** [01 프로젝트 지도](https://silbaram.github.io/source-to-sight/visual-checks/source-to-sight-maintainer/project.html) · [02 도형·연결선 데모 (KO)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/operations.html) / [(EN)](https://silbaram.github.io/source-to-sight/visual-checks/operations-demo/en/operations.html) · [OAuth 2.0 + PKCE 그림 설명서 (KO/EN)](https://silbaram.github.io/source-to-sight/assets/oauth-visual-primer-example.html?lang=ko)
+**AI 요약 텍스트만 읽지 말고, 실제 파일·함수·줄 번호까지 검증된 오프라인 HTML 지도로 낯선 코드를 한눈에 파악하세요.**
 
 ![Source to Sight 3단계 탐색 및 인터랙션 데모](assets/source-to-sight-demo.gif)
+
+> **라이브 데모 바로 열기 (설치 불필요):** [데모 허브 (KO/EN)](https://silbaram.github.io/source-to-sight/?lang=ko) · [PocketBase (Go)](https://silbaram.github.io/source-to-sight/visual-checks/examples/pocketbase/ko/project.html) · [MCP Python SDK](https://silbaram.github.io/source-to-sight/visual-checks/examples/mcp-python-sdk/ko/project.html)
+
+**Source to Sight**는 소스 코드를 브라우저에서 바로 탐색할 수 있는 3단계 시각 설명서(**01 프로젝트 지도 `codebase-atlas` → 02 기능별 처리 과정 `code-flow` → 03 조건·규칙 그림 `visual-primer`**)로 만드는 Agent Skills 패키지입니다.
 
 ---
 
 ## 설치
-
-처음 사용한다면 [단계별 퀵스타터](docs/quickstart.md)를 따라 도구 확인 → 설치 → 요청 복사 → 첫 HTML 열기까지 진행하세요. ([English guide](docs/quickstart.en.md))
-
-- **설치 요구사항**: Git, Node.js **22.20.0 이상** (`npm`/`npx` 포함, [Skills CLI 요구사항](https://github.com/vercel-labs/skills/blob/main/package.json))
-- **생성 요구사항**: Python **3.10 이상** (검증기가 포함되어 있어 별도 `pip` 설치나 가상환경 불필요)
 
 ```sh
 npx skills add silbaram/source-to-sight --global --skill '*'
 ```
 
 위 명령은 세 스킬(`codebase-atlas`, `code-flow`, `visual-primer`)을 전역 설치합니다. 필요한 스킬만 설치하려면 `--skill '*'`를 `--skill code-flow`처럼 지정하세요. 각 스킬은 참고자료·템플릿·벤더 파일·라이선스를 포함한 디렉터리 전체를 유지해야 합니다.
+
+- **요구사항**: 설치 시 Git·Node.js **22.20.0 이상**(`npm`/`npx`, [Skills CLI 요구사항](https://github.com/vercel-labs/skills/blob/main/package.json)), HTML 생성 시 Python **3.10 이상** (검증기가 포함되어 있어 별도 `pip` 설치나 가상환경 불필요).
+- 처음 사용한다면 [단계별 퀵스타터](docs/quickstart.md)에서 도구 확인·복사용 프롬프트·첫 HTML 열기까지 바로 따라 하실 수 있습니다. ([English guide](docs/quickstart.en.md))
 
 ---
 
