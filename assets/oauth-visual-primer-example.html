@@ -28,6 +28,7 @@
       --amber-soft: #fffbeb;
       --amber-line: #f2cf8d;
       --rose: #be123c;
+      --rose-solid: #be123c;
       --rose-soft: #fff1f2;
       --rose-line: #fda4af;
       --violet: #6d28d9;
@@ -60,6 +61,7 @@
       --amber-soft: #2b2212;
       --amber-line: #6b5323;
       --rose: #fb7185;
+      --rose-solid: #be123c;
       --rose-soft: #2f141e;
       --rose-line: #7f2940;
       --violet: #c4b5fd;
@@ -175,11 +177,14 @@
     .hero-points {
       display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
     }
+    .theme-btn[aria-checked="true"] {
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    }
+    .theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .hero-chip {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--line);
-      font-size: 12.5px; font-weight: 650; color: var(--ink);
+      padding: 2px 0;
+      font-size: 13px; font-weight: 600; color: var(--ink);
     }
     .hero-chip b { color: var(--emerald); }
     .hero-cta {
@@ -191,12 +196,15 @@
     .hero-cta:hover { opacity: .92; }
 
     /* Big Picture Card */
+    .hero-grid > * { min-width: 0; }
     .stage-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 18px 20px 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
     }
     .stage-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -274,8 +282,8 @@
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
     }
-    .cmp-card.bad { border-color: var(--rose-line); background: linear-gradient(180deg, var(--rose-soft) 0%, var(--surface) 44%); }
-    .cmp-card.good { border-color: color-mix(in srgb, var(--emerald) 45%, var(--line)); background: linear-gradient(180deg, var(--emerald-soft) 0%, var(--surface) 44%); }
+    .cmp-card.bad { border-top: 3px solid var(--rose-line); }
+    .cmp-card.good { border-top: 3px solid color-mix(in srgb, var(--emerald) 55%, var(--line)); }
     .cmp-tag {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
       font-size: 11.5px; font-weight: 750; margin-bottom: 10px;
@@ -284,11 +292,12 @@
     .cmp-card.good .cmp-tag { background: var(--emerald-soft); color: var(--emerald); border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent); }
     .cmp-card h3 { margin: 0 0 8px; font-size: 19px; }
     .cmp-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
-    .cmp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .cmp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
     .cmp-list li {
-      padding: 9px 12px; border-radius: 10px; background: var(--surface-soft);
-      font-size: 13px; display: flex; align-items: baseline; gap: 8px;
+      padding: 10px 2px; border-bottom: 1px solid var(--line);
+      font-size: 13px; display: flex; align-items: baseline; gap: 9px;
     }
+    .cmp-list li:last-child { border-bottom: 0; padding-bottom: 2px; }
     .cmp-card.bad .cmp-list b { color: var(--rose); }
     .cmp-card.good .cmp-list b { color: var(--emerald); }
 
@@ -296,6 +305,7 @@
     .sim-shell {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow);
+      min-width: 0; max-width: 100%;
     }
     .sim-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -317,7 +327,7 @@
       color: var(--rose); font-size: 12.5px; font-weight: 750;
     }
     .attack-btn[aria-pressed="true"] {
-      background: var(--rose); color: #ffffff; border-color: var(--rose);
+      background: var(--rose-solid); color: #ffffff; border-color: var(--rose-solid);
     }
     .nav-btn {
       padding: 7px 12px; min-height: 36px; border-radius: 9px;
@@ -327,8 +337,10 @@
     .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
     .sim-stage {
       border: 1px solid var(--line); border-radius: var(--radius-md);
-      background: var(--bg); padding: 14px;
+      background: var(--bg); padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      min-width: 0; max-width: 100%;
     }
+    .svg-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .sim-readout {
       margin-top: 14px;
       display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px;
@@ -408,7 +420,7 @@
     }
 
     @media (max-width: 920px) {
-      .hero-grid, .compare-grid, .sim-readout, .scope-grid { grid-template-columns: 1fr; }
+      .hero-grid, .compare-grid, .sim-readout, .scope-grid { grid-template-columns: minmax(0, 1fr); }
       .hero { padding: 30px 0 32px; }
       .brand-sub { display: none; }
     }
@@ -416,6 +428,8 @@
       .wrap { width: min(calc(100% - 24px), var(--max)); }
       .lang-pill button, .theme-btn, .stage-btn, .sim-step-btn, .attack-btn, .nav-btn, .scope-btn { min-height: 44px; }
       section.block { padding: 38px 0; }
+      #hero-svg { min-width: 540px; max-width: none; }
+      #sim-svg { min-width: 680px; max-width: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -439,7 +453,10 @@
           <button type="button" id="btn-ko" aria-pressed="true">한국어</button>
           <button type="button" id="btn-en" aria-pressed="false">English</button>
         </div>
-        <button type="button" id="theme-toggle" class="theme-btn" role="switch" aria-checked="false" data-i18n="themeDark">다크 모드</button>
+        <button type="button" id="theme-toggle" class="theme-btn" role="switch" aria-checked="false" aria-label="다크 모드">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg>
+          <span id="theme-label" data-i18n="themeDark">다크 모드</span>
+        </button>
       </div>
     </div>
   </header>
@@ -469,6 +486,7 @@
             <span class="stage-title" data-i18n="mapTitle">한 장으로 먼저 보기 · 4개의 참여자와 신뢰 경계</span>
             <button type="button" id="hero-play" class="stage-btn" aria-pressed="true" data-i18n="pauseMotion">흐름 멈추기</button>
           </div>
+          <div class="svg-scroll">
           <svg id="hero-svg" class="stage-svg" viewBox="0 0 680 356" role="img" aria-label="OAuth 2.0 Authorization Code and PKCE overview diagram">
             <defs>
               <marker id="arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,1.5 L8.5,5 L0,8.5 L1.8,5 z" fill="var(--amber)"/></marker>
@@ -540,6 +558,7 @@
             <!-- Animated dot -->
             <circle id="hero-dot" cx="164" cy="104" r="6" fill="var(--amber)" stroke="var(--surface)" stroke-width="2.2"/>
           </svg>
+          </div>
           <p id="hero-caption" class="hero-caption" aria-live="polite"></p>
           <div class="legend-row">
             <span class="legend-item"><span class="sw amber"></span><span data-i18n="leg1">브라우저 이동</span></span>
@@ -1220,7 +1239,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const dark = document.documentElement.dataset.theme === 'dark';
       const btn = document.getElementById('theme-toggle');
       btn.setAttribute('aria-checked', String(dark));
-      btn.textContent = dark ? COPY[lang].themeLight : COPY[lang].themeDark;
+      btn.setAttribute('aria-label', COPY[lang].themeDark);
+      btn.title = lang === 'ko'
+        ? (dark ? '다크 모드 끄기' : '다크 모드 켜기')
+        : (dark ? 'Turn dark mode off' : 'Turn dark mode on');
+      document.getElementById('theme-label').textContent = COPY[lang].themeDark;
     }
 
     function applyLang(next, persist) {

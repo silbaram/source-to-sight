@@ -1038,7 +1038,9 @@
     transferKey = key;
     const token = svg('g', {class:'flow-token', 'aria-hidden':'true'});
     token.append(svg('circle',{class:'transfer-halo',r:10}),svg('circle',{class:'transfer-core',r:4.5}));
-    group.append(token);
+    const labelBg = group.querySelector('.edge-label-bg');
+    if (labelBg) group.insertBefore(token, labelBg);
+    else group.append(token);
     transferToken = token;
     function frame(now) {
       const progress = Math.max(0,Math.min(1,elapsedStep(now)/transferDuration));
@@ -1964,7 +1966,7 @@
     const nodeCards=new Map();
     for(const id of data.composition.regionIds) {
       const region=regionMap.get(id),group=element('section',undefined,'composition-group');group.dataset.regionId=id;
-      group.classList.toggle('composition-cluster',region.nodeIds.length>2);
+      group.classList.toggle('composition-cluster',region.nodeIds.length>=2);
       const heading=element('h3',region.label);group.append(heading);
       if(region.displayStatus!=='confirmed')heading.append(statusBadge(region));
       for(const nodeId of region.nodeIds) {
@@ -2875,10 +2877,13 @@
     const pathDepth=path=>path==='.'?0:path.split('/').length;
     // Root depth is zero, even beside one-character folders. Attach recorded
     // ancestors first; never invent entries for omitted intermediate folders.
-    for(const entry of [...entries].sort((a,b)=>pathDepth(a.path)-pathDepth(b.path))) {
+    const sortedEntries=[...entries].sort((a,b)=>pathDepth(a.path)-pathDepth(b.path));
+    const rootCount=sortedEntries.filter(e=>pathDepth(e.path)===0).length;
+    for(const entry of sortedEntries) {
       const ancestors=entries.filter(e=>e!==entry&&e.kind!=='file'&&(e.path==='.'||entry.path.startsWith(e.path+'/')));
       const parent=ancestors.sort((a,b)=>pathDepth(b.path)-pathDepth(a.path))[0];
       const details=element('details',undefined,'entry-tree-item');details.dataset.structureId=entry.id;
+      if(!parent&&rootCount===1)details.open=true;
       const title=element('summary');
       const kind={package:t('패키지','Package'),directory:t('폴더','Folder'),file:t('파일','File')}[entry.kind];
       title.append(element('span',kind,'entry-kind'),element('code',entry.path),element('span',entry.label),statusBadge(entry));
@@ -3233,7 +3238,9 @@
     $('snapshot').textContent=data.snapshot.repository+' · '+(data.snapshot.commit?.slice(0,8)||t('Git 정보 없음','No Git snapshot'))+
       (data.snapshot.workingTreeClean===false ? t(' · 미커밋 변경 있음',' · Uncommitted changes') : '');
     if(data.snapshot.branch) $('snapshot').textContent+=' · '+data.snapshot.branch;
-    $('snapshot').textContent+='\n'+data.snapshot.generatedAt;
+    const rawTime=String(data.snapshot.generatedAt||'');
+    const prettyTime=rawTime.replace(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?Z$/i,'$1 $2 UTC');
+    $('snapshot').textContent+='\n'+prettyTime;
     $('layer-label').textContent={atlas:t('01 / 프로젝트 지도','01 / PROJECT MAP'),behavior:t('02 / 동작과 협력','02 / HOW IT WORKS'),logic:t('03 / 규칙과 이유','03 / RULES & REASONS')}[data.layer];
     $('status-badge').textContent={complete:t('지정 범위 확인','Scoped analysis'),partial:t('일부 미확인','Partial analysis'),insufficient:t('근거 부족','Insufficient evidence')}[data.analysis.status];
     if(data.analysis.status!=='complete') $('status-badge').classList.add('uncertain');
@@ -3291,7 +3298,7 @@
       const block=element('div',undefined,'region');
       block.dataset.id=region.id;
       block.append(statusBadge(region),element('h3',region.label),element('p',region.summary));
-      const evidenceButton=element('button',t('구역 근거 확인','View region evidence'));
+      const evidenceButton=element('button',t('구역 근거 확인','View region evidence'),'region-evidence-btn');
       evidenceButton.type='button';
       evidenceButton.setAttribute('aria-label',region.label+' · '+t('구역 근거 확인','View region evidence'));
       evidenceButton.addEventListener('click',()=>{stop();showItem(region,true);});
