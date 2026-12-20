@@ -46,6 +46,10 @@
       }
     }
   }
+  const snapEl=document.querySelector('.snapshot');
+  if(snapEl&&snapEl.textContent){
+    snapEl.textContent=snapEl.textContent.replace(/(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?Z\b/i,'$1 $2 UTC');
+  }
   const theme=document.getElementById('theme-toggle');
   function paintTheme(){
     const dark=document.documentElement.dataset.theme==='dark';

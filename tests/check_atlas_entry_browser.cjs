@@ -192,7 +192,8 @@ async function checkContrast(page, selector) {
         await page.locator('#entry-search').fill('example.py');
         assert.equal(await page.locator('.feature-card').count(),1);
         assert(await page.locator('#entry-files').isVisible());
-        await page.locator('[data-structure-id="structure-root"] > summary').click();
+        const rootNode=page.locator('[data-structure-id="structure-root"]');
+        if(!(await rootNode.evaluate(n=>n.open)))await rootNode.locator(':scope > summary').click();
         await page.locator('[data-structure-id="structure-check"] > summary').click();
         await page.locator('[data-structure-id="structure-check"] > .entry-tree-body > .entry-evidence > summary').click();
         assert(await page.locator('[data-structure-id="structure-check"] .evidence-item').isVisible());
@@ -441,7 +442,8 @@ async function checkContrast(page, selector) {
         await page.waitForSelector('html[data-ready="true"]',{timeout:5000});
         assert(await page.locator('#atlas-entry').isVisible(),language+' entry initializes');
         await page.locator('#entry-files-section').evaluate(node=>{node.open=true;});
-        await page.locator('[data-structure-id="structure-root"] > summary').click();
+        const rootNode=page.locator('[data-structure-id="structure-root"]');
+        if(!(await rootNode.evaluate(n=>n.open)))await rootNode.locator(':scope > summary').click();
         assert(await page.locator('[data-structure-id="structure-check"] > summary').isVisible());
         // Sorting is presentation-only; never rewrite the recorded language.
         assert.equal(await page.locator('#s2s-data').evaluate(el=>JSON.parse(el.textContent).language),language);
@@ -477,7 +479,7 @@ async function checkContrast(page, selector) {
           expected[directory+'/example.py']=directory;
         }
         assert.deepEqual(parents,expected,label+' literal parents; no invented intermediate folders');
-        if(parentRoot)await page.locator('[data-structure-id="structure-root"] > summary').click();
+        if(parentRoot){const rootNode=page.locator('[data-structure-id="structure-root"]');if(!(await rootNode.evaluate(n=>n.open)))await rootNode.locator(':scope > summary').click();}
         const folder=page.locator('[data-structure-id="structure-tree-0-directory"] > summary');
         const child=page.locator('[data-structure-id="structure-tree-0-file"] > summary');
         assert(await folder.isVisible(),label+' R starts under its recorded root');
